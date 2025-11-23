@@ -1,0 +1,51 @@
+
+
+
+def get_alphabet():
+    return [chr(x) for x in range(ord('A'), ord('Z') + 1)]
+
+def is_letter_only(letter):
+    num = ord(format_text(letter))
+    return ord('A') <= num <= ord('Z')
+
+
+def alphabet_length():
+    return len(get_alphabet())
+
+
+def format_text(text) -> str:
+    return text.upper()
+
+def diff(a : str, b : str):
+    return ord(b) - ord(a)
+
+def read(file_name : str):
+    with open(file_name) as f:
+        content = f.read()
+    return content
+
+def overwrite_dict(file_name : str, dictionary : dict):
+    with open(file_name, "w") as f:
+        for key, value in dictionary.items():
+            f.write(f"{key} -> {value}\n")
+
+class AlphabetMap:
+
+    def __init__(self):
+        self.dict : dict[str, str] = {}
+
+    def set_key(self, key, value):
+
+        if (is_letter_only(key) and is_letter_only(value)):
+            self.dict[key] = value
+
+    def map(self, message : str) -> str:
+        new = []
+        for letter in message:
+            if is_letter_only(letter) and letter in list(self.dict.keys()):
+                mapped = self.dict[letter]
+                new.append(mapped)
+            else:
+                new.append(letter)
+
+        return "".join(new)
