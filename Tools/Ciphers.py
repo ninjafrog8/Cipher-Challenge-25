@@ -29,6 +29,14 @@ def overwrite_dict(file_name : str, dictionary : dict):
         for key, value in dictionary.items():
             f.write(f"{key} -> {value}\n")
 
+def pretty_print(long_paragraph, size = 200):
+    print("\n")
+    l = len(long_paragraph)
+    for i in range(0, l, size):
+        print(long_paragraph[i:i+size])
+    print("")
+
+
 class AlphabetMap:
 
     def __init__(self):

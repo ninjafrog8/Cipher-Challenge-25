@@ -62,7 +62,7 @@ class SubstitutionCIP:
         print("write 'auto' instead of {MATCH} to use frequency analysis")
 
         while inp != "exit":
-            print(self.current)
+            pretty_print(self.current)
             inp = input("format: MATCH CRIB: ")
 
             a, b = inp.split(" ")
