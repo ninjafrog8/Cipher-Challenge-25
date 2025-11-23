@@ -17,7 +17,9 @@ class SubstitutionAlphabetMap (AlphabetMap):
             else:
                 out.append(reversed_dict[letter])
 
-        return "".join(out)
+        unmap = "".join(out)
+        print(unmap)
+        return unmap
 
 class SubstitutionCIP:
     def __init__(self, input):
@@ -42,7 +44,7 @@ class SubstitutionCIP:
         for a, b in zip(uncracked_substring, crib):
             self.alphabet_map.set_key(a, b)
 
-        self.current = self.alphabet_map.map(self.current)
+        self.get_current()
 
     def add_crib_from_current(self, current_substring, crib):
         unmap = self.alphabet_map.unmap(current_substring)
@@ -50,7 +52,7 @@ class SubstitutionCIP:
         self.add_crib(unmap, crib)
 
 
-    def encrypt(self):
+    def get_current(self):
         self.current = self.alphabet_map.map(self.uncracked)
         return self.current
 
