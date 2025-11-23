@@ -53,7 +53,7 @@ class SubstitutionCIP:
 
 
     def get_current(self):
-        self.current = self.alphabet_map.map(self.uncracked)
+        self.current = self.alphabet_map.map_pretty(self.uncracked)
         return self.current
 
     def user_decode(self, cribs_file):

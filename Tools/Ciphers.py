@@ -48,12 +48,15 @@ class AlphabetMap:
             self.dict[key] = value
 
     def map(self, message : str) -> str:
+        format_text(self.map_pretty(message))
+
+    def map_pretty(self, message : str) -> str:
         new = []
         for letter in message:
             if is_letter_only(letter) and letter in list(self.dict.keys()):
                 mapped = self.dict[letter]
                 new.append(mapped)
             else:
-                new.append(letter)
+                new.append(letter.lower())
 
         return "".join(new)
