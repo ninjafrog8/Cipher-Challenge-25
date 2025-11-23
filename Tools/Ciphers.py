@@ -1,5 +1,4 @@
-
-
+from colorama import Fore, Back, Style
 
 def get_alphabet():
     return [chr(x) for x in range(ord('A'), ord('Z') + 1)]
@@ -37,6 +36,7 @@ def pretty_print(long_paragraph, size = 200):
     print("")
 
 
+
 class AlphabetMap:
 
     def __init__(self):
@@ -55,8 +55,25 @@ class AlphabetMap:
         for letter in message:
             if is_letter_only(letter) and letter in list(self.dict.keys()):
                 mapped = self.dict[letter]
+
                 new.append(mapped)
             else:
                 new.append(letter.lower())
+
+        return "".join(new)
+
+    def map_very_pretty(self, message : str):
+        new = []
+        for letter in message:
+            if is_letter_only(letter) and letter in list(self.dict.keys()):
+                mapped = self.dict[letter]
+
+                new.append(Fore.GREEN + mapped + Style.RESET_ALL)
+            else:
+                if letter in list(self.dict.values()):
+                    new.append(Fore.RED + letter.lower() + Style.RESET_ALL)
+
+                else:
+                    new.append(letter.lower())
 
         return "".join(new)
