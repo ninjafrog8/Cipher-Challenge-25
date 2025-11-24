@@ -4,6 +4,8 @@ from Tools.Caeser.caeserCIP import *
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 from Tools.Ciphers import *
 
+def rev_dict(dict):
+    return {v: k for k, v in dict.items()}
 class SubstitutionAlphabetMap (AlphabetMap):
 
     # eg unmap THEq means jteq (returns JTEQ)
@@ -80,6 +82,25 @@ class SubstitutionCIP:
         self.update_history()
         return self.current
 
+    def set_map(self, alphabet_map : AlphabetMap):
+        self.alphabet_map = alphabet_map
+        self.update_current()
+
+    def sub_by_frequency(self, ):
+        amap = frequency_analysis_map(self.uncracked)
+        self.set_map(amap)
+        return self.current
+
+    def sub_letter_by_frequency(self, inp):
+        letter = inp[0]
+
+        amap = frequency_analysis_map(self.uncracked)
+
+        rev = rev_dict(amap.dict)
+
+        print(rev[letter], letter)
+        self.add_crib(rev[letter], letter)
+
     def user_decode(self, cribs_file, alphabet_file, completed_text_file):
         inp = ""
 
@@ -90,6 +111,8 @@ class SubstitutionCIP:
         print("write in UPPERCASE for letters that should be remapped from the current substitutions to the crib")
         print("write in lowercase for raw letters that should be remapped from the original code to the crib ")
         print("\nGREEN UPPER: letters that have been cracked/substituted. \nRED LOWER: unsubstituted, but other letters are currently substituted into this letter. \nWHITE LOWER: unsubstituted, uncracked. ")
+
+        print()
 
         while inp != "exit":
             pretty_print(self.current, 150)
@@ -111,7 +134,8 @@ class SubstitutionCIP:
                 if a == "auto":
                     self.add_crib_by_frequency(fb)
 
-                elif a == "byfrequency"
+                elif a == "freq":
+                    self.sub_letter_by_frequency(fb)
 
                 else:
                    self.add_crib_unmap_capitals(sa, fb)
