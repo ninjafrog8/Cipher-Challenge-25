@@ -32,7 +32,11 @@ def pretty_print(long_paragraph, size = 200):
     print("\n")
     l = len(long_paragraph)
     for i in range(0, l, size):
-        print(long_paragraph[i:i+size])
+        out = long_paragraph[i:i+size]
+        if type(out) == list:
+            print("".join(out))
+        else:
+            print(out)
     print("")
 
 
@@ -62,7 +66,7 @@ class AlphabetMap:
 
         return "".join(new)
 
-    def map_very_pretty(self, message : str):
+    def map_for_display(self, message : str) -> list[str]:
         new = []
         for letter in message:
             if is_letter_only(letter) and letter in list(self.dict.keys()):
@@ -76,4 +80,4 @@ class AlphabetMap:
                 else:
                     new.append(letter.lower())
 
-        return "".join(new)
+        return new
