@@ -84,8 +84,12 @@ class SubstitutionCIP:
         inp = ""
 
         print("write 'exit' to exit")
-        print("format: {MATCH} {CRIB}: ")
+        print("write 'save' to save the current alphabet to a file")
+        print("format: {MATCH_UPPER} {CRIB}: ")
         print("write 'auto' instead of {MATCH} to use frequency analysis")
+        print("write in UPPERCASE for letters that should be remapped from the current substitutions to the crib")
+        print("write in lowercase for raw letters that should be remapped from the original code to the crib ")
+        print("\nGREEN UPPER: letters that have been cracked/substituted. \nRED LOWER: unsubstituted, but other letters are currently substituted into this letter. \nWHITE LOWER: unsubstituted, uncracked. ")
 
         while inp != "exit":
             pretty_print(self.current, 150)
@@ -93,7 +97,11 @@ class SubstitutionCIP:
 
             if inp == "undo":
                 self.rollback_history()
-            else:
+
+            elif inp == "save":
+                overwrite_dict(alphabet_file, self.alphabet_map.dict)
+
+            elif inp != "exit":
                 a, b = inp.split(" ")
                 sa, sb = a.strip(), b.strip()
 
@@ -107,4 +115,11 @@ class SubstitutionCIP:
 
                 overwrite_dict(cribs_file, self.cribs)
 
-        overwrite_dict(alphabet_file, self.alphabet_map.dict)
+
+
+def substitution(challenge : str):
+    text = read(f"{challenge}.txt")
+
+    cip = SubstitutionCIP(text)
+
+    cip.user_decode(f"{challenge}_cribs.txt", f"{challenge}_alphabet.txt")
