@@ -7,5 +7,5 @@ trans = TranspositionDecoder(text)
 out = trans.from_key("DOGE") # this was the actual key provided
 
 print(out)
-write("transposed.txt", out)
+write("6a_trans.txt", out)
 
