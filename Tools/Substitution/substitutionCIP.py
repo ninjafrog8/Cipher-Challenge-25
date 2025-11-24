@@ -80,7 +80,7 @@ class SubstitutionCIP:
         self.update_history()
         return self.current
 
-    def user_decode(self, cribs_file, alphabet_file):
+    def user_decode(self, cribs_file, alphabet_file, completed_text_file):
         inp = ""
 
         print("write 'exit' to exit")
@@ -100,6 +100,7 @@ class SubstitutionCIP:
 
             elif inp == "save":
                 overwrite_dict(alphabet_file, self.alphabet_map.dict)
+                write(completed_text_file, self.current)
 
             elif inp != "exit":
                 a, b = inp.split(" ")
@@ -122,4 +123,4 @@ def substitution(challenge : str):
 
     cip = SubstitutionCIP(text)
 
-    cip.user_decode(f"{challenge}_cribs.txt", f"{challenge}_alphabet.txt")
+    cip.user_decode(f"{challenge}_cribs.txt", f"{challenge}_alphabet.txt", f"{challenge}_decoded.txt")
