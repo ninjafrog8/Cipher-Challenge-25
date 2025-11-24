@@ -1,5 +1,6 @@
 from Tools.Ciphers import *
 
+
 def frequency_analysis(input : str):
     out : dict[str, int] = {}
 
@@ -15,6 +16,8 @@ def common_letters(input : str):
 
 def items_by_frequency(input : dict[str, int]):
     return sorted(input.items(), key=lambda x: x[1], reverse=True)
+
+
 def possible_strings_by_frequency(input, substring):
     substring = cf(substring)
 
@@ -27,5 +30,5 @@ def possible_strings_by_frequency(input, substring):
 
     return possible_words
 
-
-
+def expected_frequency():
+    return readj("expected_frequency.json")

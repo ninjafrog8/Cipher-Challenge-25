@@ -1,4 +1,8 @@
+from xml.etree.ElementTree import indent
+
 from colorama import Fore, Back, Style
+
+import json
 
 def get_alphabet():
     return [chr(x) for x in range(ord('A'), ord('Z') + 1)]
@@ -31,6 +35,14 @@ def overwrite_dict(file_name : str, dictionary : dict):
     with open(file_name, "w") as f:
         for key, value in dictionary.items():
             f.write(f"{key} -> {value}\n")
+
+JINDENT = 4
+
+def readj(file_name : str):
+    return json.loads(read(file_name))
+
+def writej(file_name : str, dictionary : dict):
+    write(file_name, json.dumps(dictionary, indent=JINDENT))
 
 def pretty_print(long_paragraph, size = 200):
     print("\n")

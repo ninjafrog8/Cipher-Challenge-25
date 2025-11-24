@@ -61,4 +61,4 @@ def test():
     print(t.parse_from_columns(columns, 5))
 
     print(t.from_key("BAD"))
-    
+
