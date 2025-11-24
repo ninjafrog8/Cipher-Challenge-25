@@ -9,7 +9,7 @@ def find_key(a : str, b : str) -> int:
 # // we assume e should be the most common letter
 def decrypt_via_frequency_analysis(text : str):
 
-    common_letter = common_letters(text)[0][0]
+    common_letter = letter_frequency_sorted(text)[0][0]
 
     key = find_key(common_letter, "E")
 

@@ -1,7 +1,7 @@
 from Tools.Ciphers import *
 
 
-def frequency_analysis(input : str):
+def letter_frequency(input : str):
     out : dict[str, int] = {}
 
     for letter in input:
@@ -10,11 +10,11 @@ def frequency_analysis(input : str):
 
     return out
 
-def common_letters(input : str):
-    d = frequency_analysis(input)
-    return items_by_frequency(d)
+def letter_frequency_sorted(input : str):
+    d = letter_frequency(input)
+    return sort_items_by_frequency(d)
 
-def items_by_frequency(input : dict[str, int]):
+def sort_items_by_frequency (input : dict[str, int]):
     return sorted(input.items(), key=lambda x: x[1], reverse=True)
 
 
@@ -32,3 +32,5 @@ def possible_strings_by_frequency(input, substring):
 
 def expected_frequency():
     return readj("expected_frequency.json")
+
+def

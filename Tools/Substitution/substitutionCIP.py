@@ -55,7 +55,7 @@ class SubstitutionCIP:
     # uses frequency analysis to guess
     def add_crib_by_frequency(self, crib : str, ):
         d = possible_strings_by_frequency(self.uncracked, crib)
-        likely = items_by_frequency(d)[0][0]
+        likely = sort_items_by_frequency(d)[0][0]
 
         self.add_crib(likely, crib)
 
@@ -110,6 +110,8 @@ class SubstitutionCIP:
 
                 if a == "auto":
                     self.add_crib_by_frequency(fb)
+
+                elif a == "byfrequency"
 
                 else:
                    self.add_crib_unmap_capitals(sa, fb)
