@@ -23,6 +23,10 @@ def read(file_name : str):
         content = f.read()
     return content
 
+def write(file_name : str, content : str):
+    with open(file_name, "w") as f:
+        f.write(content)
+
 def overwrite_dict(file_name : str, dictionary : dict):
     with open(file_name, "w") as f:
         for key, value in dictionary.items():
@@ -39,7 +43,21 @@ def pretty_print(long_paragraph, size = 200):
             print(out)
     print("")
 
+def pretty_string_TODO(long_paragraph, size = 200):
+    out = ""
 
+    def p (c : str):
+        return f"\n{c}"
+
+    out += p("\n")
+    l = len(long_paragraph)
+    for i in range(0, l, size):
+        out = long_paragraph[i:i+size]
+        if type(out) == list:
+            out += p("".join(out))
+        else:
+            out += p(out)
+    out += p("")
 
 class AlphabetMap:
 
