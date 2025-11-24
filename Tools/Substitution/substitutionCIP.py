@@ -42,13 +42,15 @@ class SubstitutionCIP:
 
     def update_history(self):
         self.history_cursor += 1
-        self.history[self.history_cursor] = self.alphabet_map.dict.copy()
+        self.history.insert(self.history_cursor, self.alphabet_map.dict.copy())
 
     def rollback_history(self):
         if self.history_cursor == 0: Exception("No history to rollback to")
 
         self.history_cursor -= 1
         self.alphabet_map.dict = self.history[self.history_cursor]
+
+        self.update_current()
 
     # uses frequency analysis to guess
     def add_crib_by_frequency(self, crib : str, ):
@@ -75,6 +77,7 @@ class SubstitutionCIP:
 
     def update_current(self):
         self.current = self.alphabet_map.map_for_display(self.uncracked)
+        self.update_history()
         return self.current
 
     def user_decode(self, cribs_file, alphabet_file):
@@ -90,8 +93,6 @@ class SubstitutionCIP:
 
             if inp == "undo":
                 self.rollback_history()
-                self.update_current()
-
             else:
                 a, b = inp.split(" ")
                 sa, sb = a.strip(), b.strip()
