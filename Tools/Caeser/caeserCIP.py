@@ -16,7 +16,7 @@ def decrypt_via_frequency_analysis(text : str):
     return decrypt(text, key)
 
 def decrypt(text : str, key : int) -> str:
-    return create_map(key).map(format_text(text))
+    return create_map(key).map(cf(text))
 
 
 def create_map(shift : int) -> AlphabetMap:

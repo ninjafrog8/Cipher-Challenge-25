@@ -5,21 +5,25 @@ from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 from Tools.Ciphers import *
 
 class SubstitutionAlphabetMap (AlphabetMap):
-    def unmap(self, message : str):
+
+    # eg unmap THEq means jteq (returns JTEQ)
+    def unmap_capitals(self, message : str):
         out = []
 
         reversed_dict = {v: k for k, v in self.dict.items()}
 
         for letter in message:
-            if letter not in list(reversed_dict.keys()):
+            if letter.islower() or letter not in list(reversed_dict.keys()):
                 out.append(letter)
 
             else:
                 out.append(reversed_dict[letter])
 
         unmap = "".join(out)
-        print(unmap)
-        return unmap
+        return cf(unmap)
+
+    def unmap(self, message : str):
+        return self.unmap_capitals(cf(message))
 
 class SubstitutionCIP:
     def __init__(self, input):
@@ -30,6 +34,21 @@ class SubstitutionCIP:
         self.cribs = {}
 
         self.alphabet_map = SubstitutionAlphabetMap()
+
+        self.history = []
+        self.history_cursor = -1
+
+        self.update_history()
+
+    def update_history(self):
+        self.history_cursor += 1
+        self.history[self.history_cursor] = self.alphabet_map.dict.copy()
+
+    def rollback_history(self):
+        if self.history_cursor == 0: Exception("No history to rollback to")
+
+        self.history_cursor -= 1
+        self.alphabet_map.dict = self.history[self.history_cursor]
 
     # uses frequency analysis to guess
     def add_crib_by_frequency(self, crib : str, ):
@@ -44,19 +63,21 @@ class SubstitutionCIP:
         for a, b in zip(uncracked_substring, crib):
             self.alphabet_map.set_key(a, b)
 
-        self.get_current()
+        self.update_current()
 
     def add_crib_from_current(self, current_substring, crib):
         unmap = self.alphabet_map.unmap(current_substring)
-
         self.add_crib(unmap, crib)
 
+    def add_crib_unmap_capitals(self, current_substring, crib):
+        unmap = self.alphabet_map.unmap_capitals(current_substring)
+        self.add_crib(unmap, crib)
 
-    def get_current(self):
+    def update_current(self):
         self.current = self.alphabet_map.map_for_display(self.uncracked)
         return self.current
 
-    def user_decode(self, cribs_file):
+    def user_decode(self, cribs_file, alphabet_file):
         inp = ""
 
         print("write 'exit' to exit")
@@ -64,17 +85,25 @@ class SubstitutionCIP:
         print("write 'auto' instead of {MATCH} to use frequency analysis")
 
         while inp != "exit":
-            pretty_print(self.current)
+            pretty_print(self.current, 150)
             inp = input("format: MATCH CRIB: ")
 
-            a, b = inp.split(" ")
-            fa, fb = format_text(a).strip(), format_text(b).strip()
-
-            if a == "auto":
-                self.add_crib_by_frequency(fb)
+            if inp == "undo":
+                self.rollback_history()
+                self.update_current()
 
             else:
-                self.add_crib_from_current(fa, fb)
+                a, b = inp.split(" ")
+                sa, sb = a.strip(), b.strip()
 
-            overwrite_dict(cribs_file, self.cribs)
+                fa, fb = cf(sa), cf(sb)
 
+                if a == "auto":
+                    self.add_crib_by_frequency(fb)
+
+                else:
+                   self.add_crib_unmap_capitals(sa, fb)
+
+                overwrite_dict(cribs_file, self.cribs)
+
+        overwrite_dict(alphabet_file, self.alphabet_map.dict)

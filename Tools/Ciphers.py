@@ -4,7 +4,7 @@ def get_alphabet():
     return [chr(x) for x in range(ord('A'), ord('Z') + 1)]
 
 def is_letter_only(letter):
-    num = ord(format_text(letter))
+    num = ord(cf(letter))
     return ord('A') <= num <= ord('Z')
 
 
@@ -12,8 +12,8 @@ def alphabet_length():
     return len(get_alphabet())
 
 
-def format_text(text) -> str:
-    return text.upper()
+def cf(text) -> str:
+    return text.upper() # strip
 
 def diff(a : str, b : str):
     return ord(b) - ord(a)
@@ -52,7 +52,7 @@ class AlphabetMap:
             self.dict[key] = value
 
     def map(self, message : str) -> str:
-        format_text(self.map_pretty(message))
+        cf(self.map_pretty(message))
 
     def map_pretty(self, message : str) -> str:
         new = []

@@ -16,7 +16,7 @@ def common_letters(input : str):
 def items_by_frequency(input : dict[str, int]):
     return sorted(input.items(), key=lambda x: x[1], reverse=True)
 def possible_strings_by_frequency(input, substring):
-    substring = format_text(substring)
+    substring = cf(substring)
 
     possible_words = {}
 
