@@ -8,4 +8,4 @@ text = read("b.txt")
 
 cip = SubstitutionCIP(text)
 
-cip.user_decode("cribs.txt")
+cip.user_decode("cribs.txt", "alphabet.txt")
