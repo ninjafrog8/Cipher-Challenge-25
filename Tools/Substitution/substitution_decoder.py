@@ -4,8 +4,8 @@ from Tools.Caeser.caeserCIP import *
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 from Tools.Ciphers import *
 
-def rev_dict(dict):
-    return {v: k for k, v in dict.items()}
+def rev_dict(inpdict):
+    return {v: k for k, v in inpdict.items()}
 class SubstitutionAlphabetMap (AlphabetMap):
 
     # eg unmap THEq means jteq (returns JTEQ)
@@ -31,8 +31,6 @@ class SubstitutionCIP:
     def __init__(self, input):
         self.uncracked = input
 
-        self.current = input
-
         self.cribs = {}
 
         self.alphabet_map = SubstitutionAlphabetMap()
@@ -40,7 +38,8 @@ class SubstitutionCIP:
         self.history = []
         self.history_cursor = -1
 
-        self.update_history()
+        self.current : list[str] = self.update_current()
+        # self.update_history()
 
     def update_history(self):
         self.history_cursor += 1
@@ -61,11 +60,11 @@ class SubstitutionCIP:
 
         self.add_crib(likely, crib)
 
-    def add_crib(self, uncracked_substring, crib):
+    def add_crib(self, uncracked_substring, crib, unsafe_values=False):
         self.cribs[uncracked_substring] = crib
 
         for a, b in zip(uncracked_substring, crib):
-            self.alphabet_map.set_key(a, b)
+            self.alphabet_map.set_key(a, b, unsafe_values)
 
         self.update_current()
 
@@ -73,14 +72,17 @@ class SubstitutionCIP:
         unmap = self.alphabet_map.unmap(current_substring)
         self.add_crib(unmap, crib)
 
-    def add_crib_unmap_capitals(self, current_substring, crib):
+    def add_crib_unmap_capitals(self, current_substring, crib, unsafe_values=False):
         unmap = self.alphabet_map.unmap_capitals(current_substring)
-        self.add_crib(unmap, crib)
+        self.add_crib(unmap, crib, unsafe_values)
 
     def update_current(self):
         self.current = self.alphabet_map.map_for_display(self.uncracked)
         self.update_history()
         return self.current
+
+    def get_output_plain(self):
+        return self.alphabet_map.map(self.uncracked)
 
     def set_map(self, alphabet_map : AlphabetMap):
         self.alphabet_map = alphabet_map
@@ -121,9 +123,13 @@ class SubstitutionCIP:
             if inp == "undo":
                 self.rollback_history()
 
+            elif inp == "freq_current":
+                frequency_analysis_map(self.get_output_plain())
+
             elif inp == "save":
-                overwrite_dict(alphabet_file, self.alphabet_map.dict)
-                write(completed_text_file, self.current)
+                # overwrite_dict(alphabet_file, self.alphabet_map.dict)
+                writej(alphabet_file, self.alphabet_map.dict)
+                write(completed_text_file, pretty_string_TODO(self.current))
 
             elif inp != "exit":
                 a, b = inp.split(" ")
@@ -138,7 +144,11 @@ class SubstitutionCIP:
                     self.sub_letter_by_frequency(fb)
 
                 else:
-                   self.add_crib_unmap_capitals(sa, fb)
+                    if sb == "space":
+                        self.add_crib_unmap_capitals(sa, ' ', unsafe_values=True)
+
+                    else:
+                        self.add_crib_unmap_capitals(sa, fb)
 
                 overwrite_dict(cribs_file, self.cribs)
 
@@ -149,4 +159,4 @@ def substitution(challenge : str):
 
     cip = SubstitutionCIP(text)
 
-    cip.user_decode(f"{challenge}_cribs.txt", f"{challenge}_alphabet.txt", f"{challenge}_decoded.txt")
+    cip.user_decode(f"{challenge}_cribs.txt", f"{challenge}_alphabet.json", f"{challenge}_decoded.txt")

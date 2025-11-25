@@ -64,25 +64,26 @@ def pretty_string_TODO(long_paragraph, size = 200):
     out += p("\n")
     l = len(long_paragraph)
     for i in range(0, l, size):
-        out = long_paragraph[i:i+size]
-        if type(out) == list:
-            out += p("".join(out))
+        t = long_paragraph[i:i+size]
+        if type(t) == list:
+            out += p("".join(t))
         else:
-            out += p(out)
+            out += p(t)
     out += p("")
+    return out
 
 class AlphabetMap:
 
     def __init__(self):
         self.dict : dict[str, str] = {}
 
-    def set_key(self, key, value):
+    def set_key(self, key, value, unsafe_values=False):
 
-        if (is_letter_only(key) and is_letter_only(value)):
+        if (is_letter_only(key) and (is_letter_only(value) or unsafe_values)):
             self.dict[key] = value
 
     def map(self, message : str) -> str:
-        cf(self.map_pretty(message))
+        return cf(self.map_pretty(message))
 
     def map_pretty(self, message : str) -> str:
         new = []

@@ -1,6 +1,6 @@
 
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
-from Tools.Substitution.substitutionCIP import *
+from Tools.Substitution.substitution_decoder import *
 
 from Tools.Caeser.caeserCIP import *
 
