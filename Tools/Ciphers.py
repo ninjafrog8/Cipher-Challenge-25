@@ -14,6 +14,9 @@ def is_letter_only(letter):
 def wrap_letter_from_index(index):
     return chr(ord('A') + (index % alphabet_length()))
 
+def letter_as_alphabet_index(letter):
+    return ord(cf(letter)) - ord('A')
+
 def alphabet_length():
     return len(get_alphabet())
 
