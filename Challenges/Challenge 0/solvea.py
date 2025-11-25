@@ -1,5 +1,5 @@
 
-from Tools.Caeser.caeserCIP import *
+from Tools.Caeser.caeser_decoder import *
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 
 text = read("a.txt")
