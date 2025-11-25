@@ -11,6 +11,8 @@ def is_letter_only(letter):
     num = ord(cf(letter))
     return ord('A') <= num <= ord('Z')
 
+def wrap_letter_from_index(index):
+    return chr(ord('A') + (index % alphabet_length()))
 
 def alphabet_length():
     return len(get_alphabet())
@@ -55,7 +57,7 @@ def pretty_print(long_paragraph, size = 200):
             print(out)
     print("")
 
-def pretty_string_TODO(long_paragraph, size = 200):
+def pretty_print_string(long_paragraph, size = 200):
     out = ""
 
     def p (c : str):
@@ -112,3 +114,6 @@ class AlphabetMap:
                     new.append(letter.lower())
 
         return new
+
+def wrap_in_color(text : str, color):
+    return f"{color}{text}{Style.RESET_ALL}"

@@ -129,7 +129,7 @@ class SubstitutionCIP:
             elif inp == "save":
                 # overwrite_dict(alphabet_file, self.alphabet_map.dict)
                 writej(alphabet_file, self.alphabet_map.dict)
-                write(completed_text_file, pretty_string_TODO(self.current))
+                write(completed_text_file, pretty_print_string(self.current))
 
             elif inp != "exit":
                 a, b = inp.split(" ")
