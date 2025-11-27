@@ -4,6 +4,25 @@ VIGENERE_LOOKUP = [
     [wrap_letter_from_index(i + j) for i in range(alphabet_length())] for j in range(alphabet_length())
 ]
 
+# untested
+def encode_vigenere_char(inp_char, key_char):
+    # untested
+    x = letter_as_alphabet_index(key_char)
+    y = letter_as_alphabet_index(inp_char)
+
+    return VIGENERE_LOOKUP[y][x]
+
+def symmetric_vigenere_pass(cipher_char, other_char):
+    y = letter_as_alphabet_index(other_char)
+
+    row = VIGENERE_LOOKUP[y]
+
+    index = row.index(cipher_char)
+
+    letter = get_alphabet()[index]
+
+    return letter
+
 def print_char_grid(inp):
     print("\n".join(["".join(l) for l in inp]))
 
@@ -14,7 +33,7 @@ def decode_vigenere(inp, key):
     out = ""
 
     for key_char, crypt_char in zip(repeated_key, inp):
-        # x = letter_as_alphabet_index(crypt_char)
+        # use symmetric_vigenere_pass
         y = letter_as_alphabet_index(key_char)
 
         row = VIGENERE_LOOKUP[y]
@@ -26,6 +45,16 @@ def decode_vigenere(inp, key):
         out += letter
 
     return out
+
+def guess_key_from_crib(original, crib):
+    key = ""
+
+    for source_char, crib_char in zip(original, crib):
+        key += symmetric_vigenere_pass(source_char, crib_char)
+
+    return key
+
+
 def repeat_key(key, length):
     out = ""
 
