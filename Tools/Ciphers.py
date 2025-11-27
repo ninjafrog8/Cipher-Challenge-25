@@ -32,6 +32,12 @@ def read(file_name : str):
         content = f.read()
     return content
 
+def readf(file_name : str):
+    return read(file_name).upper().replace(" ", "")
+
+def readftxt(text_name : str):
+    return readf(text_name + ".txt")
+
 def write(file_name : str, content : str):
     with open(file_name, "w") as f:
         f.write(content)
