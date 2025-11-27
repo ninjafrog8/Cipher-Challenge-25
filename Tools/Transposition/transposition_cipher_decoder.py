@@ -44,7 +44,9 @@ class TranspositionDecoder:
         for i in range(self.count_characters()):
             if make_blocks != -1 and i % make_blocks == 0 and i != 0: new += " "
 
-            new += columns[i % width][i // width]
+            c = columns[i % width]
+
+            new += c[min(i // width, len(c) - 1)]
 
 
         return new
