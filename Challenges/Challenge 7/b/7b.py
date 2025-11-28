@@ -15,6 +15,8 @@ text = readftxt("7b")
 
 last_text = readftxt("7a")
 
+last_text_decoded = readftxt("7a_decoded")
+
 
 def guessing_key():
     out = guess_key_from_crib(text, "MYDEAR")
@@ -26,11 +28,19 @@ def print_spacing():
     print(dict_to_string(letter_spacing(text)))
     print(dict_to_string(letter_spacing(last_text)))
 
-predicted_frequency = readj("7a_decoded_letter_frequency.json")
+def testing_frequency():
 
-printd(compare_frequency_text(text, predicted_frequency))
+    predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
-# printd(compare_frequencies(predicted_frequency, expected_frequency()))
+    analysis = compare_frequency_text(last_text_decoded, predicted_frequency)
 
-# pretty_print(text)
+
+    # printd(compare_frequencies(predicted_frequency, expected_frequency()))
+
+    printd(analysis)
+
+    print(assess_frequency(analysis))
+
+
+    # pretty_print(text)
 

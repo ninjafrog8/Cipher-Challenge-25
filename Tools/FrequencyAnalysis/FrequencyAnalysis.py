@@ -51,11 +51,11 @@ def possible_strings_by_frequency(inp, substring):
 
     return possible_words
 
-# def expected_frequency():
-#     return readj("C:/Users/tomas/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
-
 def expected_frequency():
-    return readj("C:/Users/tomas/OneDrive/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
+    return readj("C:/Users/tomas/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
+
+# def expected_frequency():
+    # return readj("C:/Users/tomas/OneDrive/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
 
 def frequency_analysis_map(inp : str):
     normal = sort_items_by_frequency(expected_frequency())
@@ -85,8 +85,6 @@ def compare_frequency_text(inp : str, comparison_frequency : dict[str, float]):
     return compare_frequencies(d1, comparison_frequency)
 
 def compare_frequencies(freq1 : dict[str, float], freq2 : dict[str, float]):
-
-
     rev = rev_dict(freq2)
     proportions = list(freq2.values())
 
@@ -104,4 +102,32 @@ def compare_frequencies(freq1 : dict[str, float], freq2 : dict[str, float]):
 
     return sorted_dict(new, lambda item: item[1]["proportion"], reverse=True)
 
-def assess_frequency(compare : dict[str, dict):
+
+def assess_frequency(compare : dict[str, dict]):
+
+    return sum([abs(x["letter_diff"]) for x in compare.values()])
+
+# once an environment is setup or learn how to make a file path from repo, this can be a file
+ENGLISH_WORDS = [
+    "THE",
+    "DEAR",
+    "YOU",
+    "YOUR",
+    "ARE",
+    "HE",
+    "TELL",
+    "TO",
+    "THIS",
+    "THEIR",
+    "THEY",
+    "AND",
+    "OUR",
+    "FOR",
+    "MYDEAR",
+    "WILL",
+    "MY",
+    "ONLY"
+]
+
+def search_for_hits(additional_words):
+    pass
