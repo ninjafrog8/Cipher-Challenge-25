@@ -63,10 +63,22 @@ def decode():
 
     decoder.try_key_length(6)
 
-    decoder = VigenereDecoder(last_text, predicted_frequency, EXPECTED_WORDS)
+    # print(decoder.key_transform("TENURE"))
 
-    # decoder.try_key_length(7)
-    # print(decoder.key_transform("SENATOR"))
+    print(decoder.uncracked_diffs)
+
+    # decoder.solve_at_key_length(6)
+
+    t = decoder.key_transform("FRIEND")
+
+    print(t)
+
+    write("7b_decoded.txt", t)
+
+    last_decoder = VigenereDecoder(last_text, predicted_frequency, EXPECTED_WORDS)
+
+    # last_decoder.try_key_length(7)
+    # print(last_decoder.key_transform("SENATOR"))
 
 
 

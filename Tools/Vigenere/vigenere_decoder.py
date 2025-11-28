@@ -1,5 +1,6 @@
 from Tools.Ciphers import *
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
+import random
 
 VIGENERE_LOOKUP = [
     [wrap_letter_from_index(i + j) for i in range(alphabet_length())] for j in range(alphabet_length())
@@ -102,6 +103,9 @@ class VigenereDecoder:
         self.uncracked = uncracked
         self.uncracked_diffs = text_as_diffs(uncracked)
 
+        self.WORD_HITS = extra_words + ENGLISH_WORDS
+        self.WORD_DIFFS = [text_as_diffs(x) for x in self.WORD_HITS]
+
         self.expected_letter_frequency = expected_letter_frequency
 
         self.extra_words = extra_words
@@ -114,18 +118,35 @@ class VigenereDecoder:
 
         # measure frequency DISTRIBUTION between splits
         distributions = [assess_frequency_distribution(compare_frequency_text(x, self.expected_letter_frequency)) for x in groups]
-
-        print(distributions)
-
         average_distribution = sum(distributions) / float(length)
-
-        print(average_distribution)
 
         # if adequate then:
 
         # randomly choose sample spots
             # try to offset the ciphers to force some word hits
             # see how well it ranks (if >100 then print the key and save the key)
+
+    def lowest_key_length(self):
+    # TODO
+        pass
+
+    def solve_at_key_length(self, length):
+        groups = self.group_by_length(length)
+
+        for i in range(0, len(self.uncracked), length):
+            for diff in self.WORD_HITS:
+                source = self.uncracked[i:i+length]
+
+                key = guess_key_from_crib(source, diff)[0:length]
+
+                points = self.get_points(key)
+
+                if points > 100:
+                    print("\n")
+                    print(key, points)
+                    print(self.key_transform(key))
+
+
 
     def group_by_length(self, length):
         groups = [[] for _ in range(length)]
