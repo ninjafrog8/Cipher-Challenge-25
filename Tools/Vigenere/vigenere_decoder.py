@@ -63,10 +63,15 @@ def repeat_key(key, length):
 
     return out
 
-def letter_spacing(inp):
+def letter_spacing(inp) -> dict[str, list[int]]:
     spacing = {
 
     }
+
+    for letter in get_alphabet():
+        spacing[letter] = single_letter_spacing(inp, letter)
+
+    return spacing
 
 def single_letter_spacing(inp, letter):
     spacing = []

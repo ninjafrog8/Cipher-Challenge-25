@@ -5,29 +5,26 @@ from Tools.Transposition.transposition_cipher_decoder import *
 
 # possibilities
 # vigenere
-# trans + sub
-# vigenere + trans
-# sub
+# transposition + substitution
+# vigenere + transposition
+# substitution
+
 
 
 text = readftxt("7b")
 
 last_text = readftxt("7a")
 
-freq = frequency_analysis_map(text)
-
-freqa = frequency_analysis_map(last_text)
-
-
-
-
 # out = guess_key_from_crib(text, "MYDEAR")
 #
 # full = decode_vigenere(text, out)
 
-print(single_letter_spacing(text, "V"))
+
+
+print(dict_to_string(letter_spacing(text)))
+
+
+print(dict_to_string(letter_spacing(last_text)))
 
 pretty_print(text)
-
-
 

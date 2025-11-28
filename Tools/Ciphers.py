@@ -47,6 +47,14 @@ def overwrite_dict(file_name : str, dictionary : dict):
         for key, value in dictionary.items():
             f.write(f"{key} -> {value}\n")
 
+def dict_to_string(dictionary : dict):
+    out = ""
+    for key, value in dictionary.items():
+        out += f"{key} -> {value}\n"
+    return out
+
+
+
 JINDENT = 4
 
 def readj(file_name : str):
