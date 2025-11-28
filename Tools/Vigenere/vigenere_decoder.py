@@ -98,17 +98,28 @@ def text_as_diffs(text):
     return out
 
 class VigenereDecoder:
-    def __init__(self, uncracked, extra_words):
+    def __init__(self, uncracked, expected_letter_frequency : dict, extra_words):
         self.uncracked = uncracked
         self.uncracked_diffs = text_as_diffs(uncracked)
 
+        self.expected_letter_frequency = expected_letter_frequency
+
         self.extra_words = extra_words
     def get_points(self, guess_key):
-        new = decode_vigenere(self.uncracked, guess_key)
+        new = self.key_transform(guess_key)
         return search_for_hits(new, self.extra_words)
 
-    def try_key_length(self, length):
+    def try_key_length(self, length): # test against known vigenere first
+        groups = self.group_by_length(length)
+
         # measure frequency DISTRIBUTION between splits
+        distributions = [assess_frequency_distribution(compare_frequency_text(x, self.expected_letter_frequency)) for x in groups]
+
+        print(distributions)
+
+        average_distribution = sum(distributions) / float(length)
+
+        print(average_distribution)
 
         # if adequate then:
 
@@ -116,4 +127,13 @@ class VigenereDecoder:
             # try to offset the ciphers to force some word hits
             # see how well it ranks (if >100 then print the key and save the key)
 
+    def group_by_length(self, length):
+        groups = [[] for _ in range(length)]
 
+        for i, char in enumerate(self.uncracked):
+            groups[i % length].append(char)
+
+        return groups
+
+    def key_transform(self, key):
+        return decode_vigenere(self.uncracked, key)

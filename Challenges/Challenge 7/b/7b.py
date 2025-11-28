@@ -17,6 +17,7 @@ last_text = readftxt("7a")
 
 last_text_decoded = readftxt("7a_decoded")
 
+predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
 def guessing_key():
     out = guess_key_from_crib(text, "MYDEAR")
@@ -30,19 +31,21 @@ def print_spacing():
 
 def testing_frequency():
 
-    predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
-    analysis = compare_frequency_text(last_text_decoded, predicted_frequency)
-
+    analysis = compare_frequency_text(text, predicted_frequency)
 
     # printd(compare_frequencies(predicted_frequency, expected_frequency()))
 
     printd(analysis)
 
-    print(assess_frequency(analysis))
+    # print(assess_frequency(analysis))
 
+    printd(letter_frequency_proportional(text))
+    printd(predicted_frequency)
 
-    # pretty_print(text)
+    print(assess_frequency_distribution(analysis))
+
+    pretty_print(text)
 
 EXPECTED_WORDS = [
     "PRESIDENT",
@@ -54,6 +57,23 @@ EXPECTED_WORDS = [
 def hits():
     print (search_for_hits(text, EXPECTED_WORDS))
 
-print(text_as_diffs(text))
 
-pretty_print(text)
+def decode():
+    decoder = VigenereDecoder(text, predicted_frequency, EXPECTED_WORDS)
+
+    decoder.try_key_length(6)
+
+    decoder = VigenereDecoder(last_text, predicted_frequency, EXPECTED_WORDS)
+
+    # decoder.try_key_length(7)
+    # print(decoder.key_transform("SENATOR"))
+
+
+
+decode()
+
+# print(text_as_diffs(text))
+#
+# pretty_print(text)
+
+# testing_frequency()
