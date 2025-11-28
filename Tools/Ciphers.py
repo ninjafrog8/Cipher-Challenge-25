@@ -53,6 +53,12 @@ def dict_to_string(dictionary : dict):
         out += f"{key} -> {value}\n"
     return out
 
+def rev_dict(inpdict):
+    return {v: k for k, v in inpdict.items()}
+
+def printd(inpdict):
+    print(dict_to_string(inpdict))
+
 
 
 JINDENT = 4

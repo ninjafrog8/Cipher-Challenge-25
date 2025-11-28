@@ -4,15 +4,14 @@ from Tools.Caeser.caeser_decoder import *
 from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 from Tools.Ciphers import *
 
-def rev_dict(inpdict):
-    return {v: k for k, v in inpdict.items()}
+
 class SubstitutionAlphabetMap (AlphabetMap):
 
     # eg unmap THEq means jteq (returns JTEQ)
     def unmap_capitals(self, message : str):
         out = []
 
-        reversed_dict = {v: k for k, v in self.dict.items()}
+        reversed_dict = {v: k for k, v in self.dict.items()} # should use rev dict
 
         for letter in message:
             if letter.islower() or letter not in list(reversed_dict.keys()):

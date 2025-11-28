@@ -4,9 +4,12 @@ from Tools.Ciphers import *
 def letter_frequency(inp : str):
     out : dict[str, float] = {}
 
+    for letter in get_alphabet():
+        out[letter] = 0.0
+
     for letter in inp:
         if is_letter_only(letter):
-            out[letter] = out.get(letter, 0) + 1
+            out[letter] += 1.0
 
     return out
 
@@ -14,10 +17,28 @@ def letter_frequency_sorted(inp : str):
     d = letter_frequency(inp)
     return sort_items_by_frequency(d)
 
+def letter_frequency_proportional(inp : str):
+    d = letter_frequency(inp)
+
+    for letter in get_alphabet():
+        d[letter] /= (len(inp) / 100)
+
+    return sorted_dict(d)
+
+def sorted_dict(inp : dict[str, float], key = lambda x: x[1], reverse = True):
+    s = sorted(inp.items(), key=key, reverse=reverse)
+
+    d = {}
+
+    for key, value in s:
+        d[key] = value
+
+    return d
+
 def sort_items_by_frequency (inp : dict[str, float]):
     return sorted(inp.items(), key=lambda x: x[1], reverse=True)
 
-
+# requires word boundaries
 def possible_strings_by_frequency(inp, substring):
     substring = cf(substring)
 
@@ -57,3 +78,30 @@ def frequency_analysis_map(inp : str):
         amap.set_key(c, n)
 
     return amap
+
+def compare_frequency_text(inp : str, comparison_frequency : dict[str, float]):
+    d1 = letter_frequency_proportional(inp)
+
+    return compare_frequencies(d1, comparison_frequency)
+
+def compare_frequencies(freq1 : dict[str, float], freq2 : dict[str, float]):
+
+
+    rev = rev_dict(freq2)
+    proportions = list(freq2.values())
+
+    new = {}
+
+    for letter in get_alphabet():
+        this_val = freq1[letter]
+
+        letter_diff = this_val - freq2[letter]
+
+        closest_val = sorted(proportions, key=lambda x: abs(x - this_val))[0]
+        closest_letter = rev[closest_val]
+
+        new[letter] = {"letter_diff": letter_diff, "closest_letter": closest_letter, "proportion": f"{this_val:.3f}"}
+
+    return sorted_dict(new, lambda item: item[1]["proportion"], reverse=True)
+
+
