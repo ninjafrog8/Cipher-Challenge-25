@@ -16,9 +16,7 @@ for i, _ in enumerate(text):
 alphabet_split = [x for x in pretty_print_string(alphabet).split("\n") if x != ""]
 
 out = []
-wyi
 
-newyork
 
 for line, alpha in zip(text_str, alphabet_split):
     print(line)
