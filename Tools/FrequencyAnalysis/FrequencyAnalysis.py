@@ -104,4 +104,4 @@ def compare_frequencies(freq1 : dict[str, float], freq2 : dict[str, float]):
 
     return sorted_dict(new, lambda item: item[1]["proportion"], reverse=True)
 
-
+def assess_frequency(compare : dict[str, dict):

@@ -30,7 +30,7 @@ predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
 printd(compare_frequency_text(text, predicted_frequency))
 
-printd(compare_frequencies(predicted_frequency, expected_frequency()))
+# printd(compare_frequencies(predicted_frequency, expected_frequency()))
 
 # pretty_print(text)
 
