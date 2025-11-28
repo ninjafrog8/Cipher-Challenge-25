@@ -57,35 +57,22 @@ EXPECTED_WORDS = [
 def hits():
     print (search_for_hits(text, EXPECTED_WORDS))
 
-
 def decode():
     decoder = VigenereDecoder(text, predicted_frequency, EXPECTED_WORDS)
 
-    decoder.try_key_length(6)
+    def search_for_keys():
 
-    # print(decoder.key_transform("TENURE"))
+        decoder.try_key_length(6) # had lowest frequency distribution, so was used
 
-    print(decoder.uncracked_diffs)
+        print(decoder.uncracked_diffs)
+        decoder.solve_at_key_length(6)
 
-    # decoder.solve_at_key_length(6)
+    def use_found_key():
+        t = decoder.key_transform("FRIEND")
 
-    t = decoder.key_transform("FRIEND")
+        print(t)
+        write("7b_decoded.txt", t)
 
-    print(t)
-
-    write("7b_decoded.txt", t)
-
-    last_decoder = VigenereDecoder(last_text, predicted_frequency, EXPECTED_WORDS)
-
-    # last_decoder.try_key_length(7)
-    # print(last_decoder.key_transform("SENATOR"))
-
-
+    use_found_key()
 
 decode()
-
-# print(text_as_diffs(text))
-#
-# pretty_print(text)
-
-# testing_frequency()
