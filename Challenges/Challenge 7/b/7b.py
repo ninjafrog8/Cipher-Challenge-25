@@ -12,14 +12,20 @@ from Tools.Transposition.transposition_cipher_decoder import *
 
 text = readftxt("7b")
 
-#
-# t = TranspositionDecoder(text)
-#
-# trans = t.from_key("231645")
+last_text = readftxt("7a")
+
+freq = frequency_analysis_map(text)
+
+freqa = frequency_analysis_map(last_text)
+
+
+
 
 # out = guess_key_from_crib(text, "MYDEAR")
 #
 # full = decode_vigenere(text, out)
+
+print(single_letter_spacing(text, "V"))
 
 pretty_print(text)
 

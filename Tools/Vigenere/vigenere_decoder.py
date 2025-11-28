@@ -63,3 +63,18 @@ def repeat_key(key, length):
 
     return out
 
+def letter_spacing(inp):
+    spacing = {
+
+    }
+
+def single_letter_spacing(inp, letter):
+    spacing = []
+
+    last = 0
+    for i, char in enumerate(inp):
+        if char == letter:
+            spacing.append(i - last)
+            last = i
+
+    return spacing
