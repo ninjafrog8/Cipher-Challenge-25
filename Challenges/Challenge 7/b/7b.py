@@ -44,3 +44,12 @@ def testing_frequency():
 
     # pretty_print(text)
 
+EXPECTED_WORDS = [
+    "PRESIDENT",
+    "OFFICE",
+    "THADDEUS",
+    "TENURE",
+    "HOUSE",
+]
+def hits():
+

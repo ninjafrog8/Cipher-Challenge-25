@@ -126,8 +126,22 @@ ENGLISH_WORDS = [
     "MYDEAR",
     "WILL",
     "MY",
-    "ONLY"
+    "ONLY",
+    "IAM",
+    "AM",
+    "WHICH",
+    "BUT",
+    "BECAUSE"
+    "THAT",
 ]
 
-def search_for_hits(additional_words):
-    pass
+# uses triple points for supplied words and based on length
+def search_for_hits(inp : str, additional_words):
+    points = 0
+
+    for word in ENGLISH_WORDS:
+        points += inp.count(word) * len(word)
+
+    for word in additional_words:
+        points += inp.count(word) * 3 * len(word)
+
