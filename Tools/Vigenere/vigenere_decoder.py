@@ -1,4 +1,5 @@
 from Tools.Ciphers import *
+from Tools.FrequencyAnalysis.FrequencyAnalysis import *
 
 VIGENERE_LOOKUP = [
     [wrap_letter_from_index(i + j) for i in range(alphabet_length())] for j in range(alphabet_length())
@@ -83,3 +84,36 @@ def single_letter_spacing(inp, letter):
             last = i
 
     return spacing
+
+def text_as_diffs(text):
+
+    last = 0
+    out = []
+    for char in text:
+        current = letter_as_alphabet_index(char) + 1
+
+        out.append(current - last)
+        last = current
+
+    return out
+
+class VigenereDecoder:
+    def __init__(self, uncracked, extra_words):
+        self.uncracked = uncracked
+        self.uncracked_diffs = text_as_diffs(uncracked)
+
+        self.extra_words = extra_words
+    def get_points(self, guess_key):
+        new = decode_vigenere(self.uncracked, guess_key)
+        return search_for_hits(new, self.extra_words)
+
+    def try_key_length(self, length):
+        # measure frequency DISTRIBUTION between splits
+
+        # if adequate then:
+
+        # randomly choose sample spots
+            # try to offset the ciphers to force some word hits
+            # see how well it ranks (if >100 then print the key and save the key)
+
+

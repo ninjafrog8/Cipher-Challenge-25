@@ -52,4 +52,8 @@ EXPECTED_WORDS = [
     "HOUSE",
 ]
 def hits():
+    print (search_for_hits(text, EXPECTED_WORDS))
 
+print(text_as_diffs(text))
+
+pretty_print(text)

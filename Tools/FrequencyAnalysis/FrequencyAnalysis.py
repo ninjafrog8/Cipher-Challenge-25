@@ -145,3 +145,4 @@ def search_for_hits(inp : str, additional_words):
     for word in additional_words:
         points += inp.count(word) * 3 * len(word)
 
+    return points
