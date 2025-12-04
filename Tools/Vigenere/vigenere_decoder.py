@@ -109,6 +109,7 @@ class VigenereDecoder:
         self.expected_letter_frequency = expected_letter_frequency
 
         self.extra_words = extra_words
+
     def get_points(self, guess_key):
         new = self.key_transform(guess_key)
         return search_for_hits(new, self.extra_words)
@@ -119,6 +120,7 @@ class VigenereDecoder:
         # measure frequency DISTRIBUTION between splits
         distributions = [assess_frequency_distribution(compare_frequency_text(x, self.expected_letter_frequency)) for x in groups]
         average_distribution = sum(distributions) / float(length)
+        return average_distribution
 
         # if adequate then:
 
@@ -126,12 +128,30 @@ class VigenereDecoder:
             # try to offset the ciphers to force some word hits
             # see how well it ranks (if >100 then print the key and save the key)
 
-    def lowest_key_length(self):
+    def lowest_key_length(self, end = 10):
+        import math
+
+        lowest = math.inf
+        lowest_index = -1
+
+        for i in range(1, end):
+            avg_distribution = self.try_key_length(i)
+
+            if avg_distribution < lowest:
+                lowest = avg_distribution
+                lowest_index = i
+
+        return lowest_index
+
     # TODO
-        pass
 
     def solve_at_key_length(self, length):
         groups = self.group_by_length(length)
+
+        best_points = 0
+
+        best_key = None
+        best_transform = ""
 
         for i in range(0, len(self.uncracked), length):
             for diff in self.WORD_HITS:
@@ -141,11 +161,28 @@ class VigenereDecoder:
 
                 points = self.get_points(key)
 
+                if points > best_points:
+                    best_points = points
+                    best_key = key
+                    best_transform = self.key_transform(key)
+
                 if points > 100:
                     print("\n")
                     print(key, points)
                     print(self.key_transform(key))
 
+        print("BEST\n\n")
+
+        print(best_transform)
+        print(best_key)
+        print(best_points)
+
+        return best_key
+
+    def solve_fully(self):
+        best_key_length = self.lowest_key_length()
+
+        self.solve_at_key_length(best_key_length)
 
 
     def group_by_length(self, length):
