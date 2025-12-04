@@ -23,8 +23,8 @@ extra_words = [
     "MOLINARO",
 ]
 
-# v = VigenereDecoder(text, predicted_frequency, extra_words)
-#
+v = VigenereDecoder(text, predicted_frequency, extra_words)
+
 v.solve_fully()
 
 
