@@ -67,10 +67,17 @@ def find_char_in_key(char, key : list[list[str]]) -> tuple[int, int] | None:
 
     return None
 
-def encrypt_playfair(text, key : list[list[str]]):
+def shift_and_wrap(n, offset, wrap = 5):
+    return (n + offset) % wrap
+
+
+
+def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
     digrams = digrams_from_text(text)
 
     output = ""
+
+    rowcolumn_shift = -1 if reverse else 1
 
     for a, b in digrams:
         ax, ay = find_char_in_key(a, key)
@@ -90,16 +97,16 @@ def encrypt_playfair(text, key : list[list[str]]):
         # | \/  B |
         # | \/  * |
         elif ax == bx and ay != by:
-            neway = (ay + 1) % 5
-            newby = (by + 1) % 5
+            neway = shift_and_wrap(ay, rowcolumn_shift)
+            newby = shift_and_wrap(by, rowcolumn_shift)
 
             output += key[neway][bx] + key[newby][bx] + " "
 
         # ROWS
         # | A -> B -> C |
         elif ax != bx and ay == by:
-            newax = (ax + 1) % 5
-            newbx = (bx + 1) % 5
+            newax = shift_and_wrap(ax, rowcolumn_shift)
+            newbx = shift_and_wrap(bx, rowcolumn_shift)
 
             output += key[ay][newax] + key[ay][newbx] + " "
 
@@ -112,4 +119,10 @@ def test():
     text = "hide the gold in the tree stump"
     key = key_as_matrix("PLAYFAIR EXAMPLE")
 
-    print(encrypt_playfair(text, key))
+    transformed = playfair_transform_matrix(text, key)
+
+    print(transformed)
+
+    print(plaintext(playfair_transform_matrix(transformed, key, True)))
+
+test()

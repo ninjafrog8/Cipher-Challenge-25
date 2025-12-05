@@ -10,9 +10,11 @@ predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
 pretty_print(text)
 
-c = compare_frequencies(letter_frequency_proportional(text_stripped), predicted_frequency, )
+def testing():
 
-printd(c)
+    c = compare_frequencies(letter_frequency_proportional(text_stripped), predicted_frequency, )
 
-print(assess_frequency_distribution(c))
+    printd(c)
+
+    print(assess_frequency_distribution(c))
 
