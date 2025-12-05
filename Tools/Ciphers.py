@@ -41,6 +41,18 @@ def readf(file_name : str, nowhitespace=True):
 def readftxt(text_name : str, nowhitespace=True):
     return readf(text_name + ".txt", nowhitespace)
 
+def plaintext(text : str, no_whitespace=True):
+    letters = get_alphabet()
+
+    text = "".join([x for x in text.upper() if x in letters or x == " "])
+
+    if no_whitespace: return text.replace(" ", "")
+
+    return text
+
+
+
+
 def write(file_name : str, content : str):
     with open(file_name, "w") as f:
         f.write(content)
