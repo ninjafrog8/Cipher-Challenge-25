@@ -120,6 +120,8 @@ def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
 
     return output
 
+def key_from_digrams(d1 : str, d2 : str):
+
 def test():
     text = "hide the gold in the tree stump"
     key = key_as_matrix("PLAYFAIR EXAMPLE")
