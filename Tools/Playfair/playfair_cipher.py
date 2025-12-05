@@ -28,8 +28,6 @@ def rectangle_as_string(matrix):
 def print_rectangle(matrix):
     print(rectangle_as_string(matrix))
 
-print_rectangle(key_as_matrix("PLAYFAIR EXAMPLE"))
-
 def digrams_from_text(text : str, between_padding : str = "X", end_padding : str = "X", replace_j = True):
     out = []
 
@@ -184,29 +182,64 @@ def two_nums():
     num2 = choice([x for x in range(5) if x != num1])
 
     return num1, num2
+
+def insert(s, index, value):
+    return s[:index] + value + s[index:]
+def fill_spaces(original, new):
+
+    for i, char in enumerate(original):
+        if char == " ": new = insert(new, i, " ")
+
+    return new
+
+extra_words = [
+    "PRESIDENT",
+    "OFFICE",
+    "THADDEUS",
+    "TENURE",
+    "HOUSE",
+
+    "BABBAGE",
+    "CHARLES",
+    "DICKENS",
+    "WHEATLEY",
+    "GRENVILLE",
+    "DODGE",
+    "MOLINARO",
+]
+
 def crack(text, start_key = list[list[int]]):
+    start_text = plaintext(text, False)
 
     best_key = np.array(start_key)
+    best_key = np.random.permutation(best_key.flatten()).reshape(5, 5)
 
-    current_text = text
+
+    current_text = start_text
 
     last_score = score_text(current_text)
 
     attempts = 0
 
     while True:
-        current_key = transform_key_randomly(best_key.copy(), attempts < 100)
+        # current_key = transform_key_randomly(best_key.copy(), attempts < 100)
+
+        current_key = best_key.copy()
+        for i in range(3):
+            current_key = transform_key_randomly(current_key, True)
 
         transformed = playfair_transform_matrix(current_text, current_key.tolist())
+        prettier = fill_spaces(start_text, transformed.replace(" ", ""))
 
-        score = score_text(transformed)
+        # score = score_text(transformed)
+        score = search_for_hits(prettier, extra_words)
 
         if score > last_score:
             best_key = current_key
             last_score = score
 
             print(attempts)
-            pretty_print(transformed.replace(" ", ""))
+            pretty_print(fill_spaces(start_text, transformed.replace(" ", "")))
             print(score)
             print_rectangle(best_key)
 
@@ -222,10 +255,20 @@ def swap_columns(grid : np.ndarray, col1, col2):
     grid[:, [col1, col2]] = grid[:, [col2, col1]]
     return grid
 
+def swap_values(x1, x2, y1, y2, grid : np.ndarray):
+    grid[x1, y1], grid[x2, y2] = grid[x2, y2], grid[x1, y1]
+    return grid
+
+def roll_column(grid : np.ndarray, col):
+    return np.roll(grid, col, axis=1)
+
+def roll_row(grid : np.ndarray, row):
+    return np.roll(grid, row, axis=0)
+
 def transform_key_randomly(npkey : np.ndarray, big = False) -> np.ndarray:
     start = 0 if big else 3
 
-    operation = ri(start, 5)
+    operation = ri(start, 7)
 
     num1, num2 = two_nums()
 
@@ -264,10 +307,21 @@ def transform_key_randomly(npkey : np.ndarray, big = False) -> np.ndarray:
             # print(f"SWAP X{x1} AND X{x2} AND Y{y1} AND Y{y2}")
 
             # print_rectangle(npkey)
-            npkey[x1, y1], npkey[x2, y2] = npkey[x2, y2], npkey[x1, y1]
+
+            npkey = swap_values(x1, x2, y1, y2, npkey)
+
             # print_rectangle(npkey)
 
             # npkey = npkey.T
+
+        case 6:
+            npkey = roll_column(npkey, num1)
+
+        case 7:
+            npkey = roll_row(npkey, num1)
+
+        # case 8:
+
 
     return npkey
 
@@ -284,3 +338,4 @@ def test():
 # test()
 
 # def test_transforms
+
