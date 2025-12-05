@@ -30,6 +30,86 @@ def print_rectangle(matrix):
 
 print_rectangle(key_as_matrix("PLAYFAIR EXAMPLE"))
 
+def digrams_from_text(text : str, between_padding : str = "X", end_padding : str = "X", replace_j = True):
+    out = []
+
+    text = plaintext(text).replace("J", "I" if replace_j else "J")
+
+    i = 0
+
+    while i <= len(text) - 1:
+        if i == len(text) - 1:
+            out.append(f"{text[i]}{end_padding}")
+
+        else:
+
+            if text[i] == text[i + 1]: # might fall apart if duplicate letters are same as between padding
+                new = [x for x in text]
+                new.insert(i + 1, between_padding)
+
+                text = "".join(new)
+
+            current = text[i:i+2]
+            out.append(current)
+
+        i += 2
+
+    return out
+
+
+def find_char_in_key(char, key : list[list[str]]) -> tuple[int, int] | None:
+    char = plaintext(char)[0]
+
+    if char == "J": char = "I"
+
+    for y, row in enumerate(key):
+        if char in row: return row.index(char), y
+
+    return None
 
 def encrypt_playfair(text, key : list[list[str]]):
-    return text
+    digrams = digrams_from_text(text)
+
+    output = ""
+
+    for a, b in digrams:
+        ax, ay = find_char_in_key(a, key)
+        bx, by = find_char_in_key(b, key)
+
+        # RECTANGLE
+        # | ---> |
+        # | <--- |
+        if ax != bx and ay != by:
+            newa = key[ay][bx]
+            newb = key[by][ax]
+
+            output += newa + newb + " "
+
+        # COLUMNS
+        # | \/  A |
+        # | \/  B |
+        # | \/  * |
+        elif ax == bx and ay != by:
+            neway = (ay + 1) % 5
+            newby = (by + 1) % 5
+
+            output += key[neway][bx] + key[newby][bx] + " "
+
+        # ROWS
+        # | A -> B -> C |
+        elif ax != bx and ay == by:
+            newax = (ax + 1) % 5
+            newbx = (bx + 1) % 5
+
+            output += key[ay][newax] + key[ay][newbx] + " "
+
+        else:
+            Exception("MY ERROR: Invalid digrams (check if pairs are the same)")
+
+    return output
+
+def test():
+    text = "hide the gold in the tree stump"
+    key = key_as_matrix("PLAYFAIR EXAMPLE")
+
+    print(encrypt_playfair(text, key))
