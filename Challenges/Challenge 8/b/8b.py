@@ -2,6 +2,7 @@ from Tools.Substitution.substitution_decoder import *
 from Tools.Ciphers import *
 from Tools.Vigenere.vigenere_decoder import *
 from Tools.Transposition.transposition_cipher_decoder import *
+from Tools.Playfair.playfair_cipher import *
 
 text = readftxt("8b", False)
 text_stripped = readftxt("8b", True)
@@ -18,3 +19,4 @@ def testing():
 
     print(assess_frequency_distribution(c))
 
+pretty_print(plaintext(playfair_decrypt(text, "BABBAGE")))

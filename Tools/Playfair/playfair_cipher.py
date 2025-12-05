@@ -70,7 +70,12 @@ def find_char_in_key(char, key : list[list[str]]) -> tuple[int, int] | None:
 def shift_and_wrap(n, offset, wrap = 5):
     return (n + offset) % wrap
 
+def playfair_transform(text, key : str, reverse = False) -> str:
+    key = key_as_matrix(key)
+    return playfair_transform_matrix(text, key, reverse)
 
+def playfair_decrypt(text, key : str) -> str:
+    return playfair_transform(text, key, True)
 
 def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
     digrams = digrams_from_text(text)
@@ -125,4 +130,4 @@ def test():
 
     print(plaintext(playfair_transform_matrix(transformed, key, True)))
 
-test()
+# test()
