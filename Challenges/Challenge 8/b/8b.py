@@ -19,4 +19,12 @@ def testing():
 
     print(assess_frequency_distribution(c))
 
-pretty_print(plaintext(playfair_decrypt(text, "BABBAGE")))
+def testing2():
+
+    pretty_print(plaintext(playfair_decrypt(text, "BABBAGE")))
+
+k = key_as_matrix("")
+
+print_rectangle(k)
+
+crack(text, k)

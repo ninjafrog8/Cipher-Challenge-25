@@ -120,7 +120,156 @@ def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
 
     return output
 
-def key_from_digrams(d1 : str, d2 : str):
+DIGRAPH_FREQ = {
+    "TH": 1.52,
+    "HE": 1.28,
+    "IN": 0.94,
+    "ER": 0.94,
+    "AN": 0.82,
+    "RE": 0.68,
+    "ND": 0.63,
+    "AT": 0.59,
+    "ON": 0.57,
+    "NT": 0.56,
+    "HA": 0.56,
+    "ES": 0.56,
+    "ST": 0.55,
+    "EN": 0.55,
+    "ED": 0.53,
+    "TO": 0.52,
+    "IT": 0.50,
+    "OU": 0.50,
+    "EA": 0.47,
+    "HI": 0.46,
+    "IS": 0.46,
+    "OR": 0.43,
+    "TI": 0.34,
+    "AS": 0.33,
+    "TE": 0.27,
+    "ET": 0.19,
+    "NG": 0.18,
+    "OF": 0.16,
+    "AL": 0.09,
+    "DE": 0.09,
+    "SE": 0.08,
+    "LE": 0.08,
+    "SA": 0.06,
+    "SI": 0.05,
+    "AR": 0.04,
+    "VE": 0.04,
+    "RA": 0.04,
+    "LD": 0.02,
+    "UR": 0.02
+}
+def score_text(text, remove_char = ""):
+    text = plaintext(text).replace(remove_char, "")
+
+    score = 0
+
+    for pair, frequency in list(DIGRAPH_FREQ.items()):
+        count = text.count(pair)
+        score += count * frequency
+
+    return score
+
+import numpy as np
+from random import randint as ri
+from random import choice
+
+def r5():
+    return ri(0,4)
+
+def two_nums():
+    num1 = r5()
+    num2 = choice([x for x in range(5) if x != num1])
+
+    return num1, num2
+def crack(text, start_key = list[list[int]]):
+
+    best_key = np.array(start_key)
+
+    current_text = text
+
+    last_score = score_text(current_text)
+
+    attempts = 0
+
+    while True:
+        current_key = transform_key_randomly(best_key.copy(), attempts < 100)
+
+        transformed = playfair_transform_matrix(current_text, current_key.tolist())
+
+        score = score_text(transformed)
+
+        if score > last_score:
+            best_key = current_key
+            last_score = score
+
+            print(attempts)
+            pretty_print(transformed.replace(" ", ""))
+            print(score)
+            print_rectangle(best_key)
+
+        attempts += 1
+
+
+
+def swap_rows(grid : np.ndarray, row1, row2):
+    grid[[row1, row2]] = grid[[row2, row1]]
+    return grid#
+
+def swap_columns(grid : np.ndarray, col1, col2):
+    grid[:, [col1, col2]] = grid[:, [col2, col1]]
+    return grid
+
+def transform_key_randomly(npkey : np.ndarray, big = False) -> np.ndarray:
+    start = 0 if big else 3
+
+    operation = ri(start, 5)
+
+    num1, num2 = two_nums()
+
+    match operation:
+
+        case 0:
+            npkey = np.rot90(npkey, k=ri(1, 3), axes=(0, 1))
+        case 1:
+            npkey = np.flip(npkey, axis=0)
+        case 2:
+            npkey = np.flip(npkey, axis=1)
+
+        case 3:
+            # print(f"ROWS {num1} AND {num2}")
+            #
+            # print_rectangle(npkey)
+            # npkey[[num1, num2]] = npkey[[num2, num1]]
+            npkey = swap_rows(npkey, num1, num2)
+
+            # print_rectangle(npkey)
+
+        case 4:
+
+            # print(f"COLUMNS {num1} AND {num2}")
+            #
+            # print_rectangle(npkey)
+            npkey = swap_columns(npkey, num1, num2)
+            # print_rectangle(npkey)
+
+
+        case 5:
+
+            x1, x2, y1, y2 = [r5() for _ in range(4)]
+
+
+            # print(f"SWAP X{x1} AND X{x2} AND Y{y1} AND Y{y2}")
+
+            # print_rectangle(npkey)
+            npkey[x1, y1], npkey[x2, y2] = npkey[x2, y2], npkey[x1, y1]
+            # print_rectangle(npkey)
+
+            # npkey = npkey.T
+
+    return npkey
 
 def test():
     text = "hide the gold in the tree stump"
@@ -133,3 +282,5 @@ def test():
     print(plaintext(playfair_transform_matrix(transformed, key, True)))
 
 # test()
+
+# def test_transforms
