@@ -11,16 +11,16 @@ predicted_frequency = readj("7a_decoded_letter_frequency.json")
 
 pretty_print(text)
 
+def test(key):
 
+    k = key_as_matrix(key)
 
-# k = key_as_matrix("FACBN WZYXV RUTSQ EODKG PIMLH")
+    transformed = playfair_decrypt_matrix(text, k)
 
-k = key_as_matrix("DICKENS")
+    score = score_text(transformed)
 
-print_rectangle(k)
+    playfair_display(transformed, text, k, score)
 
-out = playfair_transform_matrix(text, k)
+test("GOLDEN")
 
-pretty_print(out.replace(" ", ""))
-
-# crack(text, k)
+# test("FACBN WZYXV RUTSQ EODKG PIMLH")

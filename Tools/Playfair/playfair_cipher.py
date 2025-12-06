@@ -9,9 +9,11 @@ def key_as_matrix(key):
 
     out_key = ""
     for char in key:
-        if not char in out_key:
-            if char == "J": out_key += "I"
-            else: out_key += char
+        c = char
+        if c == "J": c = "I"
+
+        if not c in out_key:
+            out_key += c
 
 
     for char in get_alphabet():
@@ -58,7 +60,7 @@ def digrams_from_text(text : str, between_padding : str = "X", end_padding : str
 def find_char_in_key(char, key : list[list[str]]) -> tuple[int, int] | None:
     char = plaintext(char)[0]
 
-    if char == "J": char = "I"
+    char = char.replace("J", "I")
 
     for y, row in enumerate(key):
         if char in row: return row.index(char), y
@@ -74,6 +76,9 @@ def playfair_transform(text, key : str, reverse = False) -> str:
 
 def playfair_decrypt(text, key : str) -> str:
     return playfair_transform(text, key, True)
+
+def playfair_decrypt_matrix(text, key : list[list[str]]):
+    return playfair_transform_matrix(text, key, True)
 
 def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
     digrams = digrams_from_text(text)
@@ -186,11 +191,17 @@ def two_nums():
 def insert(s, index, value):
     return s[:index] + value + s[index:]
 def fill_spaces(original, new):
+    out = ""
 
-    for i, char in enumerate(original):
-        if char == " ": new = insert(new, i, " ")
+    queue = [x for x in new]
 
-    return new
+    for char in plaintext(original, False):
+        if char == " ":
+            out += " "
+        else:
+            out += queue.pop(0)
+
+    return out
 
 extra_words = [
     "PRESIDENT",
@@ -215,9 +226,8 @@ def crack(text, start_key = list[list[int]]):
     best_key = np.random.permutation(best_key.flatten()).reshape(5, 5)
 
 
-    current_text = start_text
 
-    last_score = score_text(current_text)
+    last_score = score_text(start_text)
 
     attempts = 0
 
@@ -228,7 +238,7 @@ def crack(text, start_key = list[list[int]]):
         for i in range(3):
             current_key = transform_key_randomly(current_key, True)
 
-        transformed = playfair_transform_matrix(current_text, current_key.tolist())
+        transformed = playfair_decrypt_matrix(start_text, current_key.tolist())
         prettier = fill_spaces(start_text, transformed.replace(" ", ""))
 
         # score = score_text(transformed)
@@ -334,6 +344,15 @@ def test():
     print(transformed)
 
     print(plaintext(playfair_transform_matrix(transformed, key, True)))
+
+def playfair_display(transformed, original_text, key, score):
+    pretty_print(fill_spaces(original_text, transformed.replace(" ", "")))
+    print(score)
+    print_rectangle(key)
+
+def playfair_display_auto(text, key, score):
+    transformed = playfair_decrypt_matrix(text, key)
+    playfair_display(transformed, text, key, score)
 
 # test()
 
