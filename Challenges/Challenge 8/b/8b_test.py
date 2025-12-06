@@ -21,6 +21,13 @@ def test(key):
 
     playfair_display(transformed, text, k, score)
 
-test("GOLDEN")
+# test("GOLDEN")
+
+out = playfair_decrypt(text, "GOLDEN")
+
+prettier = fill_spaces(text, out.replace(" ", ""))
+
+write("8b_decoded.txt", prettier)
 
 # test("FACBN WZYXV RUTSQ EODKG PIMLH")
+
