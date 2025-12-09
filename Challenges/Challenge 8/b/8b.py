@@ -1,8 +1,8 @@
-from Tools.Substitution.substitution_decoder import *
-from Tools.Ciphers import *
-from Tools.Vigenere.vigenere_decoder import *
-from Tools.Transposition.transposition_cipher_decoder import *
-from Tools.Playfair.playfair_cipher import *
+from Classes.Substitution.substitution_decoder import *
+from Classes.Ciphers import *
+from Classes.Vigenere.vigenere_decoder import *
+from Classes.Transposition.transposition_cipher_decoder import *
+from Classes.Playfair.playfair_cipher import *
 
 text = readftxt("8b", False)
 text_stripped = readftxt("8b", True)

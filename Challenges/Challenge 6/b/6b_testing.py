@@ -1,6 +1,6 @@
-from Tools.Substitution.substitution_decoder import *
-from Tools.Ciphers import *
-from Tools.Caeser.caeser_decoder import *
+from Classes.Substitution.substitution_decoder import *
+from Classes.Ciphers import *
+from Classes.Caeser.caeser_decoder import *
 
 from colorama import Fore
 

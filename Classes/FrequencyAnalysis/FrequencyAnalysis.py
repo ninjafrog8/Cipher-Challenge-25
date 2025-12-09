@@ -1,4 +1,4 @@
-from Tools.Ciphers import *
+from Classes.Ciphers import *
 
 
 def letter_frequency(inp):
@@ -52,10 +52,10 @@ def possible_strings_by_frequency(inp, substring):
     return possible_words
 
 def expected_frequency():
-    return readj("C:/Users/tomas/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
+    return readj("C:/Users/tomas/Desktop/Coding 22-09-25/Cipher-Challenge-25/Classes/FrequencyAnalysis/expected_frequency.json")
 
 # def expected_frequency():
-    # return readj("C:/Users/tomas/OneDrive/Desktop/Coding 22-09-25/Cipher-Challenge-25/Tools/FrequencyAnalysis/expected_frequency.json")
+    # return readj("C:/Users/tomas/OneDrive/Desktop/Coding 22-09-25/Cipher-Challenge-25/Classes/FrequencyAnalysis/expected_frequency.json")
 
 def frequency_analysis_map(inp : str):
     normal = sort_items_by_frequency(expected_frequency())

@@ -1,6 +1,6 @@
-from Tools.Substitution.substitution_decoder import *
-from Tools.Ciphers import *
-from Tools.Vigenere.vigenere_decoder import *
+from Classes.Substitution.substitution_decoder import *
+from Classes.Ciphers import *
+from Classes.Vigenere.vigenere_decoder import *
 
 text = readftxt("7a")
 

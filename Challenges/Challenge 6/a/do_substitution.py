@@ -1,4 +1,4 @@
-from Tools.Substitution.substitution_decoder import *
+from Classes.Substitution.substitution_decoder import *
 
 # challenge = input("What challenge: ").lower().strip()
 challenge = "6a_trans"

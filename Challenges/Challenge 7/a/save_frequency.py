@@ -1,5 +1,5 @@
-from Tools.Ciphers import *
-from Tools.FrequencyAnalysis.FrequencyAnalysis import *
+from Classes.Ciphers import *
+from Classes.FrequencyAnalysis.FrequencyAnalysis import *
 
 name = input("textfile name (without extension): ")
 

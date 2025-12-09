@@ -1,8 +1,8 @@
 
-from Tools.FrequencyAnalysis.FrequencyAnalysis import *
-from Tools.Substitution.substitution_decoder import *
+from Classes.FrequencyAnalysis.FrequencyAnalysis import *
+from Classes.Substitution.substitution_decoder import *
 
-from Tools.Caeser.caeser_decoder import *
+from Classes.Caeser.caeser_decoder import *
 
 text = read("b.txt")
 

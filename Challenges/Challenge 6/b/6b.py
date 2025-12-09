@@ -1,4 +1,4 @@
-from Tools.Vigenere.vigenere_decoder import *
+from Classes.Vigenere.vigenere_decoder import *
 
 text = read("6b.txt").replace(" ", "")
 

@@ -1,5 +1,5 @@
-from Tools.Transposition.transposition_cipher_decoder import *
-from Tools.Ciphers import *
+from Classes.Transposition.transposition_cipher_decoder import *
+from Classes.Ciphers import *
 
 text = read("a.txt")
 

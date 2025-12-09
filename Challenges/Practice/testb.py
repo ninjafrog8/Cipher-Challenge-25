@@ -1,5 +1,5 @@
-from Tools.Substitution.substitution_decoder import *
-from Tools.Ciphers import *
+from Classes.Substitution.substitution_decoder import *
+from Classes.Ciphers import *
 
 text = read("1b.txt")
 
