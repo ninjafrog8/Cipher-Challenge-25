@@ -1,4 +1,6 @@
 
+
+# todo - seperating this from original is silly, replace 'original'
 class Alphabet:
     LETTERS = [chr(x) for x in range(ord('A'), ord('Z') + 1)]
 

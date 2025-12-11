@@ -31,3 +31,5 @@ def pretty_print_string(long_paragraph, size = 200):
             out += p(t)
     out += p("")
     return out
+
+# todo print in blocks of 5 for easier reading

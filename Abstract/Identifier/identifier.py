@@ -1,6 +1,17 @@
 from Util.common_util import *
 
 
+class Util:
+    @staticmethod
+    def count_duplicates(text):
+        t = text
+        pairs = [(char, t[i + 1]) for i, char in enumerate(t) if i < len(t) - 1]
+        return Util.count_duplicates_pairs(pairs)
+
+    @staticmethod
+    def count_duplicates_pairs(pairs):
+        return [a == b for a, b in pairs].count(True)
+
 class Identify:
 
     ENGLISH = read_plain("Samples/this_english.txt")
@@ -21,21 +32,30 @@ class Identify:
             return pairs
 
 
+
+
     def assess_playfair(self):
         t = self.encrypted
 
         is_even = len(t) % 2 == 0
 
-        count_general_duplicates = [t for i, char in enumerate(t)]
+        count_general_duplicates =  Util.count_duplicates(t)
+
+        count_pairs_duplicates = Util.count_duplicates_pairs(Identify.Playfair.as_pairs(t))
+
 
 
 def test():
     playfair = Identify.PLAYFAIR_SAMPLE
     random_string = Identify.RANDOM_SAMPLE
 
-    pairs = Identify.Playfair.as_pairs(playfair)
+    pretty_print(playfair)
 
-    print(pairs)
+    # pairs = Identify.Playfair.as_pairs(playfair)
+    # print(pairs)
+
+    p = Identify(playfair)
+    p.assess_playfair()
 
 test()
 
