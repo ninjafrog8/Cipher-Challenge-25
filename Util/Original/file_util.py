@@ -1,3 +1,4 @@
+from Util.New.text_util import to_plaintext, to_plaintext_no_spaces
 from text_util import *
 
 import json
@@ -12,6 +13,12 @@ def readf(file_name : str, nowhitespace=True):
     if not nowhitespace: return t
 
     return t.replace(" ", "")
+
+def read_plain_whitespace(file_name : str):
+    return to_plaintext(read(file_name))
+
+def read_plain(file_name : str):
+    return to_plaintext_no_spaces(read(file_name))
 
 def readftxt(text_name : str, nowhitespace=True):
     return readf(text_name + ".txt", nowhitespace)
