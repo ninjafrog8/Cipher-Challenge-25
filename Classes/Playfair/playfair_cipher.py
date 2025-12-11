@@ -1,7 +1,4 @@
-from Classes.Substitution.substitution_decoder import *
-from Classes.Ciphers import *
-from Classes.Vigenere.vigenere_decoder import *
-from Classes.Transposition.transposition_cipher_decoder import *
+from Abstract.Transposition.transposition_cipher_decoder import *
 
 
 def key_as_matrix(key):

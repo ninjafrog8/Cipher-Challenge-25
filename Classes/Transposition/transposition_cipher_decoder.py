@@ -1,7 +1,3 @@
-from Classes.Caeser.caeser_decoder import *
-from Classes.FrequencyAnalysis.FrequencyAnalysis import *
-from Classes.Ciphers import *
-
 class TranspositionDecoder:
 
 

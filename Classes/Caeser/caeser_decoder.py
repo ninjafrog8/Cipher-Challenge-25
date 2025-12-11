@@ -1,7 +1,4 @@
-
-from Classes.Ciphers import *
-
-from Classes.FrequencyAnalysis.FrequencyAnalysis import *
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
 
 def find_key(a : str, b : str) -> int:
     return diff(b, a)

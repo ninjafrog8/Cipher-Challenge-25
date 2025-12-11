@@ -1,8 +1,6 @@
-from string import whitespace
-
-from Classes.Caeser.caeser_decoder import *
-from Classes.FrequencyAnalysis.FrequencyAnalysis import *
-from Classes.Ciphers import *
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
+from Util.common_util import *
+from Abstract.polyalphabetic import AlphabetMap
 
 
 class SubstitutionAlphabetMap (AlphabetMap):
