@@ -12,3 +12,6 @@ Classes/__pycache__/Ciphers.cpython-313.pyc
 Classes/Caeser/__pycache__/caeserCIP.cpython-313.pyc
 Classes/FrequencyAnalysis/__pycache__/FrequencyAnalysis.cpython-313.pyc
 Classes/Substitution/__pycache__/substitutionCIP.cpython-313.pyc
+*.iml
+/.idea
+/cmake-build-debug
