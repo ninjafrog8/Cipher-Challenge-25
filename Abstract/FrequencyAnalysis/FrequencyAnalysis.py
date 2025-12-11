@@ -110,6 +110,25 @@ def compare_frequencies(freq1 : dict[str, float], freq2 : dict[str, float]):
 
     return sorted_dict(new, lambda item: item[1]["proportion"], reverse=True)
 
+# does not necessarily need to be sorted, or even use letters in its inputs
+def ordered_frequency_diff_flexible(freq1 : dict[str, float], freq2 : dict[str, float]):
+
+    proportions = list(sorted_dict(freq2).values())
+
+    new = {}
+
+    indexes = {x: i for i, x in enumerate(sorted_dict(freq1).keys())}
+
+    for key in freq1.keys():
+        this_val = freq1[key]
+        this_index = indexes[key]
+
+        new[key] = {
+            "match_diff": this_val - proportions[this_index]
+        }
+
+    return new
+
 
 def assess_frequency(compare : dict[str, dict]):
 
@@ -117,6 +136,11 @@ def assess_frequency(compare : dict[str, dict]):
 
 def assess_frequency_distribution(compare : dict[str, dict]):
     return sum([abs(x["match_diff"]) for x in compare.values()])
+
+def assess_frequency_distribution_text(inp1, against :  dict[str, float]):
+
+    analysis = compare_frequency_text(inp1, against)
+    return assess_frequency_distribution(analysis)
 
 
 # once an environment is setup or learn how to make a file path from repo, this can be a file
@@ -158,3 +182,19 @@ def search_for_hits(inp : str, additional_words):
         points += inp.count(word) * 3 * len(word)
 
     return points
+
+def digram_frequency_proportional(pairs):
+    l = len(pairs)
+    add = 100.0 / l
+
+    out : dict[str, float] = {}
+
+    for a in get_alphabet():
+        for b in get_alphabet():
+            out[a + b] = 0.0
+
+    for pair in pairs:
+
+        out[pair] += add
+
+    return sorted_dict(out)

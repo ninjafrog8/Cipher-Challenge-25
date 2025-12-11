@@ -27,7 +27,7 @@ def rectangle_as_string(matrix):
 def print_rectangle(matrix):
     print(rectangle_as_string(matrix))
 
-def digrams_from_text(text : str, between_padding : str = "X", end_padding : str = "X", replace_j = True):
+def digraphs_from_text(text : str, between_padding : str = "X", end_padding : str = "X", replace_j = True):
     out = []
 
     text = plaintext(text).replace("J", "I" if replace_j else "J")
@@ -78,7 +78,7 @@ def playfair_decrypt_matrix(text, key : list[list[str]]):
     return playfair_transform_matrix(text, key, True)
 
 def playfair_transform_matrix(text, key : list[list[str]], reverse = False):
-    digrams = digrams_from_text(text)
+    digrams = digraphs_from_text(text)
 
     output = ""
 

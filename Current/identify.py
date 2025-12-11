@@ -1,2 +1,21 @@
+from Abstract.Identifier.identifier import Identify
 from Util.common_util import *
 
+ciphertext9a = read_plain("Current/9a.txt")
+ciphertext9b = read_plain("Current/9b.txt")
+
+a = Identify(ciphertext9a)
+b = Identify(ciphertext9b)
+
+control1 = Identify(Identify.PLAYFAIR_SAMPLE)
+control2 = Identify(Identify.VIGENERE_SAMPLE)
+control3 = Identify(Identify.RANDOM_SAMPLE)
+
+
+a.assess_playfair()
+
+b.assess_playfair()
+
+control1.assess_playfair()
+control2.assess_playfair()
+control3.assess_playfair()

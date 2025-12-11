@@ -1,3 +1,6 @@
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import letter_frequency_proportional, assess_frequency_distribution, \
+    assess_frequency_distribution_text, digram_frequency_proportional, ordered_frequency_diff_flexible, \
+    compare_frequencies
 from Util.common_util import *
 
 
@@ -5,6 +8,7 @@ class Util:
     @staticmethod
     def count_duplicates(text):
         t = text
+
         pairs = [(char, t[i + 1]) for i, char in enumerate(t) if i < len(t) - 1]
         return Util.count_duplicates_pairs(pairs)
 
@@ -14,36 +18,91 @@ class Util:
 
 class Identify:
 
-    ENGLISH = read_plain("Samples/this_english.txt")
-    PLAYFAIR_SAMPLE = read_plain("Samples/playfair.txt")
-    VIGENERE_SAMPLE = read_plain("Samples/vigenere.txt")
-    RANDOM_SAMPLE = read_plain("Samples/random_string.txt")
+    ENGLISH = read_plain("Abstract/Identifier/Samples/this_english.txt")
+    PLAYFAIR_SAMPLE = read_plain("Abstract/Identifier/Samples/playfair.txt")
+    VIGENERE_SAMPLE = read_plain("Abstract/Identifier/Samples/vigenere.txt")
+    RANDOM_SAMPLE = read_plain("Abstract/Identifier/Samples/random_string.txt")
+
+    ENGLISH_LETTER_FREQUENCY = letter_frequency_proportional(ENGLISH)
     def __init__(self, text : str):
         self.encrypted = to_plaintext(text)
 
-
     class Playfair:
         @staticmethod
-        def as_pairs(text):
+        def get_digrams(text):
             pairs = []
+
+            text = text[:len(text) - (len(text) % 2)]
+
             for i in range(0, len(text), 2):
                 pairs.append(text[i:i+2])
 
             return pairs
 
+        @staticmethod
+        def digram_distribution_text(a, b):
+            ad = Identify.Playfair.get_digrams(a)
+            bd = Identify.Playfair.get_digrams(b)
 
+            ap = digram_frequency_proportional(ad)
+            bp = digram_frequency_proportional(bd)
+
+            # printd(ap)
+
+            # printd(bp)
+
+            compared_frequencies = ordered_frequency_diff_flexible(ap, bp)
+
+            # printd(compared_frequencies)
+
+            dist = assess_frequency_distribution(compared_frequencies)
+
+            # print(dist)
+
+            return dist
+
+        @staticmethod # todo maybe distribution should be against itself??? eg if everything is 0.01 or equally different then maybe this is the better metric to see how well digram structure has been preserved or if its random
+        def digram_distribution(digrams):
+            a = digram_frequency_proportional(digrams)
+            b = digram_frequency_proportional(Identify.Playfair.get_digrams(Identify.ENGLISH))
+
+            # printd(a)
+
+            # printd(b)
+
+            compared_frequencies = ordered_frequency_diff_flexible(a, b)
+
+            # printd(compared_frequencies)
+
+            return assess_frequency_distribution(compared_frequencies)
 
 
     def assess_playfair(self):
+        ## todo maybe make a 'assess' class or struct - see how many properties or 'testcases' a text to qualify for being a cipher
+
         t = self.encrypted
 
         is_even = len(t) % 2 == 0
 
+        pretty_print(t)
+
+        print(["): IS NOT EVEN", "!! IS EVEN"][int(is_even)])
+
         count_general_duplicates =  Util.count_duplicates(t)
 
-        count_pairs_duplicates = Util.count_duplicates_pairs(Identify.Playfair.as_pairs(t))
 
+        pairs = Identify.Playfair.get_digrams(t)
+        count_pairs_duplicates = Util.count_duplicates_pairs(pairs)
 
+        print(f"{count_general_duplicates} duplicates and {count_pairs_duplicates} duplicate digrams in text")
+
+        letter_freq_distribution = assess_frequency_distribution_text(t, Identify.ENGLISH_LETTER_FREQUENCY)
+
+        print(f"{["!! Highish letter distribution", "-- Lowish letter distribution (likely another cipher)"][int(letter_freq_distribution < 17)]} letter distribution ({letter_freq_distribution})")
+
+        digram_frequency_distribution = Identify.Playfair.digram_distribution(pairs)
+
+        print(f"{["): Highish digram distribution (random)", "!! Lowish digram distribution (digram structure preserved, so may be a playfair)"][int(digram_frequency_distribution < 30)]} letter distribution ({digram_frequency_distribution})")
 
 def test():
     playfair = Identify.PLAYFAIR_SAMPLE
@@ -57,6 +116,12 @@ def test():
     p = Identify(playfair)
     p.assess_playfair()
 
-test()
+# def test2():
+#     ex = read_plain("Examples/8b.txt")
+#
+#     Identify.Playfair.digram_distribution_text(ex, Identify.ENGLISH)
 
+
+# test()
+# test2()
 
