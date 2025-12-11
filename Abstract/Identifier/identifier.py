@@ -3,11 +3,13 @@ from Util.common_util import *
 
 class Identify:
 
+    ENGLISH = read_plain("Samples/this_english.txt")
+    PLAYFAIR_SAMPLE = read_plain("Samples/playfair.txt")
+    VIGENERE_SAMPLE = read_plain("Samples/vigenere.txt")
+    RANDOM_SAMPLE = read_plain("Samples/random_string.txt")
     def __init__(self, text : str):
         self.encrypted = to_plaintext(text)
 
-        self.playfair_sample = read_plain(text)
-        self.vigenere_sample = read_plain(text)
 
     class Playfair:
         @staticmethod
@@ -19,8 +21,22 @@ class Identify:
             return pairs
 
 
-    def playfair(self):
-        pass
+    def assess_playfair(self):
+        t = self.encrypted
 
+        is_even = len(t) % 2 == 0
+
+        count_general_duplicates = [t for i, char in enumerate(t)]
+
+
+def test():
+    playfair = Identify.PLAYFAIR_SAMPLE
+    random_string = Identify.RANDOM_SAMPLE
+
+    pairs = Identify.Playfair.as_pairs(playfair)
+
+    print(pairs)
+
+test()
 
 

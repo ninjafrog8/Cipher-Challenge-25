@@ -1,5 +1,4 @@
 from Util.New.text_util import to_plaintext, to_plaintext_no_spaces
-from text_util import *
 
 import json
 
