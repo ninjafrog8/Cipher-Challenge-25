@@ -11,11 +11,7 @@ control1 = Identify(Identify.PLAYFAIR_SAMPLE)
 control2 = Identify(Identify.VIGENERE_SAMPLE)
 control3 = Identify(Identify.RANDOM_SAMPLE)
 
+for x, n in zip([a, b, control1, control2, control3], ["9a", "9b", "playfair_sample", "vigenere_sample", "random_sample"]):
+    x.assess_vigenere(n)
 
-a.assess_playfair()
 
-b.assess_playfair()
-
-control1.assess_playfair()
-control2.assess_playfair()
-control3.assess_playfair()

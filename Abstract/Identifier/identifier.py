@@ -1,6 +1,7 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import letter_frequency_proportional, assess_frequency_distribution, \
     assess_frequency_distribution_text, digram_frequency_proportional, ordered_frequency_diff_flexible, \
     compare_frequencies
+from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.common_util import *
 
 from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
@@ -64,36 +65,45 @@ class Identify:
             return assess_frequency_distribution(compared_frequencies)
 
 
+    def assess_vigenere(self, identifier = None):
+        text = self.encrypted
+        pretty_print(text)
+        if identifier is not None: print(identifier)
+
+        get_factors = lambda l: [i for i in range(1, l) if l % i == 0]
+
+        factors_property = cProperty("KEY LENGTH FACTORS", lambda t: get_factors(len(t)))
+
+        ic_property = cProperty("INDEX OF COINCIDENCE", lambda t : Util.count_duplicates(t) / len(t))
+
+        v = VigenereDecoder(text, Identify.ENGLISH_LETTER_FREQUENCY, [])
+
+        likeliest_key_length = cProperty("LIKELIEST KEY LENGTH", lambda t : v.lowest_key_length(20))
+
+
+
+        vigenere = cAssessment("VIGENERE", {
+            likeliest_key_length : lambda x: x[0] < 15
+        })
+
+        vigenere.assess(text)
+
     def assess_playfair(self):
-        ## todo maybe make a 'assess' class or struct - see how many properties or 'testcases' a text to qualify for being a cipher
 
         text = self.encrypted
-
         pretty_print(text)
 
         is_even = cProperty("IS EVEN", lambda t: len(t) % 2 == 0)
 
-
-        # print(["): IS NOT EVEN", "!! IS EVEN"][int(is_even)])
-
         count_general_duplicates = cProperty("LETTER DUPLICATES", lambda t : Util.count_duplicates(t))
-
-
-        pairs = Identify.Playfair.get_digrams(text)
 
         p = lambda t: Identify.Playfair.get_digrams(t)
 
         count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda t: Util.count_duplicates_pairs( p(t) ) )
 
-        # print(f"{count_general_duplicates} duplicates and {count_pairs_duplicates} duplicate digrams in text")
-
         letter_freq_distribution = cProperty("LETTER FREQUENCY DISTRIBUTION", lambda t : assess_frequency_distribution_text(t, Identify.ENGLISH_LETTER_FREQUENCY))
 
-        # print(f"{["!! Highish letter distribution", "-- Lowish letter distribution (likely another cipher)"][int(letter_freq_distribution < 17)]} letter distribution ({letter_freq_distribution})")
-
         digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda t : Identify.Playfair.digram_distribution(p(t)))
-
-        # print(f"{["): Highish digram distribution (random)", "!! Lowish digram distribution (digram structure preserved, so may be a playfair)"][int(digram_frequency_distribution < 30)]} letter distribution ({digram_frequency_distribution})")
 
         playair = cAssessment("PLAYFAIR", {
             is_even : lambda x: x,

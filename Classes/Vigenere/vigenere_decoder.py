@@ -139,7 +139,7 @@ class VigenereDecoder:
                 lowest = avg_distribution
                 lowest_index = i
 
-        return lowest_index
+        return lowest, lowest_index
 
     # TODO
 
@@ -178,7 +178,7 @@ class VigenereDecoder:
         return best_key
 
     def solve_fully(self):
-        best_key_length = self.lowest_key_length()
+        _, best_key_length = self.lowest_key_length()
 
         self.solve_at_key_length(best_key_length)
 
