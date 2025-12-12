@@ -80,7 +80,10 @@ class Identify:
 
 
         pairs = Identify.Playfair.get_digrams(text)
-        count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda p: Util.count_duplicates_pairs( p ) )
+
+        p = lambda t: Identify.Playfair.get_digrams(t)
+
+        count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda t: Util.count_duplicates_pairs( p(t) ) )
 
         # print(f"{count_general_duplicates} duplicates and {count_pairs_duplicates} duplicate digrams in text")
 
@@ -88,9 +91,19 @@ class Identify:
 
         # print(f"{["!! Highish letter distribution", "-- Lowish letter distribution (likely another cipher)"][int(letter_freq_distribution < 17)]} letter distribution ({letter_freq_distribution})")
 
-        digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda p : Identify.Playfair.digram_distribution(p))
+        digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda t : Identify.Playfair.digram_distribution(p(t)))
 
         # print(f"{["): Highish digram distribution (random)", "!! Lowish digram distribution (digram structure preserved, so may be a playfair)"][int(digram_frequency_distribution < 30)]} letter distribution ({digram_frequency_distribution})")
+
+        playair = cAssessment("PLAYFAIR", {
+            is_even : lambda x: x,
+            count_general_duplicates : lambda x: True,
+            count_pairs_duplicates : lambda x: x == 0,
+            letter_freq_distribution : lambda x: x > 15,
+            digram_frequency_distribution : lambda x: x < 30
+        })
+
+        playair.assess(text)
 
 def test():
     playfair = Identify.PLAYFAIR_SAMPLE
