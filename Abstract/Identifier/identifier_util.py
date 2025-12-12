@@ -14,11 +14,13 @@ class Property:
 
         ## todo maybe data for testcases here?? thus property is a quantity and testcase is a bool (with different passcases??)
 
-    def test_outcome(self, text):
-        return self.format(self.test(text))
-    def format(self, outcome):
+    def display_outcome(self, text):
+        outcome = self.test(text)
         return f"'{self.name}' with outcome: {outcome}"
-    
+
+    def display_print_outcome(self, text):
+        print(self.display_outcome(text))
+
     def test_for_pass(self, test_input, pass_case = lambda x: x):
 
         outcome = self.test(test_input)

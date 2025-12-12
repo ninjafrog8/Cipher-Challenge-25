@@ -67,20 +67,21 @@ class Identify:
 
     def assess_vigenere(self, identifier = None):
         text = self.encrypted
-        pretty_print(text)
+        # pretty_print(text)
         if identifier is not None: print(identifier)
 
-        get_factors = lambda l: [i for i in range(1, l) if l % i == 0]
+        get_factors = lambda l: [i for i in range(2, l) if l % i == 0]
 
-        factors_property = cProperty("KEY LENGTH FACTORS", lambda t: get_factors(len(t)))
+        factors_property = cProperty("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
 
         ic_property = cProperty("INDEX OF COINCIDENCE", lambda t : Util.count_duplicates(t) / len(t))
 
         v = VigenereDecoder(text, Identify.ENGLISH_LETTER_FREQUENCY, [])
 
-        likeliest_key_length = cProperty("LIKELIEST KEY LENGTH", lambda t : v.lowest_key_length(20))
+        likeliest_key_length = cProperty("KEY LENGTH", lambda t : v.lowest_key_length(20))
 
-
+        factors_property.display_print_outcome(text)
+        ic_property.display_print_outcome(text)
 
         vigenere = cAssessment("VIGENERE", {
             likeliest_key_length : lambda x: x[0] < 15
@@ -88,10 +89,12 @@ class Identify:
 
         vigenere.assess(text)
 
-    def assess_playfair(self):
+    def assess_playfair(self, identifier = None):
 
         text = self.encrypted
-        pretty_print(text)
+        # pretty_print(text)
+
+        if identifier is not None: print(identifier)
 
         is_even = cProperty("IS EVEN", lambda t: len(t) % 2 == 0)
 

@@ -129,6 +129,7 @@ class VigenereDecoder:
     def lowest_key_length(self, end = 10):
         import math
 
+        second_lowest = math.inf
         lowest = math.inf
         lowest_index = -1
 
@@ -136,10 +137,12 @@ class VigenereDecoder:
             avg_distribution = self.try_key_length(i)
 
             if avg_distribution < lowest:
+                second_lowest = lowest
+
                 lowest = avg_distribution
                 lowest_index = i
 
-        return lowest, lowest_index
+        return lowest, lowest_index, second_lowest
 
     # TODO
 
@@ -178,9 +181,11 @@ class VigenereDecoder:
         return best_key
 
     def solve_fully(self):
-        _, best_key_length = self.lowest_key_length()
+        _, best_key_length, _ = self.lowest_key_length()
 
-        self.solve_at_key_length(best_key_length)
+        best_key = self.solve_at_key_length(best_key_length)
+
+        return self.key_transform(best_key)
 
 
     def group_by_length(self, length):
