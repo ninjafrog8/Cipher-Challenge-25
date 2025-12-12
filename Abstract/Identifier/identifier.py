@@ -3,6 +3,7 @@ from Abstract.FrequencyAnalysis.FrequencyAnalysis import letter_frequency_propor
     compare_frequencies
 from Util.common_util import *
 
+from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
 class Util:
     @staticmethod
     def count_duplicates(text):
@@ -46,17 +47,9 @@ class Identify:
             ap = digram_frequency_proportional(ad)
             bp = digram_frequency_proportional(bd)
 
-            # printd(ap)
-
-            # printd(bp)
-
             compared_frequencies = ordered_frequency_diff_flexible(ap, bp)
 
-            # printd(compared_frequencies)
-
             dist = assess_frequency_distribution(compared_frequencies)
-
-            # print(dist)
 
             return dist
 
@@ -65,13 +58,8 @@ class Identify:
             a = digram_frequency_proportional(digrams)
             b = digram_frequency_proportional(Identify.Playfair.get_digrams(Identify.ENGLISH))
 
-            # printd(a)
-
-            # printd(b)
-
             compared_frequencies = ordered_frequency_diff_flexible(a, b)
 
-            # printd(compared_frequencies)
 
             return assess_frequency_distribution(compared_frequencies)
 
