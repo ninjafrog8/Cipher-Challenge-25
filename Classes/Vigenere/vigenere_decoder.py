@@ -1,4 +1,5 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
+from Abstract.Identifier.samples import Samples
 
 VIGENERE_LOOKUP = [
     [wrap_letter_from_index(i + j) for i in range(alphabet_length())] for j in range(alphabet_length())
@@ -198,3 +199,11 @@ class VigenereDecoder:
 
     def key_transform(self, key):
         return decode_vigenere(self.uncracked, key)
+
+    @staticmethod
+    def default(uncencrypted):
+
+        extra_words = readj("Abstract/extra_words.json")
+        v = VigenereDecoder(uncencrypted, Samples.ENGLISH_LETTER_FREQUENCY, extra_words)
+
+        return v

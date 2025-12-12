@@ -5,6 +5,8 @@ from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.common_util import *
 
 from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
+
+from Abstract.Identifier.samples import Samples
 class Util:
     @staticmethod
     def count_duplicates(text):
@@ -19,12 +21,7 @@ class Util:
 
 class Identify:
 
-    ENGLISH = read_plain("Abstract/Identifier/Samples/this_english.txt")
-    PLAYFAIR_SAMPLE = read_plain("Abstract/Identifier/Samples/playfair.txt")
-    VIGENERE_SAMPLE = read_plain("Abstract/Identifier/Samples/vigenere.txt")
-    RANDOM_SAMPLE = read_plain("Abstract/Identifier/Samples/random_string.txt")
 
-    ENGLISH_LETTER_FREQUENCY = letter_frequency_proportional(ENGLISH)
     def __init__(self, text : str):
         self.encrypted = to_plaintext(text)
 
@@ -57,7 +54,7 @@ class Identify:
         @staticmethod # todo maybe distribution should be against itself??? eg if everything is 0.01 or equally different then maybe this is the better metric to see how well digram structure has been preserved or if its random
         def digram_distribution(digrams):
             a = digram_frequency_proportional(digrams)
-            b = digram_frequency_proportional(Identify.Playfair.get_digrams(Identify.ENGLISH))
+            b = digram_frequency_proportional(Identify.Playfair.get_digrams(Samples.ENGLISH))
 
             compared_frequencies = ordered_frequency_diff_flexible(a, b)
 
@@ -76,7 +73,7 @@ class Identify:
 
         ic_property = cProperty("INDEX OF COINCIDENCE", lambda t : Util.count_duplicates(t) / len(t))
 
-        v = VigenereDecoder(text, Identify.ENGLISH_LETTER_FREQUENCY, [])
+        v = VigenereDecoder(text, Samples.ENGLISH_LETTER_FREQUENCY, [])
 
         likeliest_key_length = cProperty("KEY LENGTH", lambda t : v.lowest_key_length(20))
 
@@ -104,7 +101,7 @@ class Identify:
 
         count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda t: Util.count_duplicates_pairs( p(t) ) )
 
-        letter_freq_distribution = cProperty("LETTER FREQUENCY DISTRIBUTION", lambda t : assess_frequency_distribution_text(t, Identify.ENGLISH_LETTER_FREQUENCY))
+        letter_freq_distribution = cProperty("LETTER FREQUENCY DISTRIBUTION", lambda t : assess_frequency_distribution_text(t, Samples.ENGLISH_LETTER_FREQUENCY))
 
         digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda t : Identify.Playfair.digram_distribution(p(t)))
 
@@ -119,8 +116,8 @@ class Identify:
         playair.assess(text)
 
 def test():
-    playfair = Identify.PLAYFAIR_SAMPLE
-    random_string = Identify.RANDOM_SAMPLE
+    playfair = Samples.PLAYFAIR_SAMPLE
+    random_string = Samples.RANDOM_SAMPLE
 
     pretty_print(playfair)
 
