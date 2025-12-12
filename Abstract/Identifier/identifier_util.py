@@ -12,6 +12,8 @@ class Property:
         self.name = name
         self.test = test_function
 
+        ## todo maybe data for testcases here?? thus property is a quantity and testcase is a bool (with different passcases??)
+
     # def test_outcome(self, text):
     #     return self.format(self.test(text))
     # def format(self, outcome):

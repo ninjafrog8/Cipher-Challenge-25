@@ -67,29 +67,30 @@ class Identify:
     def assess_playfair(self):
         ## todo maybe make a 'assess' class or struct - see how many properties or 'testcases' a text to qualify for being a cipher
 
-        t = self.encrypted
+        text = self.encrypted
 
-        is_even = len(t) % 2 == 0
+        pretty_print(text)
 
-        pretty_print(t)
-
-        print(["): IS NOT EVEN", "!! IS EVEN"][int(is_even)])
-
-        count_general_duplicates =  Util.count_duplicates(t)
+        is_even = cProperty("IS EVEN", lambda t: len(t) % 2 == 0)
 
 
-        pairs = Identify.Playfair.get_digrams(t)
-        count_pairs_duplicates = Util.count_duplicates_pairs(pairs)
+        # print(["): IS NOT EVEN", "!! IS EVEN"][int(is_even)])
 
-        print(f"{count_general_duplicates} duplicates and {count_pairs_duplicates} duplicate digrams in text")
+        count_general_duplicates = cProperty("LETTER DUPLICATES", lambda t : Util.count_duplicates(t))
 
-        letter_freq_distribution = assess_frequency_distribution_text(t, Identify.ENGLISH_LETTER_FREQUENCY)
 
-        print(f"{["!! Highish letter distribution", "-- Lowish letter distribution (likely another cipher)"][int(letter_freq_distribution < 17)]} letter distribution ({letter_freq_distribution})")
+        pairs = Identify.Playfair.get_digrams(text)
+        count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda p: Util.count_duplicates_pairs( p ) )
 
-        digram_frequency_distribution = Identify.Playfair.digram_distribution(pairs)
+        # print(f"{count_general_duplicates} duplicates and {count_pairs_duplicates} duplicate digrams in text")
 
-        print(f"{["): Highish digram distribution (random)", "!! Lowish digram distribution (digram structure preserved, so may be a playfair)"][int(digram_frequency_distribution < 30)]} letter distribution ({digram_frequency_distribution})")
+        letter_freq_distribution = cProperty("LETTER FREQUENCY DISTRIBUTION", lambda t : assess_frequency_distribution_text(t, Identify.ENGLISH_LETTER_FREQUENCY))
+
+        # print(f"{["!! Highish letter distribution", "-- Lowish letter distribution (likely another cipher)"][int(letter_freq_distribution < 17)]} letter distribution ({letter_freq_distribution})")
+
+        digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda p : Identify.Playfair.digram_distribution(p))
+
+        # print(f"{["): Highish digram distribution (random)", "!! Lowish digram distribution (digram structure preserved, so may be a playfair)"][int(digram_frequency_distribution < 30)]} letter distribution ({digram_frequency_distribution})")
 
 def test():
     playfair = Identify.PLAYFAIR_SAMPLE
