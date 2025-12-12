@@ -1,5 +1,6 @@
 from Classes.Transposition.transposition_cipher_decoder import *
 from Util.common_util import *
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
 
 def key_as_matrix(key):
     key = plaintext(key, True)

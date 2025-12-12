@@ -3,7 +3,6 @@ from Abstract.FrequencyAnalysis.FrequencyAnalysis import letter_frequency_propor
     compare_frequencies
 from Util.common_util import *
 
-
 class Util:
     @staticmethod
     def count_duplicates(text):
