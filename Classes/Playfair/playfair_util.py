@@ -126,11 +126,11 @@ class PlayfairUtil:
         return output
 
     @staticmethod
-    def dictionary_attack(text, words):
+    def dictionary_attack(text, words, value_function = lambda x: Evaluations.digraph_score(x, "X")):
         decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k)
         create_key_function = lambda x: PlayfairUtil.key_as_matrix(x)
 
-        value_function = lambda x: Evaluations.digraph_score(x, "X")
+
 
         key, output = dictionary_attack(
             text,
