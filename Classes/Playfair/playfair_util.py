@@ -6,7 +6,7 @@ from Util.Original.text_util import plaintext, get_alphabet
 class PlayfairUtil:
 
     @staticmethod
-    def key_as_matrix(key):
+    def key_as_matrix(key, rev = False):
         key = plaintext(key, True)
 
         out_key = ""
@@ -17,11 +17,15 @@ class PlayfairUtil:
             if not c in out_key:
                 out_key += c
 
-        for char in get_alphabet():
+        alph = get_alphabet()[::-1] if rev else get_alphabet()
+
+        for char in alph:
             if not char in out_key and char != "J":
                 out_key += char
 
-        matrix = [[out_key[(5 * y) + x] for x in range(5)] for y in range(5)]
+        # matrix = [[out_key[(5 * y) + x] for x in range(5)] for y in range(5)]
+
+        matrix = [[out_key[(5 * y) + x] for y in range(5)] for x in range(5)]
 
         return matrix
 
@@ -126,9 +130,7 @@ class PlayfairUtil:
         return output
 
     @staticmethod
-    def dictionary_attack(text, words, value_function = lambda x: Evaluations.digraph_score(x, "X")):
-        decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k)
-        create_key_function = lambda x: PlayfairUtil.key_as_matrix(x)
+    def dictionary_attack(text, words, decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k), create_key_function = lambda x: PlayfairUtil.key_as_matrix(x), value_function = lambda x: Evaluations.digraph_score(x, "X")):
 
         key, output = dictionary_attack(
             text,
