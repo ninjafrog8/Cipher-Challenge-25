@@ -1,5 +1,3 @@
-from Classes.Transposition.transposition_cipher_decoder import *
-from Util.common_util import *
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
 
 def key_as_matrix(key):
@@ -342,15 +340,6 @@ def test():
     print(transformed)
 
     print(plaintext(playfair_transform_matrix(transformed, key, True)))
-
-def playfair_display(transformed, original_text, key, score):
-    pretty_print(fill_spaces(original_text, transformed.replace(" ", "")))
-    print(score)
-    print_rectangle(key)
-
-def playfair_display_auto(text, key, score):
-    transformed = playfair_decrypt_matrix(text, key)
-    playfair_display(transformed, text, key, score)
 
 # test()
 

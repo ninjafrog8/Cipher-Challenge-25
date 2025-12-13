@@ -1,43 +1,44 @@
-from Abstract.Identifier.identifier_util2 import Playfair
-from Abstract.Identifier.properties import Properties, ioc
-from Util.common_util import *
+from Abstract.Identifier.properties import ioc
+from Abstract.cracking import brute_force_display, brute_force_display_auto, brute_force, score_key_display, \
+    default_search_for_hits
 from Classes.Playfair.playfair_cipher import *
 
 from Classes.book_cipher import *
 
 text = read_plain("Current/9b.txt")
 
+def format(text : str):
+    new = ""
+    a = get_alphabet()
 
-carol = read_plain_whitespace("Current/carol.txt")
+    for letter in text.upper():
+        if letter in a:
+            new += letter
+        else:
+            new += " "
 
-words = search_compound_words(carol.split(" "), 3)
+    return new
 
+# text = read_plain("Archived/Challenge 8/b/8b.txt")
+
+
+carol = format(read("Current/carol.txt"))
+
+print(carol)
+
+words = search_compound_words(carol.split(" "), 7)
 
 print(ioc(text))
 
-best_score = 0
-best_key = ""
+decrypt_function = lambda t, k: playfair_decrypt_matrix(t, k)
+create_key_function = lambda x: key_as_matrix(x)
 
+# key, output = brute_force(
+#     text,
+#     words,
+#     decrypt_function=decrypt_function,
+#     create_key_function=create_key_function
+# )
 
-for word in words:
-
-# for word in ["former", "is"]:
-
-    current_key = key_as_matrix(word)
-
-    transformed = playfair_decrypt_matrix(text, current_key)
-    prettier = fill_spaces(text, transformed.replace(" ", ""))
-
-    # score = score_text(transformed)
-    score = search_for_hits(prettier, extra_words)
-
-    if score > best_score:
-        best_key = current_key
-        best_score = score
-
-        playfair_display(transformed, text, current_key, score)
-
-    elif score > 200:
-        playfair_display(transformed, text, current_key, score)
-
-playfair_display_auto(text, best_key, best_score)
+for w in ["NOBLER", "ASPIRATIONS", "HAVE", "IS"]:
+    score_key_display(text, w, decrypt_function, create_key_function, default_search_for_hits)
