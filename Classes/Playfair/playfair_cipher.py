@@ -216,7 +216,7 @@ def crack(text, start_key = list[list[int]]):
 
         current_key = best_key.copy()
         for i in range(3):
-            current_key = transform_key_randomly(current_key, True)
+            current_key = mutate_key(current_key, True)
 
         transformed = playfair_decrypt_matrix(start_text, current_key.tolist())
         prettier = fill_spaces(start_text, transformed.replace(" ", ""))
@@ -255,7 +255,7 @@ def roll_column(grid : np.ndarray, col):
 def roll_row(grid : np.ndarray, row):
     return np.roll(grid, row, axis=0)
 
-def transform_key_randomly(npkey : np.ndarray, big = False) -> np.ndarray:
+def mutate_key(npkey : np.ndarray, big = False) -> np.ndarray:
     start = 0 if big else 3
 
     operation = ri(start, 7)
