@@ -162,7 +162,7 @@ DIGRAPH_FREQ = {
     "LD": 0.02,
     "UR": 0.02
 }
-def score_text(text, remove_char = ""):
+def score_text(text, remove_char = ""): # this is a bit dumb
     text = plaintext(text).replace(remove_char, "")
 
     score = 0
