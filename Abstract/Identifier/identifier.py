@@ -57,6 +57,10 @@ class Identify:
 
         Properties.IOC.display_print_outcome(text)
 
+        Properties.DUPLICATE_LETTER_AVERAGE.display_print_outcome(text)
+
+        Evaluations.DIGRAPH_SCORE.display_print_outcome(text)
+
 def test():
     playfair = Samples.PLAYFAIR_SAMPLE
     random_string = Samples.RANDOM_SAMPLE

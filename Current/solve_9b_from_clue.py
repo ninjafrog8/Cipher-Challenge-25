@@ -1,5 +1,5 @@
 from Abstract.Identifier.identifier import Identify
-from Abstract.Properties.properties import Evaluations
+from Abstract.Properties.properties import Evaluations, Properties
 from Abstract.cracking import dictionary_attack
 from Classes.Playfair.playfair_cipher import *
 
@@ -21,7 +21,7 @@ def format(text : str):
 
 carol = format(read("Current/carol.txt"))
 
-text = read_plain("Current/9b.txt")
+text = read_plain("Current/9b.txt")[::-1]
 
 
 words = carol.split(" ")
@@ -30,10 +30,11 @@ print(word for word in words)
 
 likely = ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]
 
-PlayfairUtil.dictionary_attack(text, likely, lambda x: Identify(x).assess_vigenere(quiet=True))
+PlayfairUtil.dictionary_attack(text, words, lambda x: Identify(x).assess_vigenere(quiet=True))
 
-PlayfairUtil.dictionary_attack(text, likely, lambda x: Identify(x).assess_vigenere(quiet=True))
+# PlayfairUtil.dictionary_attack(text, words, lambda x: -abs(1.7 - Properties.IOC.test(x)))
 
+# PlayfairUtil.dictionary_attack(text, words)
 
 
 # for w in ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]:

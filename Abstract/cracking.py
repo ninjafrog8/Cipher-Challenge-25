@@ -31,10 +31,14 @@ def dictionary_attack(text, words_for_key, decrypt_function, value_function=sear
     best_score = -math.inf
     best_key = ""
 
+    l = len(words_for_key)
+
     i = 0
     for word in words_for_key:
 
         score, current_key, transformed = score_key(text, word, decrypt_function, create_key_function, value_function)
+
+        print(i, l)
 
         if score > best_score:
             best_key = current_key

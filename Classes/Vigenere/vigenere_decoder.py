@@ -127,7 +127,7 @@ class VigenereDecoder:
             # try to offset the ciphers to force some word hits
             # see how well it ranks (if >100 then print the key and save the key)
 
-    def lowest_key_length(self, end = 10):
+    def lowest_key_length(self, end = 10): # todo start using index of coincidence
         import math
 
         second_lowest = math.inf
