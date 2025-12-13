@@ -172,7 +172,9 @@ ENGLISH_WORDS = [
 ]
 
 # uses triple points for supplied words and based on length
-def search_for_hits(inp : str, additional_words):
+def search_for_hits(inp : str):
+    additional_words = readj("Abstract/extra_words.json")
+
     points = 0
 
     for word in ENGLISH_WORDS:

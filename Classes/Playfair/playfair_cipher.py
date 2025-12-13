@@ -199,22 +199,6 @@ def fill_spaces(original, new):
 
     return out
 
-extra_words = [
-    "PRESIDENT",
-    "OFFICE",
-    "THADDEUS",
-    "TENURE",
-    "HOUSE",
-
-    "BABBAGE",
-    "CHARLES",
-    "DICKENS",
-    "WHEATLEY",
-    "GRENVILLE",
-    "DODGE",
-    "MOLINARO",
-]
-
 def crack(text, start_key = list[list[int]]):
     start_text = plaintext(text, False)
 
@@ -238,7 +222,7 @@ def crack(text, start_key = list[list[int]]):
         prettier = fill_spaces(start_text, transformed.replace(" ", ""))
 
         # score = score_text(transformed)
-        score = search_for_hits(prettier, extra_words)
+        score = search_for_hits(prettier)
 
         if score > last_score:
             best_key = current_key
