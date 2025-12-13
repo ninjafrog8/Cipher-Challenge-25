@@ -3,6 +3,7 @@ from Abstract.samples import Samples
 from Util.common_util import *
 
 ciphertext9a = read_plain("Current/9a.txt")
+
 ciphertext9b = read_plain("Current/9b.txt")
 
 a = Identify(ciphertext9a)

@@ -1,5 +1,6 @@
 from colorama import Fore, Back, Style
 
+
 ## IDK
 def wrap_in_color(text : str, color):
     return f"{color}{text}{Style.RESET_ALL}"
@@ -29,3 +30,6 @@ def rectangle_as_string(matrix):
 
 def print_rectangle(matrix):
     print(rectangle_as_string(matrix))
+
+
+

@@ -1,4 +1,4 @@
-
+from Util.Original.text_util import plaintext
 from Util.general_util import *
 
 def printd(inpdict):
@@ -33,3 +33,18 @@ def pretty_print_string(long_paragraph, size = 200):
     return out
 
 # todo print in blocks of 5 for easier reading
+
+
+
+def fill_spaces(original, new):
+    out = ""
+
+    queue = [x for x in new]
+
+    for char in plaintext(original, False):
+        if char == " ":
+            out += " "
+        else:
+            out += queue.pop(0)
+
+    return out

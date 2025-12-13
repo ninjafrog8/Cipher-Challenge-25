@@ -1,9 +1,7 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import search_for_hits
-from Classes.Playfair.playfair_cipher import fill_spaces, extra_words
-from Classes.Playfair.playfair_util import playfair_decrypt_matrix
 from Util.general_util import print_rectangle
 from Util.Original.file_util import readj
-from Util.Original.print_util import pretty_print
+from Util.Original.print_util import pretty_print, fill_spaces
 
 EXTRA_WORDS = readj("Abstract/extra_words.json")
 
@@ -24,11 +22,11 @@ def score_key_display(text, key, decrypt_function, create_key_function, value_fu
     print(key)
 
 
-default_search_for_hits = lambda x: search_for_hits(x, EXTRA_WORDS)
+# default_search_for_hits = lambda x: search_for_hits(x)
 
 
-def brute_force(text, words_for_key, decrypt_function, value_function=default_search_for_hits,
-                create_key_function=lambda x: x, display_threshold=200):
+def dictionary_attack(text, words_for_key, decrypt_function, value_function=search_for_hits,
+                      create_key_function=lambda x: x, display_threshold=200):
     best_score = 0
     best_key = ""
 
@@ -53,7 +51,8 @@ def brute_force(text, words_for_key, decrypt_function, value_function=default_se
 
         i += 1
 
-    brute_force_display_auto(text, best_key, best_score)
+    transformed = decrypt_function(text, best_key)
+    brute_force_display(transformed, text, best_key, best_score)
     return best_key, decrypt_function(text, best_key)
 
 
@@ -63,6 +62,6 @@ def brute_force_display(transformed, original_text, key, score):
     print_rectangle(key)
 
 
-def brute_force_display_auto(text, key, score):
-    transformed = playfair_decrypt_matrix(text, key)
-    brute_force_display(transformed, text, key, score)
+# def brute_force_display_auto(text, key, score):
+#     transformed = playfair_decrypt_matrix(text, key)
+#     brute_force_display(transformed, text, key, score)

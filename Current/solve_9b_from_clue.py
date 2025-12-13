@@ -1,6 +1,6 @@
-from Abstract.cracking import brute_force
+from Abstract.Properties.properties import Evaluations
+from Abstract.cracking import dictionary_attack
 from Classes.Playfair.playfair_cipher import *
-from Classes.Playfair.playfair_util import playfair_decrypt_matrix
 
 
 def format(text : str):
@@ -33,20 +33,10 @@ print(word for word in words)
 
 # print(ioc(text))
 
-decrypt_function = lambda t, k: playfair_decrypt_matrix(t, k)
-create_key_function = lambda x: key_as_matrix(x)
 
-# value_function = lambda x: search_for_hits(x.replace("X", ""), EXTRA_WORDS)
-value_function = lambda x: score_text(x, "X")
+PlayfairUtil.dictionary_attack(text, words)
 
-key, output = brute_force(
-    text,
-    words,
-    decrypt_function=decrypt_function,
-    create_key_function=create_key_function,
-    value_function=value_function,
-    display_threshold=200
-)
+
 
 # for w in ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]:
 #     score_key_display(text, w, decrypt_function, create_key_function, default_search_for_hits)

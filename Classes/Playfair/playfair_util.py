@@ -1,3 +1,5 @@
+from Abstract.Properties.properties import Evaluations
+from Abstract.cracking import dictionary_attack
 from Util.Original.text_util import plaintext, get_alphabet
 
 
@@ -123,6 +125,22 @@ class PlayfairUtil:
 
         return output
 
+    @staticmethod
+    def dictionary_attack(text, words):
+        decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k)
+        create_key_function = lambda x: PlayfairUtil.key_as_matrix(x)
+
+        value_function = lambda x: Evaluations.digraph_score(x, "X")
+
+        key, output = dictionary_attack(
+            text,
+            words,
+            decrypt_function=decrypt_function,
+            create_key_function=create_key_function,
+            value_function=value_function,
+            display_threshold=200
+        )
+        return key, output
 
 
 
