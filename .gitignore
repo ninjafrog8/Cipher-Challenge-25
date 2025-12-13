@@ -15,3 +15,4 @@ Abstract/Substitution/__pycache__/substitutionCIP.cpython-313.pyc
 *.iml
 /.idea
 /cmake-build-debug
+*.exe
