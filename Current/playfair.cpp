@@ -12,7 +12,7 @@ using namespace std;
 
 class Util {
 public:
-    string read_file(string& filename) {
+    static string read_file(string filename) {
         ifstream file(filename);
         if (!file.is_open()) {
             // Handle error: file could not be opened
@@ -26,5 +26,8 @@ public:
 };
 
 int main() {
+
+    string text = Util::read_file("9b_plain.txt");
+
     return 0;
 }

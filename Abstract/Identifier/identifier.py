@@ -5,61 +5,17 @@ from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.common_util import *
 
 from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
+from Abstract.Identifier.identifier_util2 import *
 
 from Abstract.Identifier.samples import Samples
-class Util:
-    @staticmethod
-    def count_duplicates(text):
-        t = text
 
-        pairs = [(char, t[i + 1]) for i, char in enumerate(t) if i < len(t) - 1]
-        return Util.count_duplicates_pairs(pairs)
-
-    @staticmethod
-    def count_duplicates_pairs(pairs):
-        return [a == b for a, b in pairs].count(True)
+from Abstract.Identifier.properties import *
 
 class Identify:
 
 
     def __init__(self, text : str):
         self.encrypted = to_plaintext(text)
-
-    class Playfair:
-        @staticmethod
-        def get_digrams(text):
-            pairs = []
-
-            text = text[:len(text) - (len(text) % 2)]
-
-            for i in range(0, len(text), 2):
-                pairs.append(text[i:i+2])
-
-            return pairs
-
-        @staticmethod
-        def digram_distribution_text(a, b):
-            ad = Identify.Playfair.get_digrams(a)
-            bd = Identify.Playfair.get_digrams(b)
-
-            ap = digram_frequency_proportional(ad)
-            bp = digram_frequency_proportional(bd)
-
-            compared_frequencies = ordered_frequency_diff_flexible(ap, bp)
-
-            dist = assess_frequency_distribution(compared_frequencies)
-
-            return dist
-
-        @staticmethod # todo maybe distribution should be against itself??? eg if everything is 0.01 or equally different then maybe this is the better metric to see how well digram structure has been preserved or if its random
-        def digram_distribution(digrams):
-            a = digram_frequency_proportional(digrams)
-            b = digram_frequency_proportional(Identify.Playfair.get_digrams(Samples.ENGLISH))
-
-            compared_frequencies = ordered_frequency_diff_flexible(a, b)
-
-
-            return assess_frequency_distribution(compared_frequencies)
 
 
     def assess_vigenere(self, identifier = None):
@@ -71,14 +27,14 @@ class Identify:
 
         factors_property = cProperty("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
 
-        ic_property = cProperty("INDEX OF COINCIDENCE", lambda t : Util.count_duplicates(t) / len(t))
+        letters_in_row = cProperty("AVERAGE LETTERS IN ROW", lambda t : Util.count_duplicates(t) / len(t))
 
         v = VigenereDecoder(text, Samples.ENGLISH_LETTER_FREQUENCY, [])
 
         likeliest_key_length = cProperty("KEY LENGTH", lambda t : v.lowest_key_length(20))
 
         factors_property.display_print_outcome(text)
-        ic_property.display_print_outcome(text)
+        letters_in_row.display_print_outcome(text)
 
         vigenere = cAssessment("VIGENERE", {
             likeliest_key_length : lambda x: x[0] < 15
@@ -97,13 +53,11 @@ class Identify:
 
         count_general_duplicates = cProperty("LETTER DUPLICATES", lambda t : Util.count_duplicates(t))
 
-        p = lambda t: Identify.Playfair.get_digrams(t)
+        count_pairs_duplicates = Properties.COUNT_DIGRAM_DUPLICATES
 
-        count_pairs_duplicates = cProperty("DIGRAM DUPLICATES", lambda t: Util.count_duplicates_pairs( p(t) ) )
+        letter_freq_distribution = Properties.LETTER_FREQ_DISTRIBUTION
 
-        letter_freq_distribution = cProperty("LETTER FREQUENCY DISTRIBUTION", lambda t : assess_frequency_distribution_text(t, Samples.ENGLISH_LETTER_FREQUENCY))
-
-        digram_frequency_distribution = cProperty("DIGRAM FREQUENCY DISTRIBUTION", lambda t : Identify.Playfair.digram_distribution(p(t)))
+        digram_frequency_distribution = Properties.DIGRAM_FREQ_DISTRIBUTION
 
         playair = cAssessment("PLAYFAIR", {
             is_even : lambda x: x,
