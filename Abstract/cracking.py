@@ -25,9 +25,10 @@ def score_key_display(text, key, decrypt_function, create_key_function, value_fu
 # default_search_for_hits = lambda x: search_for_hits(x)
 
 
-def dictionary_attack(text, words_for_key, decrypt_function, value_function=search_for_hits,
-                      create_key_function=lambda x: x, display_threshold=200):
-    best_score = 0
+def dictionary_attack(text, words_for_key, decrypt_function, value_function=search_for_hits, create_key_function=lambda x: x, display_threshold=200):
+    import math
+
+    best_score = -math.inf
     best_key = ""
 
     i = 0

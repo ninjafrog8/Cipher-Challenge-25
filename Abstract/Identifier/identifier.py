@@ -11,22 +11,22 @@ class Identify:
         self.encrypted = to_plaintext(text)
 
 
-    def assess_vigenere(self, identifier = None):
+    def assess_vigenere(self, identifier = None, quiet = False):
         text = self.encrypted
-        # pretty_print(text)
-        if identifier is not None: print(identifier)
 
-        get_factors = lambda l: [i for i in range(2, l) if l % i == 0]
-        text_length_factors = Property("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
-        text_length_factors.display_print_outcome(text)
-
-        Properties.DUPLICATE_LETTER_AVERAGE.display_print_outcome(text)
+        # if identifier is not None: print(identifier)
+        #
+        # get_factors = lambda l: [i for i in range(2, l) if l % i == 0]
+        # text_length_factors = Property("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
+        # text_length_factors.display_print_outcome(text)
+        #
+        # Properties.DUPLICATE_LETTER_AVERAGE.display_print_outcome(text)
 
         vigenere = Assessment("VIGENERE", {
             Properties.VIGENERE_KEY_LENGTH : lambda x: x[0] < 15
         })
 
-        count, total = vigenere.assess(text)
+        count, total = vigenere.assess(text, not quiet)
         return count
 
     def assess_playfair(self, identifier = None):

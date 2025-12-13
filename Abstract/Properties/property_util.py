@@ -40,17 +40,17 @@ class Assessment:
 
         self.properties_and_passcase = properties_and_passcase
 
-    def assess(self, text):
+    def assess(self, text, loud = True):
         count = 0
         total = 0
 
         for property, passcase in self.properties_and_passcase.items():
             display, is_pass = property.test_for_pass(text, passcase)
 
-            print(display)
+            if loud: print(display)
 
             count += int(is_pass)
             total += 1
 
-        print(display_passcase_test("TESTCASES", f"{count}/{total}", count == total))
+        if loud: print(display_passcase_test("TESTCASES", f"{count}/{total}", count == total))
         return count, total
