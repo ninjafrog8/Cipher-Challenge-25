@@ -1,5 +1,10 @@
 from Abstract.Playfair.playfair_cipher import *
 
+from Abstract.cracking import brute_force_display, brute_force_display_auto
+from Classes.Playfair.playfair_cipher import key_as_matrix, fill_spaces, score_text, playfair_decrypt_matrix
+from Util.Original.file_util import readftxt, readj
+from Util.Original.text_util import plaintext
+
 text = readftxt("8b", False)
 text_stripped = readftxt("8b", True)
 
@@ -31,12 +36,12 @@ for i, word in enumerate(words):
             best_key = current_key
             best_score = score
 
-            playfair_display(transformed, text, current_key, score)
+            brute_force_display(transformed, text, current_key, score)
 
         elif score > 200:
-            playfair_display(transformed, text, current_key, score)
+            brute_force_display(transformed, text, current_key, score)
 
-playfair_display_auto(text, best_key, best_score)
+brute_force_display_auto(text, best_key, best_score)
 # transformed = playfair_transform_matrix(text, best_key)
 # playfair_display(transformed, text, best_key, best_score)
 
