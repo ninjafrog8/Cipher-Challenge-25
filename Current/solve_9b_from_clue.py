@@ -34,7 +34,7 @@ print(word for word in words)
 # print(ioc(text))
 
 
-PlayfairUtil.dictionary_attack(text, words)
+PlayfairUtil.dictionary_attack(text, words, )
 
 
 

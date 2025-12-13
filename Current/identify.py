@@ -14,12 +14,13 @@ control2 = Identify(Samples.VIGENERE_SAMPLE)
 control3 = Identify(Samples.RANDOM_SAMPLE)
 
 for x, n in zip([b, control1, control2, control3], ["9b", "playfair_sample", "vigenere_sample", "random_sample"]):
-    pretty_print(x.encrypted)
+    # pretty_print(x.encrypted)
+    print("\n\n", n)
 
-    print("ASSESS VIGENERE")
+    print("\nASSESS VIGENERE")
     x.assess_vigenere(n)
 
-    print("ASSESS PLAYFAIR")
+    print("\nASSESS PLAYFAIR")
     x.assess_playfair(n)
 
 

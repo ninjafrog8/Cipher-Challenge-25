@@ -130,8 +130,6 @@ class PlayfairUtil:
         decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k)
         create_key_function = lambda x: PlayfairUtil.key_as_matrix(x)
 
-
-
         key, output = dictionary_attack(
             text,
             words,
