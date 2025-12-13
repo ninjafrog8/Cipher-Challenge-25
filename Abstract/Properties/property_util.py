@@ -53,4 +53,4 @@ class Assessment:
             total += 1
 
         print(display_passcase_test("TESTCASES", f"{count}/{total}", count == total))
-
+        return count, total

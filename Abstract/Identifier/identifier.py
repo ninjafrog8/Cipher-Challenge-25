@@ -1,6 +1,6 @@
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 
-from Abstract.Properties.property_util import Property as cProperty, Assessment as cAssessment
+from Abstract.Properties.property_util import Property as Property, Assessment as Assessment
 
 from Abstract.Properties.properties import *
 
@@ -18,22 +18,26 @@ class Identify:
 
         get_factors = lambda l: [i for i in range(2, l) if l % i == 0]
 
-        factors_property = cProperty("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
+        text_length_factors = Property("TEXT LENGTH FACTORS", lambda t: get_factors(len(t)))
+        factors_property = text_length_factors
 
-        letters_in_row = cProperty("AVERAGE LETTERS IN ROW", lambda t : Util.count_duplicates(t) / len(t))
 
-        v = VigenereDecoder(text, Samples.ENGLISH_LETTER_FREQUENCY, [])
+        letters_in_row = Properties.DUPLICATE_LETTER_AVERAGE
 
-        likeliest_key_length = cProperty("KEY LENGTH", lambda t : v.lowest_key_length(20))
+        # v = VigenereDecoder(text, Samples.ENGLISH_LETTER_FREQUENCY, [])
+
+
+        likeliest_key_length = Properties.VIGENERE_KEY_LENGTH
 
         factors_property.display_print_outcome(text)
         letters_in_row.display_print_outcome(text)
 
-        vigenere = cAssessment("VIGENERE", {
+        vigenere = Assessment("VIGENERE", {
             likeliest_key_length : lambda x: x[0] < 15
         })
 
-        vigenere.assess(text)
+        count, total = vigenere.assess(text)
+        return count
 
     def assess_playfair(self, identifier = None):
 
@@ -42,9 +46,9 @@ class Identify:
 
         if identifier is not None: print(identifier)
 
-        is_even = cProperty("IS EVEN", lambda t: len(t) % 2 == 0)
+        is_even = Property("IS EVEN", lambda t: len(t) % 2 == 0)
 
-        count_general_duplicates = cProperty("LETTER DUPLICATES", lambda t : Util.count_duplicates(t))
+        count_general_duplicates = Property("LETTER DUPLICATES", lambda t : Util.count_duplicates(t))
 
         count_pairs_duplicates = Properties.COUNT_DIGRAM_DUPLICATES
 
@@ -52,7 +56,7 @@ class Identify:
 
         digram_frequency_distribution = Properties.DIGRAM_FREQ_DISTRIBUTION
 
-        playair = cAssessment("PLAYFAIR", {
+        playair = Assessment("PLAYFAIR", {
             is_even : lambda x: x,
             count_general_duplicates : lambda x: True,
             count_pairs_duplicates : lambda x: x == 0,

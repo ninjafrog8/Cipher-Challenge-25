@@ -13,7 +13,7 @@ class Util:
     def count_duplicates_pairs(pairs):
         return [a == b for a, b in pairs].count(True)
 
-class Playfair:
+class Playfair: #todo this should really be in playfair util and then made into properties
     @staticmethod
     def get_digrams(text):
         pairs = []

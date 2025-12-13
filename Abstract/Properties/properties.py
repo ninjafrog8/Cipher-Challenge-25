@@ -1,6 +1,8 @@
 
 from Abstract.Properties.property_util import *
 from Abstract.Properties.property_util2 import *
+from Classes.Vigenere.vigenere_decoder import VigenereDecoder
+
 
 def ioc(text): # 1.7
     freq = letter_frequency(text)
@@ -19,3 +21,8 @@ class Properties:
     DIGRAM_FREQ_DISTRIBUTION = Property("DIGRAM FREQUENCY DISTRIBUTION", lambda t : Playfair.digram_distribution(Playfair.get_digrams(t)))
 
     IOC = Property("INDEX OF COINCIDENCE", ioc)
+
+    DUPLICATE_LETTER_AVERAGE = Property("AVERAGE LETTERS DUPLICATES (not digraph duplicates)", lambda t: Util.count_duplicates(t) / len(t))
+
+    VIGENERE_KEY_LENGTH = Property("KEY LENGTH", lambda t: VigenereDecoder.default(t).lowest_key_length(20))
+
