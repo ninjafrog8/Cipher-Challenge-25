@@ -1,6 +1,6 @@
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 
-from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
+from Abstract.Properties.property_util import Property as cProperty, Assessment as cAssessment
 
 from Abstract.Properties.properties import *
 
