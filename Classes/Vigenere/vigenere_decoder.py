@@ -1,5 +1,5 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
-from Abstract.Identifier.samples import Samples
+from Abstract.samples import Samples
 
 VIGENERE_LOOKUP = [
     [wrap_letter_from_index(i + j) for i in range(alphabet_length())] for j in range(alphabet_length())

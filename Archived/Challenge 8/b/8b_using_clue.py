@@ -1,7 +1,8 @@
 from Abstract.Playfair.playfair_cipher import *
 
 from Abstract.cracking import brute_force_display, brute_force_display_auto
-from Classes.Playfair.playfair_cipher import key_as_matrix, fill_spaces, score_text, playfair_decrypt_matrix
+from Classes.Playfair.playfair_cipher import key_as_matrix, fill_spaces, score_text
+from Classes.Playfair.playfair_util import playfair_decrypt_matrix
 from Util.Original.file_util import readftxt, readj
 from Util.Original.text_util import plaintext
 

@@ -20,3 +20,12 @@ def dict_to_string(dictionary : dict):
 
 def rev_dict(inpdict):
     return {v: k for k, v in inpdict.items()}
+
+
+## PRINTING
+def rectangle_as_string(matrix):
+    return "\n".join(["".join(line) for line in matrix])
+
+
+def print_rectangle(matrix):
+    print(rectangle_as_string(matrix))

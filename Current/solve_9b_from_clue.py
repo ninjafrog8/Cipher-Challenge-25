@@ -1,9 +1,6 @@
-from Abstract.Identifier.properties import ioc
-from Abstract.cracking import brute_force_display, brute_force_display_auto, brute_force, score_key_display, \
-    default_search_for_hits, EXTRA_WORDS
+from Abstract.cracking import brute_force
 from Classes.Playfair.playfair_cipher import *
-
-from Classes.book_cipher import *
+from Classes.Playfair.playfair_util import playfair_decrypt_matrix
 
 
 def format(text : str):

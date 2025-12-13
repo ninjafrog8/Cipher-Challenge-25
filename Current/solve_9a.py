@@ -1,9 +1,7 @@
-from Abstract.Identifier.identifier import Identify
-from Abstract.Identifier.properties import Properties, ioc
-from Abstract.Identifier.samples import Samples
+from Abstract.Properties.properties import ioc
+from Abstract.samples import Samples
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
-from Util.Original.file_util import read_plain, write, readj
-
+from Util.Original.file_util import read_plain, write
 
 text = read_plain("Current/9a.txt")
 

@@ -1,5 +1,7 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import search_for_hits
-from Classes.Playfair.playfair_cipher import fill_spaces, print_rectangle, playfair_decrypt_matrix, extra_words
+from Classes.Playfair.playfair_cipher import fill_spaces, extra_words
+from Classes.Playfair.playfair_util import playfair_decrypt_matrix
+from Util.general_util import print_rectangle
 from Util.Original.file_util import readj
 from Util.Original.print_util import pretty_print
 

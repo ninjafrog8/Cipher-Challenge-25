@@ -1,6 +1,5 @@
 
 from Abstract.Identifier.identifier_util import *
-from Abstract.Identifier.samples import Samples
 from Abstract.Identifier.identifier_util2 import *
 
 def ioc(text): # 1.7

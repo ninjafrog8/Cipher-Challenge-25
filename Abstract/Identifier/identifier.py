@@ -1,15 +1,8 @@
-from Abstract.FrequencyAnalysis.FrequencyAnalysis import letter_frequency_proportional, assess_frequency_distribution, \
-    assess_frequency_distribution_text, digram_frequency_proportional, ordered_frequency_diff_flexible, \
-    compare_frequencies
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
-from Util.common_util import *
 
 from Abstract.Identifier.identifier_util import Property as cProperty, Assessment as cAssessment
-from Abstract.Identifier.identifier_util2 import *
 
-from Abstract.Identifier.samples import Samples
-
-from Abstract.Identifier.properties import *
+from Abstract.Properties.properties import *
 
 class Identify:
 

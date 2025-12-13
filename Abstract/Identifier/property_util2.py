@@ -1,6 +1,5 @@
-from Util.common_util import *
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
-from Abstract.Identifier.samples import Samples
+from Abstract.samples import Samples
 
 class Util:
     @staticmethod

@@ -1,6 +1,5 @@
 from Abstract.Identifier.identifier_util2 import Playfair
-from Abstract.Identifier.properties import Properties
-from Util.common_util import *
+from Abstract.Properties.properties import Properties
 from Classes.Playfair.playfair_cipher import *
 
 

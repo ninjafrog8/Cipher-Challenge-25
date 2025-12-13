@@ -1,5 +1,5 @@
 from Abstract.Identifier.identifier import Identify
-from Abstract.Identifier.samples import Samples
+from Abstract.samples import Samples
 from Util.common_util import *
 
 ciphertext9a = read_plain("Current/9a.txt")
