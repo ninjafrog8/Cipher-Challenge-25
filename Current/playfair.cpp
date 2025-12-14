@@ -147,14 +147,14 @@ struct Ciphertext
     vector<digram> digram_list;
     vector<digram> pair_list;
 
-    explicit Ciphertext(string s)
+    Ciphertext(string s)
     {
         text = std::move(s);
         digram_list = Util::create_digram_list(text);
         pair_list = Util::create_pair_list(text);
     }
 
-    double assess_fitness()
+    double assess_fitness() const
     {
         double fitness = 0;
 
@@ -179,13 +179,9 @@ struct Ciphertext
 
 int main() {
 
-    const string text = Util::read_file("9b_plain.txt");
+    const Ciphertext text = Util::read_file("9b_plain.txt");
 
-    const vector<digram> digram_list = Util::create_digram_list(text);
-    const vector<digram> pair_list = Util::create_pair_list(text);
-
-    cout << Properties::assess_fitness(pair_list);
-
+    cout << text.assess_fitness();
 
     return 0;
 }
