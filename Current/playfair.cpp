@@ -17,10 +17,12 @@
 #include <array>
 #include <unordered_set>
 
+struct Ciphertext;
 using namespace std;
 
 #define digram pair<char, char>
 #define range(x, y) (int x = 0; x < y; x++)
+#define uint unsigned int
 
 class Properties
 {
@@ -109,36 +111,6 @@ public:
     }
 };
 
-struct Key
-{
-    array<char, 25> flat_key{};
-    array<array<char, 5>, 5> key_matrix{};
-
-    explicit Key(const unordered_set<char>& key_set)
-    {
-        int i = 0;
-        for (const char c : key_set)
-        {
-            flat_key[i] = c;
-            i++;
-        }
-
-        generate_key_matrix();
-    }
-
-    void generate_key_matrix()
-    {
-        for range(y, 5)
-        {
-            for range(x, 5)
-            {
-                const int i = y * 5 + x;
-                key_matrix[y][x] = flat_key[i];
-            }
-        }
-    }
-};
-
 struct Ciphertext
 {
     string text;
@@ -168,6 +140,54 @@ struct Ciphertext
     }
 };
 
+
+struct Key
+{
+
+    struct v2 { uint x; uint y; v2() = default;
+        v2(int i, int y);
+    };
+
+    array<char, 25> flat_key{};
+
+    array<array<char, 5>, 5> key_matrix{};
+    map<char, v2> char_pos {};
+
+    explicit Key(const unordered_set<char>& key_set)
+    {
+        // todo maybe custom 'char' type or set type which ensures each letter occurs only once, or must be plaintext, etc
+        int i = 0;
+        for (const char c : key_set)
+        {
+            flat_key[i] = c;
+            i++;
+        }
+
+        generate_key_matrix();
+    }
+
+    void generate_key_matrix()
+    {
+        for range(y, 5)
+        {
+            for range(x, 5)
+            {
+                const int i = y * 5 + x;
+                char c = flat_key[i];
+                key_matrix[y][x] = c;
+
+                char_pos[c] = v2{x, y};
+            }
+        }
+    }
+
+    Ciphertext decode(const Ciphertext& text) const
+    {
+        
+
+    }
+};
+
 struct Node
 {
     double score;
@@ -177,7 +197,7 @@ struct Node
     {
         key = key_ref;
 
-        Ciphertext decrypted = text.decode(key);
+        Ciphertext decrypted = key.decode(text);
 
         score = decrypted.assess_fitness();
     }
