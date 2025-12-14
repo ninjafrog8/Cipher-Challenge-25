@@ -15,6 +15,7 @@
 #include <set>
 #include <tuple>
 #include <array>
+#include <cmath>
 #include <unordered_set>
 
 struct Ciphertext;
@@ -22,6 +23,11 @@ using namespace std;
 
 #define digram pair<char, char>
 #define range(x, y) (int x = 0; x < y; x++)
+
+#define whole(x) x.begin(), x.end()
+
+#define iter(x, y) (auto x : y)
+
 #define uint unsigned int
 
 class Properties
@@ -125,11 +131,11 @@ struct Ciphertext
         pair_list = Util::create_pair_list(text);
     }
 
-    Ciphertext(vector<digram> digrams) : digrams(std::move(digrams))
+    Ciphertext(vector<digram>& digrams_) : digrams(digrams_)
     {
-        text.reserve(digrams.size() * 2);
+        text.reserve(digrams_.size() * 2);
 
-        for (auto [first, second] : digrams)
+        for (auto [first, second] : digrams_)
         {
             text.push_back(first);
             text.push_back(second);
@@ -155,29 +161,59 @@ struct Ciphertext
     }
 };
 
+struct v2{
+    uint x;
+    uint y;
+    v2() = default;
+    v2(const int i, const int j) : x(static_cast<unsigned int>(i)), y(static_cast<unsigned int>(j)) {}
+};
 
 struct Key
 {
-
-    struct v2 { uint x; uint y; v2() = default;
-        v2(int i, int y);
-    };
+    const set<char> alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 
     array<char, 25> flat_key{};
 
     array<array<char, 5>, 5> key_matrix{};
     map<char, v2> char_pos {};
 
-    explicit Key(const unordered_set<char>& key_set)
+    explicit Key(const string& s)
     {
-        // todo maybe custom 'char' type or set type which ensures each letter occurs only once, or must be plaintext, etc
+        set<char> added = {};
+
         int i = 0;
-        for (const char c : key_set)
+
+        auto add = [&](const char c)
         {
-            flat_key[i] = c;
-            i++;
+            if (added.find(c) == added.end() && alphabet.find(c) != alphabet.end())
+            {
+                flat_key[i] = c;
+                added.insert(c);
+                i++;
+            }
+        };
+
+        // todo maybe custom 'char' type or set type which ensures each letter occurs only once, or must be plaintext, etc
+
+        for (const char c : s)
+        {
+            add(c);
         }
 
+        if (i < 25)
+        {
+            for (const char c : alphabet)
+            {
+                add(c);
+            }
+        }
+
+
+        generate_key_matrix();
+    }
+
+    explicit Key(const array<char, 25>& flat_key_) : flat_key(flat_key_)
+    {
         generate_key_matrix();
     }
 
@@ -200,7 +236,7 @@ struct Key
     {
         vector<digram> decoded_digrams;
 
-        auto wrap = [](const uint z) { return (z - 1) % 5; };
+        auto wrap = [](const uint z) { return fmod(z - 1, 5); };
 
         for (auto [first, second] : text.digrams)
         {
@@ -237,27 +273,27 @@ struct Key
             decoded_digrams.push_back(next);
         }
 
-        return decoded_digrams;
+        return {decoded_digrams};
 
         // remember row/column shift is backwards (decrypting)
 
     }
 };
 
-struct Node
-{
-    double score;
-    Key key;
-
-    Node (const Ciphertext& text, const Key& key_ref)
-    {
-        key = key_ref;
-
-        Ciphertext decrypted = key.decode(text);
-
-        score = decrypted.assess_fitness();
-    }
-};
+// struct Node
+// {
+//     double score;
+//     Key key;
+//
+//     Node (const Ciphertext& text, const Key& key_ref)
+//     {
+//         key = key_ref;
+//
+//         Ciphertext decrypted = key.decode(text);
+//
+//         score = decrypted.assess_fitness();
+//     }
+// };
 
 // class Playfair {
 //     public:
@@ -269,9 +305,14 @@ struct Node
 
 int main() {
 
-    const Ciphertext text = Util::read_file("9b_plain.txt");
+    // const Ciphertext encrypted = Util::read_file("9b_plain.txt");
+    const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-    cout << text.assess_fitness();
+    cout << encrypted.assess_fitness() << "\n";
+
+    auto k = Key("GOLDEN");
+
+    cout << k.decode(encrypted).text;
 
     return 0;
 }
