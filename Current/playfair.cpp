@@ -18,7 +18,6 @@
 #include <cmath>
 #include <unordered_set>
 #include <random>
-#include <d2d1_1helper.h>
 
 struct Ciphertext;
 using namespace std;
@@ -28,9 +27,13 @@ using namespace std;
 
 #define whole(x) x.begin(), x.end()
 
-#define iter(x, y) (auto x : y)
+#define iter(x, y) for (auto x : y)
+#define copy_to(x, y) copy(whole(x), y.begin())
 
 #define uint unsigned int
+#define karr array<char, 25>
+
+#define contains(y, x) (y.find(x) != y.end())
 
 class Properties
 {
@@ -170,13 +173,14 @@ struct v2{
     v2(const int i, const int j) : x(static_cast<unsigned int>(i)), y(static_cast<unsigned int>(j)) {}
 };
 
+const set<char> key_alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+
 struct Key
 {
-    constexpr static const array<char, 25> key_alphabet_array = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+    constexpr static const karr key_alphabet_array = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 
-    const set<char> key_alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 
-    array<char, 25> flat_key{};
+    karr flat_key{};
 
     array<array<char, 5>, 5> key_matrix{};
     map<char, v2> char_pos {};
@@ -218,10 +222,12 @@ struct Key
         generate_key_matrix();
     }
 
-    explicit Key(const array<char, 25>& flat_key_) : flat_key(flat_key_)
+    explicit Key(const karr& flat_key_) : flat_key(flat_key_)
     {
         generate_key_matrix();
     }
+
+    string to_string() const { return string(whole(flat_key)); }
 
     void generate_key_matrix()
     {
@@ -285,22 +291,35 @@ struct Key
 
     }
 
-    static array<char, 25> random_key_array () {
-        array<char, 25> key;
+    static karr random_key_array () {
+        karr key;
 
-        copy(Key::key_alphabet_array.begin(), Key::key_alphabet_array.end(), key.begin());
+        copy(whole(Key::key_alphabet_array), key.begin());
 
         shuffle(whole(key), random_device{});
 
         return key;
     }
 
-    Key mutate() {
-        int x = rand() % 5;
-        int y = rand() % 5;
+    Key mutate(uint swaps) {
+        karr current{};
+        karr last{};
 
-        int x = rand() % 5;
-        int y = rand() % 5;
+        copy_to(flat_key, current);
+        copy_to(current, last);
+
+        for range(i, swaps)
+        {
+            int a = rand() % 25;
+            int b = rand() % 25;
+
+            current[a] = last[b];
+            current[b] = last[a];
+
+            copy_to(current, last);
+        }
+
+        return Key(current);
     }
 
     Key () : Key(random_key_array()) {}
@@ -308,30 +327,84 @@ struct Key
 
  struct Node
  {
+     static const int SWAPS = 1;
+
      double score;
      Key key;
 
-     Node (const Ciphertext& text, Key key_ref) : key(std::move(key_ref))
+     Node (Key key_ref) : key(std::move(key_ref)) {}
+
+     double evaluate (const Ciphertext& text)
      {
          Ciphertext decrypted = key.decode(text);
 
          score = decrypted.assess_fitness();
+         return score;
      }
 
      bool operator<(const Node& other) const { return score < other.score; }
      bool operator>(const Node& other) const { return score > other.score; }
+     bool operator==(const Node& other) const { return key == other.key; }
 
-     vector<Node> explore (uint width, uint prune) {
-         vector<Node> nodes;
+     static vector<Node> sort_and_prune (vector<Node>& nodes, uint keep) {
+         sort(whole(nodes));
+         for range(i, nodes.size() - keep) nodes.pop_back();
 
-         for range(i, width) {
-
-         }
+         return nodes;
      }
 
-     Node mutate (const set<Node>& explored) {
+     vector<Node> explore (uint width, uint keep, set<Node>& explored, const Ciphertext& text) {
+         vector<Node> nodes;
+         nodes.reserve(width);
+
+         for range(i, width) {
+             Node n = mutate_unique(explored, Node::SWAPS);
+
+             n.evaluate(text);
+
+             nodes.push_back(n);
+         }
+
+         return sort_and_prune(nodes, keep);
+
+     }
 
 
+     vector<Node> explore_depth (uint width, uint keep, uint depth, set<Node>& explored, const Ciphertext& text) {
+         if (depth == 0) return {};
+
+         vector<Node> nodes = explore(width, keep, explored, text);
+
+         const vector<Node> &found = search(nodes, width, keep, depth - 1, text, explored);
+         return found;
+     }
+
+     static vector<Node> search (const vector<Node>& search_nodes, uint width, uint keep, uint depth, const Ciphertext& text, set<Node>& explored) {
+         vector<Node> new_nodes {};
+
+         for (Node current_node : search_nodes)
+         {
+             cout << 1;
+             
+             vector<Node> current = current_node.explore_depth(width, keep, depth, explored, text);
+
+             for (Node& add : current) { new_nodes.push_back(add); }
+         }
+
+        return sort_and_prune(new_nodes, keep);
+     }
+
+     Node mutate_unique (set<Node>& explored, uint swaps) {
+
+        while (true)
+        {
+            Node next = key.mutate(swaps);
+            if (not contains(explored, next))
+            {
+                explored.insert(next);
+                return next;
+            };
+        }
 
      }
 
@@ -339,11 +412,40 @@ struct Key
 
  };
 
- class Playfair {
+ class Hillclimbing {
      public:
+        static const uint KEEP = 3;
+//        static const uint KEEP_SEARCH = 3;
+        static const uint WIDTH = 5;
+        set<Node> explored_nodes;
 
+        uint last_search_success;
 
- }
+        vector<Node> best_nodes = {KEEP, Key()};
+
+        void climb (const Ciphertext& text) {
+
+            while (true)
+            {
+                cout << best_nodes[0].score << best_nodes[0].key.to_string() << "\n";
+
+                uint depth = pow(KEEP - last_search_success, 5) + 1;
+                vector<Node> next = Node::search(best_nodes, WIDTH, KEEP, depth, text, explored_nodes);
+
+                last_search_success = 0;
+
+                iter(node, next) {
+                    if (find(whole(best_nodes), node) == best_nodes.end()) {
+                        last_search_success++;
+                    }
+                }
+
+                iter(node, next) { best_nodes.push_back(node); }
+
+                best_nodes = Node::sort_and_prune(best_nodes, KEEP);
+            }
+        }
+};
 
 
 
@@ -352,12 +454,17 @@ int main() {
     // const Ciphertext encrypted = Util::read_file("9b_plain.txt");
     const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-    cout << encrypted.assess_fitness() << "\n";
+//    cout << encrypted.assess_fitness() << "\n";
 
+    Hillclimbing hillclimbing;
 
-    auto k = Key("GOLDEN");
+    hillclimbing.climb(encrypted);
 
-    cout << k.decode(encrypted).text;
+//    auto k = Key("GOLDEN");
+//
+//    for range(i, 10) {
+//        cout << k.mutate(10).to_string() << "\n";
+//    }
 
     return 0;
 }
