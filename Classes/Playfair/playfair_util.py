@@ -6,7 +6,7 @@ from Util.Original.text_util import plaintext, get_alphabet
 class PlayfairUtil:
 
     @staticmethod
-    def key_as_matrix(key, rev = False):
+    def key_as_matrix(key):
         key = plaintext(key, True)
 
         out_key = ""
@@ -17,15 +17,41 @@ class PlayfairUtil:
             if not c in out_key:
                 out_key += c
 
-        alph = get_alphabet()[::-1] if rev else get_alphabet()
+        alph = get_alphabet()
 
         for char in alph:
             if not char in out_key and char != "J":
                 out_key += char
 
-        # matrix = [[out_key[(5 * y) + x] for x in range(5)] for y in range(5)]
+        matrix = [[out_key[(5 * y) + x] for x in range(5)] for y in range(5)]
 
-        matrix = [[out_key[(5 * y) + x] for y in range(5)] for x in range(5)]
+        # matrix = [[out_key[(5 * y) + x] for y in range(5)] for x in range(5)]
+
+        return matrix
+
+    @staticmethod
+    def key_as_matrix_variations(key, rev_alphabet = False, rev_end = False):
+        key = plaintext(key, True)
+
+        out_key = ""
+        for char in key:
+            c = char
+            if c == "J": c = "I"
+
+            if not c in out_key:
+                out_key += c
+
+        alph = get_alphabet()[::-1] if rev_alphabet else get_alphabet()
+
+        for char in alph:
+            if not char in out_key and char != "J":
+                out_key += char
+
+        if rev_end: out_key = out_key[::-1]
+
+        matrix = [[out_key[(5 * y) + x] for x in range(5)] for y in range(5)]
+
+        # matrix = [[out_key[(5 * y) + x] for y in range(5)] for x in range(5)]
 
         return matrix
 
