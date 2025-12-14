@@ -8,7 +8,69 @@
 #include <sstream>
 #include <string>
 
+#include <utility>
+#include <vector>
+#include <map>
+#include <algorithm>
+#include <set>
+#include <tuple>
+#include <array>
+#include <unordered_set>
+
 using namespace std;
+
+#define digram pair<char, char>
+#define range(x, y) (int x = 0; x < y; x++)
+
+class Properties
+{
+public:
+    static map<digram, double>& get_digram_freq()
+    {
+        static map<digram, double> digram_freq = {
+            {{'T','H'},1.52},
+            {{'H','E'}, 1.28},
+            {{'I','N'}, 0.94},
+            {{'E','R'}, 0.94},
+            {{'A','N'}, 0.82},
+            {{'R','E'}, 0.68},
+            {{'N','D'}, 0.63},
+            {{'A','T'}, 0.59},
+            {{'O','N'}, 0.57},
+            {{'N','T'}, 0.56},
+            {{'H','A'}, 0.56},
+            {{'E','S'}, 0.56},
+            {{'S','T'}, 0.55},
+            {{'E','N'}, 0.55},
+            {{'E','D'}, 0.53},
+            {{'T','O'}, 0.52},
+            {{'I','T'}, 0.50},
+            {{'O','U'}, 0.50},
+            {{'E','A'}, 0.47},
+            {{'H','I'}, 0.46},
+            {{'I','S'}, 0.46},
+            {{'O','R'}, 0.43},
+            {{'T','I'}, 0.34},
+            {{'A','S'}, 0.33},
+            {{'T','E'}, 0.27},
+            {{'E','T'}, 0.19},
+            {{'N','G'}, 0.18},
+            {{'O','F'}, 0.16},
+            {{'A','L'}, 0.09},
+            {{'D','E'}, 0.09},
+            {{'S','E'}, 0.08},
+            {{'L','E'}, 0.08},
+            {{'S','A'}, 0.06},
+            {{'S','I'}, 0.05},
+            {{'A','R'}, 0.04},
+            {{'V','E'}, 0.04},
+            {{'R','A'}, 0.04},
+            {{'L','D'}, 0.02},
+            {{'U','R'}, 0.02}
+        };
+        return digram_freq;
+    }
+};
 
 class Util {
 public:
@@ -23,11 +85,107 @@ public:
         return buffer.str();
 
     }
+
+    static vector<digram> create_digram_list(string text)
+    {
+        vector<digram> digram_list;
+        for (int i = 0; i < text.length(); i += 2)
+        {
+            digram d = {text[i], text[i+1]};
+            digram_list.push_back(d);
+        }
+        return digram_list;
+    }
+
+    static vector<digram> create_pair_list(string text)
+    {
+        vector<digram> pair_list;
+        for (int i = 0; i < text.length() - 1; i++)
+        {
+            digram d = {text[i], text[i+1]};
+            pair_list.push_back(d);
+        }
+        return pair_list;
+    }
 };
+
+struct Key
+{
+    array<char, 25> flat_key{};
+    array<array<char, 5>, 5> key_matrix{};
+
+    explicit Key(const unordered_set<char>& key_set)
+    {
+        int i = 0;
+        for (const char c : key_set)
+        {
+            flat_key[i] = c;
+            i++;
+        }
+
+        generate_key_matrix();
+    }
+
+    void generate_key_matrix()
+    {
+        for range(y, 5)
+        {
+            for range(x, 5)
+            {
+                const int i = y * 5 + x;
+                key_matrix[y][x] = flat_key[i];
+            }
+        }
+    }
+
+};
+
+struct Ciphertext
+{
+    string text;
+
+    vector<digram> digram_list;
+    vector<digram> pair_list;
+
+    explicit Ciphertext(string s)
+    {
+        text = std::move(s);
+        digram_list = Util::create_digram_list(text);
+        pair_list = Util::create_pair_list(text);
+    }
+
+    double assess_fitness()
+    {
+        double fitness = 0;
+
+        for (digram d : pair_list)
+        {
+            const double f = Properties::get_digram_freq()[d];
+
+            fitness += f;
+        }
+
+        return fitness;
+    }
+};
+
+// class Playfair {
+//     public:
+//
+//
+// }
+
+
 
 int main() {
 
-    string text = Util::read_file("9b_plain.txt");
+    const string text = Util::read_file("9b_plain.txt");
+
+    const vector<digram> digram_list = Util::create_digram_list(text);
+    const vector<digram> pair_list = Util::create_pair_list(text);
+
+    cout << Properties::assess_fitness(pair_list);
+
 
     return 0;
 }
