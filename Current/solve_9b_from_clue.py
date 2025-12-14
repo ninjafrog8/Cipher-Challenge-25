@@ -28,7 +28,8 @@ words = carol.split(" ")
 
 print(word for word in words)
 
-likely = ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]
+# likely = ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]
+likely = ["QUICK", "QUICK"[::-1]]
 
 # PlayfairUtil.dictionary_attack(text, words, value_function=lambda x: Identify(x).assess_vigenere(quiet=True))
 
@@ -39,7 +40,7 @@ likely = ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]
 
 # PlayfairUtil.dictionary_attack(text, words, decrypt_function=lambda t, k: PlayfairUtil.decrypt_matrix( PlayfairUtil.decrypt_matrix(t, k) , k))
 
-# PlayfairUtil.dictionary_attack(text, words, create_key_function=lambda k: PlayfairUtil.key_as_matrix(k[::-1], True))
+PlayfairUtil.dictionary_attack(text, words, create_key_function=lambda k: PlayfairUtil.key_as_matrix(k[::-1]))
 
 
 # for w in ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]:

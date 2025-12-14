@@ -137,7 +137,6 @@ struct Key
             }
         }
     }
-
 };
 
 struct Ciphertext
