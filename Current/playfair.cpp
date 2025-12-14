@@ -17,6 +17,8 @@
 #include <array>
 #include <cmath>
 #include <unordered_set>
+#include <random>
+#include <d2d1_1helper.h>
 
 struct Ciphertext;
 using namespace std;
@@ -170,12 +172,16 @@ struct v2{
 
 struct Key
 {
-    const set<char> alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+    constexpr static const array<char, 25> key_alphabet_array = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+
+    const set<char> key_alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 
     array<char, 25> flat_key{};
 
     array<array<char, 5>, 5> key_matrix{};
     map<char, v2> char_pos {};
+
+    bool operator==(const Key& other) const { return flat_key == other.flat_key; }
 
     explicit Key(const string& s)
     {
@@ -185,7 +191,7 @@ struct Key
 
         auto add = [&](const char c)
         {
-            if (added.find(c) == added.end() && alphabet.find(c) != alphabet.end())
+            if (added.find(c) == added.end() && key_alphabet.find(c) != key_alphabet.end())
             {
                 flat_key[i] = c;
                 added.insert(c);
@@ -202,7 +208,7 @@ struct Key
 
         if (i < 25)
         {
-            for (const char c : alphabet)
+            for (const char c : key_alphabet)
             {
                 add(c);
             }
@@ -278,28 +284,66 @@ struct Key
         // remember row/column shift is backwards (decrypting)
 
     }
+
+    static array<char, 25> random_key_array () {
+        array<char, 25> key;
+
+        copy(Key::key_alphabet_array.begin(), Key::key_alphabet_array.end(), key.begin());
+
+        shuffle(whole(key), random_device{});
+
+        return key;
+    }
+
+    Key mutate() {
+        int x = rand() % 5;
+        int y = rand() % 5;
+
+        int x = rand() % 5;
+        int y = rand() % 5;
+    }
+
+    Key () : Key(random_key_array()) {}
 };
 
-// struct Node
-// {
-//     double score;
-//     Key key;
-//
-//     Node (const Ciphertext& text, const Key& key_ref)
-//     {
-//         key = key_ref;
-//
-//         Ciphertext decrypted = key.decode(text);
-//
-//         score = decrypted.assess_fitness();
-//     }
-// };
+ struct Node
+ {
+     double score;
+     Key key;
 
-// class Playfair {
-//     public:
-//
-//
-// }
+     Node (const Ciphertext& text, Key key_ref) : key(std::move(key_ref))
+     {
+         Ciphertext decrypted = key.decode(text);
+
+         score = decrypted.assess_fitness();
+     }
+
+     bool operator<(const Node& other) const { return score < other.score; }
+     bool operator>(const Node& other) const { return score > other.score; }
+
+     vector<Node> explore (uint width, uint prune) {
+         vector<Node> nodes;
+
+         for range(i, width) {
+
+         }
+     }
+
+     Node mutate (const set<Node>& explored) {
+
+
+
+     }
+
+
+
+ };
+
+ class Playfair {
+     public:
+
+
+ }
 
 
 
@@ -309,6 +353,7 @@ int main() {
     const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
     cout << encrypted.assess_fitness() << "\n";
+
 
     auto k = Key("GOLDEN");
 
