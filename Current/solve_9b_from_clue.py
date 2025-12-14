@@ -18,18 +18,16 @@ def format(text : str):
 
 old = read_plain("Archived/Challenge 8/b/8b.txt")
 
-
 carol = format(read("Current/carol.txt"))
 
 text = read_plain("Current/9b.txt")
-
 
 words = carol.split(" ")
 
 print(word for word in words)
 
 # likely = ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]
-likely = ["QUICK", "QUICK"[::-1], "TIME", "TIME"[::-1], "HAVE", "HAVE"[::-1]]
+likely = ["QUICK", "TIME", "HAVE", "SPIRIT", "THE", "AMONGST", "MERCHANTS", "KNOT", "BUSINESS"]
 
 # PlayfairUtil.dictionary_attack(text, words, value_function=lambda x: Identify(x).assess_vigenere(quiet=True))
 
@@ -40,7 +38,15 @@ likely = ["QUICK", "QUICK"[::-1], "TIME", "TIME"[::-1], "HAVE", "HAVE"[::-1]]
 
 # PlayfairUtil.dictionary_attack(text, words, decrypt_function=lambda t, k: PlayfairUtil.decrypt_matrix( PlayfairUtil.decrypt_matrix(t, k) , k))
 
-PlayfairUtil.dictionary_attack(text, likely, create_key_function=lambda k: PlayfairUtil.key_as_matrix_variations(k, rev_alphabet=True, rev_end=True))
+dec = lambda t, k: PlayfairUtil.decrypt_matrix(t, k)
+
+double_dec = lambda t, k: dec(dec(t, k), k)
+
+variations = lambda k: PlayfairUtil.key_as_matrix_variations(k, rev_alphabet=False, rev_end=False)
+
+
+search = likely
+PlayfairUtil.dictionary_attack(old, search + [x[::-1] for x in search], create_key_function=variations, decrypt_function=dec, display_threshold=0)
 
 
 # for w in ["NOBLER", "ASPIRATIONS", "HAVE", "IS", "GOLDEN"]:
