@@ -125,6 +125,21 @@ struct Ciphertext
         pair_list = Util::create_pair_list(text);
     }
 
+    Ciphertext(vector<digram> digrams) : digrams(std::move(digrams))
+    {
+        text.reserve(digrams.size() * 2);
+
+        for (auto [first, second] : digrams)
+        {
+            text.push_back(first);
+            text.push_back(second);
+        }
+
+        pair_list = Util::create_pair_list(text); // todo - maybe could be optimised by creating it using digrams (getting all the ones in between) | Also optimise maybe by creating this property as needed rather than on init
+
+    }
+
+
     double assess_fitness() const
     {
         double fitness = 0;
