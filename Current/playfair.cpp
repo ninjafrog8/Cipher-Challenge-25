@@ -168,6 +168,21 @@ struct Ciphertext
     }
 };
 
+struct Node
+{
+    double score;
+    Key key;
+
+    Node (const Ciphertext& text, const Key& key_ref)
+    {
+        key = key_ref;
+
+        Ciphertext decrypted = text.decode(key);
+
+        score = decrypted.assess_fitness();
+    }
+};
+
 // class Playfair {
 //     public:
 //
