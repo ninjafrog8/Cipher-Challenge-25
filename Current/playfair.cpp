@@ -115,13 +115,13 @@ struct Ciphertext
 {
     string text;
 
-    vector<digram> digram_list;
+    vector<digram> digrams;
     vector<digram> pair_list;
 
     Ciphertext(string s)
     {
         text = std::move(s);
-        digram_list = Util::create_digram_list(text);
+        digrams = Util::create_digram_list(text);
         pair_list = Util::create_pair_list(text);
     }
 
@@ -181,9 +181,50 @@ struct Key
         }
     }
 
-    Ciphertext decode(const Ciphertext& text) const
+    Ciphertext decode(const Ciphertext& text)
     {
-        
+        vector<digram> decoded_digrams;
+
+        auto wrap = [](const uint z) { return (z - 1) % 5; };
+
+        for (auto [first, second] : text.digrams)
+        {
+
+            v2 a = char_pos[first];
+            v2 b = char_pos[second];
+
+            char c, d;
+            digram next;
+
+            if (a.x != b.x && a.y != b.y) // RECTANGLE
+            {
+                c = key_matrix[a.y][b.x];
+                d = key_matrix[b.y][a.x];
+
+                next = {c, d};
+            }
+
+            else if (a.x == b.x) // COLUMN
+            {
+                c = key_matrix[wrap(a.y)][a.x];
+                d = key_matrix[wrap(b.y)][b.x];
+
+                next = {c, d};
+            }
+
+            else if (a.y == b.y) // ROW
+            {
+                c = key_matrix[a.y][wrap(a.x)];
+                d = key_matrix[a.y][wrap(b.x)];
+
+                next = {c, d};
+            }
+            decoded_digrams.push_back(next);
+        }
+
+        return decoded_digrams;
+
+        // remember row/column shift is backwards (decrypting)
 
     }
 };
