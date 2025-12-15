@@ -452,7 +452,7 @@ struct Key
      public:
         static const uint KEEP = 3;
 //        static const uint KEEP_SEARCH = 3;
-        static const uint WIDTH = 5;
+        static const uint WIDTH = 3;
         set<Node> explored_nodes;
 
         uint search_updates = 3;
@@ -460,7 +460,12 @@ struct Key
         vector<Node> active_nodes;
 
         void climb (const Ciphertext& text) {
-            active_nodes= {KEEP, Node(Key(), text)};
+
+            auto new_actives = [&]()
+            {
+                active_nodes= {KEEP, Node(Key(), text)};
+            };
+            new_actives();
 
             Node best_node = active_nodes[0];
 
@@ -468,17 +473,20 @@ struct Key
             int dryness = 0;
             while (true)
             {
-                cout << best_node.score << best_node.key.to_string() << " " << active_nodes[0].score << active_nodes[0].key.to_string() << "\n";
+                cout << dryness << " " << best_node.score << " " << best_node.key.to_string() << " " << active_nodes[0].score << " " << active_nodes[0].key.to_string() << "\n";
 
                 uint depth = pow(KEEP - search_updates, dryness) + 1;
                 vector<Node> newly_searched = Node::search(active_nodes, WIDTH, KEEP, depth, text, explored_nodes);
 
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
+                iter(node, newly_searched) { active_nodes.push_back(node); }
+                active_nodes = Node::sort_and_prune(active_nodes, KEEP); // todo dont prune so it can hill climb just by chance
+
                 search_updates = 0;
 
                 iter(node, newly_searched) {
-                    if (find(whole(active_nodes), node) == active_nodes.end()) {
+                    if (find(whole(active_nodes), node) != active_nodes.end()) {
                         search_updates++;
                     }
                 }
@@ -492,14 +500,16 @@ struct Key
                     dryness = 0;
                 }
 
-                iter(node, newly_searched) { active_nodes.push_back(node); }
-
-                active_nodes = Node::sort_and_prune(active_nodes, KEEP);
 
                 if (best_node.score < active_nodes[0].score)
                 {
                     best_node = active_nodes[0];
                 };
+
+                if (dryness > 200)
+                {
+                    new_actives();
+                }
 
                 rounds += 1;
             }
