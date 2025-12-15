@@ -499,8 +499,9 @@ struct Key
 
                 // cout << rank << " " << temperature << "\n";
 
-                vector<Node> explore = {active_nodes[rank]};
 
+                // todo refactor
+                vector<Node> explore = {active_nodes[rank]};
                 vector<Node> newly_searched = Node::search(explore, WIDTH, KEEP, depth, text, explored_nodes);
 
                 // vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
@@ -508,8 +509,8 @@ struct Key
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
-                active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE); // todo dont prune so it can hill climb just by chance
-
+                active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
+                // todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
                 if (best_node.score < active_nodes[0].score)
                 {
