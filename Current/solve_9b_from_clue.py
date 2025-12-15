@@ -41,6 +41,8 @@ likely = ["COMPANY"]
 
 # PlayfairUtil.dictionary_attack(text, words, decrypt_function=lambda t, k: PlayfairUtil.decrypt_matrix( PlayfairUtil.decrypt_matrix(t, k) , k))
 
+pretty_print(text)
+
 dec = lambda t, k: PlayfairUtil.transform_matrix_variations(t, k, False)
 
 double_dec = lambda t, k: dec(dec(t, k), k)

@@ -176,14 +176,16 @@ class PlayfairUtil:
                 output += newa + newb + " "
 
             # COLUMNS
-            # | \/  A |
+            # | \/  A | shifted right in 9b
             # | \/  B |
             # | \/  * |
             elif ax == bx and ay != by:
-                neway = PlayfairUtil.Private.shift_and_wrap(ay, rowcolumn_shift)
-                newby = PlayfairUtil.Private.shift_and_wrap(by, rowcolumn_shift)
+                # neway = PlayfairUtil.Private.shift_and_wrap(ay, rowcolumn_shift)
+                # newby = PlayfairUtil.Private.shift_and_wrap(by, rowcolumn_shift)
 
-                output += key[neway][bx] + key[newby][bx] + " "
+                newx = PlayfairUtil.Private.shift_and_wrap(ax, 1)
+
+                output += key[ay][newx] + key[by][newx] + " "
 
             # ROWS
             # | A -> B -> C |
