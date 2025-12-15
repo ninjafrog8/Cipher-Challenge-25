@@ -155,6 +155,49 @@ class PlayfairUtil:
 
         return output
 
+    def transform_matrix_variations(text, key: list[list[str]], reverse=False):
+        digrams = PlayfairUtil.Private.playfair_digraphs_from_text(text)  ## todo - maybe should not use padding characters for duplicates when decrypting (reverse=True) but rather cause an error (impossible)
+
+        output = ""
+
+        rowcolumn_shift = -1 if reverse else 1
+
+        for a, b in digrams:
+            ax, ay = PlayfairUtil.Private.find_char_in_key(a, key)
+            bx, by = PlayfairUtil.Private.find_char_in_key(b, key)
+
+            # RECTANGLE
+            # | ---> |
+            # | <--- |
+            if ax != bx and ay != by:
+                newa = key[ay][bx]
+                newb = key[by][ax]
+
+                output += newa + newb + " "
+
+            # COLUMNS
+            # | \/  A |
+            # | \/  B |
+            # | \/  * |
+            elif ax == bx and ay != by:
+                neway = PlayfairUtil.Private.shift_and_wrap(ay, rowcolumn_shift)
+                newby = PlayfairUtil.Private.shift_and_wrap(by, rowcolumn_shift)
+
+                output += key[neway][bx] + key[newby][bx] + " "
+
+            # ROWS
+            # | A -> B -> C |
+            elif ax != bx and ay == by:
+                newax = PlayfairUtil.Private.shift_and_wrap(ax, rowcolumn_shift)
+                newbx = PlayfairUtil.Private.shift_and_wrap(bx, rowcolumn_shift)
+
+                output += key[ay][newax] + key[ay][newbx] + " "
+
+            else:
+                Exception("MY ERROR: Invalid digrams (check if pairs are the same)")
+
+        return output
+
     @staticmethod
     def dictionary_attack(text, words, decrypt_function = lambda t, k: PlayfairUtil.decrypt_matrix(t, k), create_key_function = lambda x: PlayfairUtil.key_as_matrix(x), value_function = lambda x: Evaluations.digraph_score(x, "X"), display_threshold=200):
 
