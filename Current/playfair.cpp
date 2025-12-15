@@ -382,7 +382,7 @@ struct Key
      static vector<Node> sort_and_prune (vector<Node>& nodes, uint keep) {
          sort(whole(nodes));
 
-         uint n = nodes.size() - keep;
+         int n = nodes.size() - keep;
          for range(i, n) nodes.pop_back();
 
          return nodes;
@@ -450,9 +450,9 @@ struct Key
 
  class Hillclimbing {
      public:
-        static const uint KEEP = 3;
+        static const uint KEEP = 20;
 //        static const uint KEEP_SEARCH = 3;
-        static const uint WIDTH = 3;
+        static const uint WIDTH = 20;
         set<Node> explored_nodes;
 
         uint search_updates = 3;
@@ -470,35 +470,66 @@ struct Key
             Node best_node = active_nodes[0];
 
             int rounds = 0;
-            int dryness = 0;
+
+            const uint MAX_TEMPERATURE = 100;
+            const double DECAY = 0.98;
+            double temperature = MAX_TEMPERATURE;
+
+            double last_best = 0;
+
             while (true)
             {
-                cout << dryness << " " << best_node.score << " " << best_node.key.to_string() << " " << active_nodes[0].score << " " << active_nodes[0].key.to_string() << "\n";
+                cout << best_node.score << " " << best_node.key.to_string() << " " << active_nodes[0].score << " " << active_nodes[0].key.to_string() <<  " " << temperature << "\n";
 
-                uint depth = pow(KEEP - search_updates, dryness) + 1;
-                vector<Node> newly_searched = Node::search(active_nodes, WIDTH, KEEP, depth, text, explored_nodes);
+                // uint depth = pow(KEEP - search_updates, dryness) + 1;
+
+                uint depth = 1;
+
+
+                if (temperature < 5)
+                {
+                    temperature = 5;
+                }
+
+                int r = round((temperature / MAX_TEMPERATURE) * (active_nodes.size()));
+
+                uint rank = rand() % r;
+
+                // cout << rank << " " << temperature << "\n";
+
+                vector<Node> explore = {active_nodes[rank]};
+
+                vector<Node> newly_searched = Node::search(explore, WIDTH, KEEP, depth, text, explored_nodes);
+
+                // vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
 
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
-                active_nodes = Node::sort_and_prune(active_nodes, KEEP); // todo dont prune so it can hill climb just by chance
+                active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE); // todo dont prune so it can hill climb just by chance
 
-                search_updates = 0;
+                // temperature = temperature * DECAY;
 
-                iter(node, newly_searched) {
-                    if (find(whole(active_nodes), node) != active_nodes.end()) {
-                        search_updates++;
-                    }
-                }
+                temperature =
 
-                if (search_updates == 0)
-                {
-                    dryness += 1;
-                }
-                else
-                {
-                    dryness = 0;
-                }
+                // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
+
+                // search_updates = 0;
+                //
+                // iter(node, newly_searched) {
+                //     if (find(whole(active_nodes), node) != active_nodes.end()) {
+                //         search_updates++;
+                //     }
+                // }
+
+                // if (search_updates == 0)
+                // {
+                //     dryness += 1;
+                // }
+                // else
+                // {
+                //     dryness = 0;
+                // }
 
 
                 if (best_node.score < active_nodes[0].score)
@@ -506,10 +537,12 @@ struct Key
                     best_node = active_nodes[0];
                 };
 
-                if (dryness > 200)
-                {
-                    new_actives();
-                }
+                last_best = best_node.score;
+
+                // if (dryness > 200)
+                // {
+                //     new_actives();
+                // }
 
                 rounds += 1;
             }
