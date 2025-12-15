@@ -471,11 +471,13 @@ struct Key
 
             int rounds = 0;
 
-            const uint MAX_TEMPERATURE = 100;
-            const double DECAY = 0.98;
+            const uint MAX_TEMPERATURE = 200;
+            const double DECAY = 0.99;
             double temperature = MAX_TEMPERATURE;
 
             double last_best = 0;
+
+            double predict_slope = 0;
 
             while (true)
             {
@@ -508,41 +510,31 @@ struct Key
                 iter(node, newly_searched) { active_nodes.push_back(node); }
                 active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE); // todo dont prune so it can hill climb just by chance
 
-                // temperature = temperature * DECAY;
-
-                temperature =
-
-                // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
-
-                // search_updates = 0;
-                //
-                // iter(node, newly_searched) {
-                //     if (find(whole(active_nodes), node) != active_nodes.end()) {
-                //         search_updates++;
-                //     }
-                // }
-
-                // if (search_updates == 0)
-                // {
-                //     dryness += 1;
-                // }
-                // else
-                // {
-                //     dryness = 0;
-                // }
-
 
                 if (best_node.score < active_nodes[0].score)
                 {
                     best_node = active_nodes[0];
                 };
 
+                // temperature = temperature * DECAY;
+
+                // predict_slope += 5 * ( best_node.score - last_best ) ;
+
+                if ( best_node.score > last_best )
+                {
+                    predict_slope += temperature;
+                }
+
+                predict_slope *= DECAY;
+
+                temperature = MAX_TEMPERATURE - predict_slope;
+                // temperature = 100 - (5 * (best_node.score - last_best));
+
+                // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
+
+
                 last_best = best_node.score;
 
-                // if (dryness > 200)
-                // {
-                //     new_actives();
-                // }
 
                 rounds += 1;
             }
