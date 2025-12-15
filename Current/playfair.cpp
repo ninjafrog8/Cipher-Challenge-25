@@ -327,12 +327,22 @@ struct Key
 
  struct Node
  {
-     static const int SWAPS = 1;
+     static const int SWAPS = 2;
 
-     double score;
+     unsigned long long int id = 0;
+
+     double score = -1;
      Key key;
 
-     Node (Key key_ref) : key(std::move(key_ref)) {}
+     explicit Node (Key key_ref) : key(std::move(key_ref))
+     {
+         id = rand();
+     }
+
+     explicit Node (Key key_ref, const Ciphertext& text) : Node(key_ref)
+     {
+         evaluate(text);
+     }
 
      double evaluate (const Ciphertext& text)
      {
@@ -342,13 +352,27 @@ struct Key
          return score;
      }
 
-     bool operator<(const Node& other) const { return score < other.score; }
-     bool operator>(const Node& other) const { return score > other.score; }
+     bool operator<(const Node& other) const
+     {
+        if (score == other.score) { return id < other.id; }
+
+         return score > other.score;
+     }
+     bool operator>(const Node& other) const
+     {
+         if (score == other.score) { return id < other.id; }
+
+         return score > other.score;
+     }
+
+
      bool operator==(const Node& other) const { return key == other.key; }
 
      static vector<Node> sort_and_prune (vector<Node>& nodes, uint keep) {
          sort(whole(nodes));
-         for range(i, nodes.size() - keep) nodes.pop_back();
+
+         uint n = nodes.size() - keep;
+         for range(i, n) nodes.pop_back();
 
          return nodes;
      }
@@ -358,9 +382,9 @@ struct Key
          nodes.reserve(width);
 
          for range(i, width) {
-             Node n = mutate_unique(explored, Node::SWAPS);
+             Node n = mutate_unique(explored, Node::SWAPS, text);
 
-             n.evaluate(text);
+             // n.evaluate(text);
 
              nodes.push_back(n);
          }
@@ -371,7 +395,7 @@ struct Key
 
 
      vector<Node> explore_depth (uint width, uint keep, uint depth, set<Node>& explored, const Ciphertext& text) {
-         if (depth == 0) return {};
+         if (depth == 0) return { *this } ;
 
          vector<Node> nodes = explore(width, keep, explored, text);
 
@@ -384,7 +408,6 @@ struct Key
 
          for (Node current_node : search_nodes)
          {
-             cout << 1;
              
              vector<Node> current = current_node.explore_depth(width, keep, depth, explored, text);
 
@@ -394,13 +417,17 @@ struct Key
         return sort_and_prune(new_nodes, keep);
      }
 
-     Node mutate_unique (set<Node>& explored, uint swaps) {
+     Node mutate_unique (set<Node>& explored, uint swaps, const Ciphertext& text) {
 
         while (true)
         {
-            Node next = key.mutate(swaps);
+            Node next = Node(key.mutate(swaps));
+
+            // cout << next.key.to_string() << "\n";
+
             if (not contains(explored, next))
             {
+                next.evaluate(text);
                 explored.insert(next);
                 return next;
             };
@@ -419,30 +446,48 @@ struct Key
         static const uint WIDTH = 5;
         set<Node> explored_nodes;
 
-        uint last_search_success;
+        uint search_updates = 3;
 
-        vector<Node> best_nodes = {KEEP, Key()};
+        // Node best_node;
+
+        vector<Node> active_nodes;
 
         void climb (const Ciphertext& text) {
+            active_nodes= {KEEP, Node(Key(), text)};
 
+            int rounds = 0;
+            int dryness = 0;
             while (true)
             {
-                cout << best_nodes[0].score << best_nodes[0].key.to_string() << "\n";
+                cout << active_nodes[0].score << active_nodes[0].key.to_string() << "\n";
 
-                uint depth = pow(KEEP - last_search_success, 5) + 1;
-                vector<Node> next = Node::search(best_nodes, WIDTH, KEEP, depth, text, explored_nodes);
+                uint depth = pow(KEEP - search_updates, dryness) + 1;
+                vector<Node> newly_searched = Node::search(active_nodes, WIDTH, KEEP, depth, text, explored_nodes);
 
-                last_search_success = 0;
+                newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
-                iter(node, next) {
-                    if (find(whole(best_nodes), node) == best_nodes.end()) {
-                        last_search_success++;
+                search_updates = 0;
+
+                iter(node, newly_searched) {
+                    if (find(whole(active_nodes), node) == active_nodes.end()) {
+                        search_updates++;
                     }
                 }
 
-                iter(node, next) { best_nodes.push_back(node); }
+                if (search_updates == 0)
+                {
+                    dryness += 1;
+                }
+                else
+                {
+                    dryness = 0;
+                }
 
-                best_nodes = Node::sort_and_prune(best_nodes, KEEP);
+                iter(node, newly_searched) { active_nodes.push_back(node); }
+
+                active_nodes = Node::sort_and_prune(active_nodes, KEEP);
+
+                rounds += 1;
             }
         }
 };
