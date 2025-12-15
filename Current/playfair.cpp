@@ -349,6 +349,12 @@ struct Key
          evaluate(text);
      }
 
+     // Node (const Node& other) : Node(other.key)
+     // {
+     //     id = other.id;
+     //     score = other.score;
+     // }
+
      double evaluate (const Ciphertext& text)
      {
          Ciphertext decrypted = key.decode(text);
@@ -440,8 +446,6 @@ struct Key
 
      }
 
-
-
  };
 
  class Hillclimbing {
@@ -453,18 +457,18 @@ struct Key
 
         uint search_updates = 3;
 
-        // Node best_node;
-
         vector<Node> active_nodes;
 
         void climb (const Ciphertext& text) {
             active_nodes= {KEEP, Node(Key(), text)};
 
+            Node best_node = active_nodes[0];
+
             int rounds = 0;
             int dryness = 0;
             while (true)
             {
-                cout << active_nodes[0].score << active_nodes[0].key.to_string() << "\n";
+                cout << best_node.score << best_node.key.to_string() << " " << active_nodes[0].score << active_nodes[0].key.to_string() << "\n";
 
                 uint depth = pow(KEEP - search_updates, dryness) + 1;
                 vector<Node> newly_searched = Node::search(active_nodes, WIDTH, KEEP, depth, text, explored_nodes);
@@ -492,6 +496,11 @@ struct Key
 
                 active_nodes = Node::sort_and_prune(active_nodes, KEEP);
 
+                if (best_node.score < active_nodes[0].score)
+                {
+                    best_node = active_nodes[0];
+                };
+
                 rounds += 1;
             }
         }
@@ -508,11 +517,11 @@ int main() {
 
     Hillclimbing hillclimbing;
 
-    // hillclimbing.climb(encrypted);
+    hillclimbing.climb(encrypted);
 
-    auto k = Key("GOLDEN");
+    // auto k = Key("GOLDEN");
 
-    cout << k.decode(encrypted).text;
+    // cout << k.decode(encrypted).text;
 
 //
 //    for range(i, 10) {
