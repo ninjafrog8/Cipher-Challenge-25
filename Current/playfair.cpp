@@ -248,7 +248,12 @@ struct Key
     {
         vector<digram> decoded_digrams;
 
-        auto wrap = [](const uint z) { return fmod(z - 1, 5); };
+        auto wrap = [](const uint z) -> uint
+        {
+            int n = z - 1;
+            if (n < 0 ) { return 4;}
+            return n;
+        };
 
         for (auto [first, second] : text.digrams)
         {
@@ -503,9 +508,12 @@ int main() {
 
     Hillclimbing hillclimbing;
 
-    hillclimbing.climb(encrypted);
+    // hillclimbing.climb(encrypted);
 
-//    auto k = Key("GOLDEN");
+    auto k = Key("GOLDEN");
+
+    cout << k.decode(encrypted).text;
+
 //
 //    for range(i, 10) {
 //        cout << k.mutate(10).to_string() << "\n";
