@@ -341,7 +341,6 @@ struct Key
      double score = -1;
      Key key;
 
-
      explicit Node (Key key_ref) : key(std::move(key_ref))
      {
          id = rand();
@@ -462,7 +461,7 @@ class Hillclimbing {
 
         uint search_updates = 3;
 
-        vector<Node> active_nodes;
+        vector<Node> active_nodes; //todo really be 'list' not vector (list has better insert and sort functions)
 
         void climb (const Ciphertext& text) {
 
@@ -506,17 +505,18 @@ class Hillclimbing {
 
 
                 // todo refactor
-                vector<Node> explore = {active_nodes[rank]};
-                vector<Node> newly_searched = Node::search(explore, WIDTH, KEEP, depth, text, explored_nodes);
 
-                // vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
+                vector<Node> explore = {active_nodes[rank]};
+
+//                vector<Node> newly_searched = Node::search(explore, WIDTH, KEEP, depth, text, explored_nodes);
+                 vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
 
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
 
                 active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
-                
+
                 // todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
                 if (best_node.score < active_nodes[0].score)
@@ -535,8 +535,8 @@ class Hillclimbing {
 
                 predict_slope *= DECAY;
 
-//                temperature = MAX_TEMPERATURE - predict_slope;
-                 temperature = 100 - (5 * (best_node.score - last_best));
+                temperature = MAX_TEMPERATURE - predict_slope;
+//                 temperature = 100 - (5 * (best_node.score - last_best));
 
                 // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
 
