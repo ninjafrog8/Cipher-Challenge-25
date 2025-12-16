@@ -406,6 +406,8 @@ struct Node
 		evaluate(text);
 	}
 
+	Node() : key(Key()) {};
+
 	// Node (const Node& other) : Node(other.key)
 	// {
 	//     id = other.id;
@@ -448,8 +450,8 @@ struct Node
 
 	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
 	{
-		vector<Node> nodes;
-		nodes.reserve(width);
+		vector<Node> nodes = {*this};
+		nodes.reserve(width + 1);
 
 		for range(i, width)
 		{
@@ -524,21 +526,21 @@ public:
 
 	uint search_updates = 3;
 
-	vector<Node> active_nodes;
+	// vector<Node> active_nodes;
 
-	// Node current_node;
+	Node current_node;
 
 	void climb(const Ciphertext& text)
 	{
 		auto new_actives = [&]()
 		{
-			active_nodes = {1, Node(Key(), text)};
-			// current_node = Node(Key(), text);
+			// active_nodes = {1, Node(Key(), text)};
+			current_node = Node(Key(), text);
 		};
 		new_actives();
 
-		Node best_node = active_nodes[0];
-		// Node best_node = current_node;
+		// Node best_node = active_nodes[0];
+		Node best_node = current_node;
 
 		int rounds = 0;
 
@@ -550,35 +552,35 @@ public:
 
 		while (true)
 		{
-			cout << best_node.score << " " << best_node.key.to_string() << " " <<
-				active_nodes.size() << " " << active_nodes[0].score << " " << active_nodes[0].key.to_string() << " "  << momentum << "\n";
-
-			uint depth = 1;
+			cout << best_node.score << " " << best_node.key.to_string() << " " << current_node.score << " " << current_node.key.to_string() << " "  << momentum << "\n";
 
 			if (momentum < 10)
 			{
 				momentum = 50;
 				new_actives();
-			}
+			} // todo comments , old explore , and changing decay
 
-			vector<Node> newly_searched = active_nodes[0].explore_depth(WIDTH, depth, explored_nodes, text);
+			// vector<Node> newly_searched = current_node.explore_depth(WIDTH, depth, explored_nodes, text);
 
-			const int KEEP = 1; // todo delete or simplify
-			Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
+			// const int KEEP = 1;
+			// Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
 
-			if (best_node.score < active_nodes[0].score)
+			vector<Node> newly_searched = current_node.explore(WIDTH, explored_nodes, text);
+			current_node = newly_searched[0];
+
+			if (current_node.score > best_node.score)
 			{
-				best_node = active_nodes[0];
+				best_node = current_node;
 			};
 
-			if (active_nodes[0].score > last_best)
+			if (current_node.score > last_best)
 			{
-				momentum += (active_nodes[0].score - last_best);
+				momentum += (current_node.score - last_best);
 			}
 
 			momentum *= DECAY;
 
-			last_best = active_nodes[0].score;
+			last_best = current_node.score;
 
 			rounds += 1;
 		}
@@ -595,7 +597,9 @@ int main()
 
 	hillclimbing.climb(encrypted);
 
-	// try CFANBMPIHKTURQSYZWVXDEOGL (446)
+
+	// Node k = Node(Key("CFANBMPIHKTURQSYZWVXDEOGL")); // try CFANBMPIHKTURQSYZWVXDEOGL (446)
+
 	// Node k = Node(Key("UTQSREDGLOZXVYWPMHKIFCNBA"));
 	//     Node k = Node(Key("GEQRMULKNOTCWDVHPXFZABSIY"));
 	// cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
