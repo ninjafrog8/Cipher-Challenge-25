@@ -143,12 +143,26 @@ public:
 	};
 
 	template <typename T>
+	static void sorted_insert_into_k(T& value, vector<T>& sorted_vector, const long long k)
+	{
+		sorted_insert_into(value, sorted_vector);
+
+		if (sorted_vector.size() > k)
+		{
+			sorted_vector.pop_back();
+		}
+	};
+
+	template <typename T>
 	static void sorted_merge_into(vector<T>& from, vector<T>& into)
 	{
-		for (T val : from)
-		{
-			sorted_insert_into<T>(val, into);
-		}
+		for (T val : from) { sorted_insert_into<T>(val, into); }
+	}
+
+	template <typename T>
+	static void sorted_merge_into_keep(vector<T>& from, vector<T>& into, const long long keep)
+	{
+		for (T val : from) { sorted_insert_into_k<T>(val, into, keep); }
 	}
 };
 
@@ -376,6 +390,7 @@ struct Key
 struct Node
 {
 	static int SWAPS;
+	static long long KEEP;
 
 	unsigned long long int id = 0;
 
@@ -450,16 +465,18 @@ struct Node
 		// return sort_and_prune(nodes, keep);
 	}
 
-
+	// todo use template rather than width <size_t t>
 	vector<Node> explore_depth(uint width, uint depth, set<Node>& explored, const Ciphertext& text)
 	{
-		if (depth == 0) return {*this};
+		if (depth == 0) { return {}; }
 
 		vector<Node> nodes = explore(width, explored, text);
 
-		for (const Node& node : nodes)
+		vector<Node> temp = nodes;
+
+		for (Node& node : temp)
 		{
-			vector<Node> next = explore_depth(width, depth - 1, explored, text);
+			vector<Node> next = node.explore_depth(width, depth - 1, explored, text);
 			Util::sorted_merge_into(next, nodes);
 		}
 
@@ -499,7 +516,7 @@ struct Node
 };
 
 int Node::SWAPS = 2;
-
+long long Node::KEEP = 10000;
 
 class Hillclimbing
 {
@@ -534,7 +551,7 @@ public:
 		while (true)
 		{
 			cout << best_node.score << " " << best_node.key.to_string() << " " << active_nodes[0].score << " " <<
-				active_nodes[0].key.to_string() << " " << temperature << "\n";
+				active_nodes.size() << " " << temperature << "\n";
 
 			uint depth = 1;
 
@@ -547,7 +564,7 @@ public:
 			//int r = round((temperature / MAX_TEMPERATURE) * (active_nodes.size()));
 
 			double s = active_nodes.size();
-			int r = min(s, temperature);
+			int r = min(s - 1, temperature);
 
 			uint rank = random_range(r);
 
