@@ -194,7 +194,6 @@ struct Ciphertext
 		// todo - maybe could be optimised by creating it using digrams (getting all the ones in between) | Also optimise maybe by creating this property as needed rather than on init
 	}
 
-
 	double assess_fitness() const
 	{
 		double fitness = 0;
@@ -256,8 +255,6 @@ struct Key
 				i++;
 			}
 		};
-
-		// todo maybe custom 'char' type or set type which ensures each letter occurs only once, or must be plaintext, etc
 
 		for (const char c : s)
 		{
@@ -408,12 +405,6 @@ struct Node
 
 	Node() : key(Key()) {};
 
-	// Node (const Node& other) : Node(other.key)
-	// {
-	//     id = other.id;
-	//     score = other.score;
-	// }
-
 	double evaluate(const Ciphertext& text)
 	{
 		Ciphertext decrypted = key.decode(text);
@@ -429,24 +420,7 @@ struct Node
 		return score > other.score;
 	}
 
-	// bool operator>(const Node& other) const
-	// {
-	//     if (score == other.score) { return id < other.id; }
-	//
-	//     return score > other.score;
-	// }
-
-
 	bool operator==(const Node& other) const { return key == other.key; }
-
-	// static vector<Node> sort_and_prune (vector<Node>& nodes, uint keep) {
-	//     sort(whole(nodes));
-	//
-	//     int n = nodes.size() - keep;
-	//     for range(i, n) nodes.pop_back();
-	//
-	//     return nodes;
-	// }
 
 	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
 	{
@@ -457,47 +431,11 @@ struct Node
 		{
 			Node n = mutate_unique(explored, Node::SWAPS, text);
 
-
-			// nodes.push_back(n);
 			Util::sorted_insert_into(n, nodes);
 		}
 		return nodes;
-
-		// return sort_and_prune(nodes, keep);
 	}
 
-	// todo use template rather than width <size_t t>
-	vector<Node> explore_depth(uint width, uint depth, set<Node>& explored, const Ciphertext& text)
-	{
-		if (depth == 0) { return {}; }
-
-		vector<Node> nodes = explore(width, explored, text);
-
-		vector<Node> temp = nodes;
-
-		for (Node& node : temp)
-		{
-			vector<Node> next = node.explore_depth(width, depth - 1, explored, text);
-			Util::sorted_merge_into(next, nodes);
-		}
-
-		// const vector<Node> &found = search(nodes, width, keep, depth - 1, text, explored);
-		return nodes;
-	}
-
-	// static vector<Node> search (const vector<Node>& search_nodes, uint width, uint keep, uint depth, const Ciphertext& text, set<Node>& explored) {
-	//     vector<Node> new_nodes {};
-	//
-	//     for (Node current_node : search_nodes)
-	//     {
-	//
-	//         vector<Node> current = current_node.explore_depth(width, keep, depth, explored, text);
-	//
-	//         for (Node& add : current) { new_nodes.push_back(add); }
-	//     }
-	//
-	//     return sort_and_prune(new_nodes, keep);
-	// }
 
 	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
 	{
@@ -526,20 +464,16 @@ public:
 
 	uint search_updates = 3;
 
-	// vector<Node> active_nodes;
-
 	Node current_node;
 
 	void climb(const Ciphertext& text)
 	{
 		auto new_actives = [&]()
 		{
-			// active_nodes = {1, Node(Key(), text)};
 			current_node = Node(Key(), text);
 		};
 		new_actives();
 
-		// Node best_node = active_nodes[0];
 		Node best_node = current_node;
 
 		int rounds = 0;
@@ -560,10 +494,6 @@ public:
 				new_actives();
 			} // todo comments , old explore , and changing decay
 
-			// vector<Node> newly_searched = current_node.explore_depth(WIDTH, depth, explored_nodes, text);
-
-			// const int KEEP = 1;
-			// Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
 
 			vector<Node> newly_searched = current_node.explore(WIDTH, explored_nodes, text);
 			current_node = newly_searched[0];
