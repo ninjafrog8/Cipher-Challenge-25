@@ -514,7 +514,7 @@ struct Node
 	}
 };
 
-int Node::SWAPS = 2;
+int Node::SWAPS = 1;
 
 class Hillclimbing
 {
@@ -538,9 +538,9 @@ public:
 
 		int rounds = 0;
 
-		const uint MAX_TEMPERATURE = 200;
+		uint max_temperature = 200;
 		const double DECAY = 0.99;
-		double temperature = MAX_TEMPERATURE;
+		double temperature = max_temperature;
 
 		double last_best = 0;
 
@@ -568,9 +568,18 @@ public:
 
 			vector<Node> explore = {active_nodes[rank]};
 
+			if (temperature > 190)
+			{
+				Node::SWAPS = 5;
+			}
+			else
+			{
+				Node::SWAPS = 1;
+			}
+
 			vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, depth, explored_nodes, text);
 
-			const int KEEP = 200;
+			const int KEEP = 100;
 			Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
 
 			// todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
@@ -592,7 +601,7 @@ public:
 
 			predict_slope *= DECAY;
 
-			temperature = MAX_TEMPERATURE - predict_slope;
+			temperature = max_temperature - predict_slope;
 
 			last_best = best_node.score;
 
