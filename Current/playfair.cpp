@@ -548,63 +548,29 @@ public:
 
 		while (true)
 		{
-			cout << best_node.score << " " << best_node.key.to_string() << " " << active_nodes[0].score << " " <<
+			cout << last_best << " " << best_node.key.to_string() << " " <<
 				active_nodes.size() << " " << temperature << "\n";
 
 			uint depth = 1;
 
+			// todo rename temperature stuff, restart when needed
 
-			if (temperature < 5)
-			{
-				temperature = 5;
-			}
+			// todo random restsart and delete useless stuff
 
-			//int r = round((temperature / MAX_TEMPERATURE) * (active_nodes.size()));
+			vector<Node> newly_searched = best_node.explore_depth(WIDTH, depth, explored_nodes, text);
 
-			double s = active_nodes.size();
-			int r = min(s - 1, temperature);
-
-			uint rank = random_range(r);
-
-			vector<Node> explore = {active_nodes[rank]};
-
-			if (temperature > 190)
-			{
-				Node::SWAPS = 5;
-			}
-			else
-			{
-				Node::SWAPS = 1;
-			}
-
-			vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, depth, explored_nodes, text);
-
-			const int KEEP = 100;
+			const int KEEP = 1; // todo delete or simplify
 			Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
-
-			// todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
 			if (best_node.score < active_nodes[0].score)
 			{
 				best_node = active_nodes[0];
 			};
 
-			// temperature = temperature * DECAY;x
-			// predict_slope += 5 * ( best_node.score - last_best ) ;
-			// temperature = 100 - (5 * (best_node.score - last_best));
-			// temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
-
-			if (best_node.score > last_best)
-			{
-				predict_slope += temperature;
-			}
-
-			predict_slope *= DECAY;
-
+			temperature *= DECAY;
 			temperature = max_temperature - predict_slope;
 
 			last_best = best_node.score;
-
 
 			rounds += 1;
 		}
