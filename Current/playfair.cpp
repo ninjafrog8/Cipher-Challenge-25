@@ -526,15 +526,19 @@ public:
 
 	vector<Node> active_nodes;
 
+	// Node current_node;
+
 	void climb(const Ciphertext& text)
 	{
 		auto new_actives = [&]()
 		{
 			active_nodes = {1, Node(Key(), text)};
+			// current_node = Node(Key(), text);
 		};
 		new_actives();
 
 		Node best_node = active_nodes[0];
+		// Node best_node = current_node;
 
 		int rounds = 0;
 
@@ -567,14 +571,14 @@ public:
 				best_node = active_nodes[0];
 			};
 
-			if (best_node.score > last_best)
+			if (active_nodes[0].score > last_best)
 			{
-				momentum += (best_node.score - last_best);
+				momentum += (active_nodes[0].score - last_best);
 			}
 
 			momentum *= DECAY;
 
-			last_best = best_node.score;
+			last_best = active_nodes[0].score;
 
 			rounds += 1;
 		}
@@ -591,6 +595,7 @@ int main()
 
 	hillclimbing.climb(encrypted);
 
+	// try CFANBMPIHKTURQSYZWVXDEOGL (446)
 	// Node k = Node(Key("UTQSREDGLOZXVYWPMHKIFCNBA"));
 	//     Node k = Node(Key("GEQRMULKNOTCWDVHPXFZABSIY"));
 	// cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
