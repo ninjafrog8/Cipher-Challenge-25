@@ -501,19 +501,15 @@ class Hillclimbing {
 
                 uint rank = rand() % r;
 
-                // cout << rank << " " << temperature << "\n";
-
-
-                // todo refactor
-
                 vector<Node> explore = {active_nodes[rank]};
 
-//                vector<Node> newly_searched = Node::search(explore, WIDTH, KEEP, depth, text, explored_nodes);
-                 vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
+                vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, KEEP, depth, explored_nodes, text);
 
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
+
+
 
                 active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
 
@@ -524,9 +520,12 @@ class Hillclimbing {
                     best_node = active_nodes[0];
                 };
 
-                // temperature = temperature * DECAY;
-
+                // temperature = temperature * DECAY;x
                 // predict_slope += 5 * ( best_node.score - last_best ) ;
+
+                // temperature = 100 - (5 * (best_node.score - last_best));
+
+                // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
 
                 if ( best_node.score > last_best )
                 {
@@ -536,10 +535,6 @@ class Hillclimbing {
                 predict_slope *= DECAY;
 
                 temperature = MAX_TEMPERATURE - predict_slope;
-//                 temperature = 100 - (5 * (best_node.score - last_best));
-
-                // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
-
 
                 last_best = best_node.score;
 
@@ -556,19 +551,12 @@ int main() {
     // const Ciphertext encrypted = Util::read_file("9b_plain.txt");
     const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-//    cout << encrypted.assess_fitness() << "\n";
-
     Hillclimbing hillclimbing;
 
     hillclimbing.climb(encrypted);
 
 //     Node k = Node(Key("GEQRMULKNOTCWDVHPXFZABSIY"));
 //     cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
-
-//
-//    for range(i, 10) {
-//        cout << k.mutate(10).to_string() << "\n";
-//    }
 
     return 0;
 }
