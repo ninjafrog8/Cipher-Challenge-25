@@ -18,6 +18,7 @@
 #include <cmath>
 #include <unordered_set>
 #include <random>
+#include <ctime>
 
 struct Ciphertext;
 using namespace std;
@@ -34,6 +35,15 @@ using namespace std;
 #define karr array<char, 25>
 
 #define contains(y, x) (y.find(x) != y.end())
+
+#define random() uniform_dist(gen)
+#define random_range(x) uniform_int_distribution<int>(0, x)(gen)
+
+random_device rd;
+mt19937 gen(rd());
+
+// Uniform distribution for integers between 1 and 100
+uniform_int_distribution<uint> uniform_dist(1, 100);
 
 class Properties
 {
@@ -315,8 +325,8 @@ struct Key
 
         for range(i, swaps)
         {
-            int a = rand() % 25;
-            int b = rand() % 25;
+            int a = random() % 25;
+            int b = random() % 25;
 
             current[a] = last[b];
             current[b] = last[a];
@@ -497,9 +507,12 @@ class Hillclimbing {
                     temperature = 5;
                 }
 
-                int r = round((temperature / MAX_TEMPERATURE) * (active_nodes.size()));
+                //int r = round((temperature / MAX_TEMPERATURE) * (active_nodes.size()));
 
-                uint rank = rand() % r;
+                double s = active_nodes.size();
+                int r = min(s, temperature);
+
+                uint rank = random_range(r);
 
                 vector<Node> explore = {active_nodes[rank]};
 
@@ -509,9 +522,8 @@ class Hillclimbing {
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
 
-
-
-                active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
+                sort(whole(active_nodes));
+//                active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
 
                 // todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
