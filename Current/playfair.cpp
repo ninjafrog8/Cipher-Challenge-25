@@ -390,7 +390,6 @@ struct Key
 struct Node
 {
 	static int SWAPS;
-	static long long KEEP;
 
 	unsigned long long int id = 0;
 
@@ -516,7 +515,6 @@ struct Node
 };
 
 int Node::SWAPS = 2;
-long long Node::KEEP = 10000;
 
 class Hillclimbing
 {
@@ -572,10 +570,8 @@ public:
 
 			vector<Node> newly_searched = active_nodes[rank].explore_depth(WIDTH, depth, explored_nodes, text);
 
-			// todo fix
-			iter(node, newly_searched) { active_nodes.push_back(node); }
-			sort(whole(active_nodes));
-			// active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
+			const int KEEP = 200;
+			Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
 
 			// todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
