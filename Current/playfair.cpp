@@ -562,9 +562,8 @@ int main() {
 
     hillclimbing.climb(encrypted);
 
-    // auto k = Key("GOLDEN");
-
-    // cout << k.decode(encrypted).text;
+//     Node k = Node(Key("GEQRMULKNOTCWDVHPXFZABSIY"));
+//     cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
 
 //
 //    for range(i, 10) {
