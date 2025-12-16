@@ -462,11 +462,13 @@ public:
 	static const uint WIDTH = 20;
 	set<Node> explored_nodes;
 
-	uint search_updates = 3;
-
 	Node current_node;
 
-	void climb(const Ciphertext& text)
+	const Ciphertext& text;
+
+	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
+
+	void shotgun()
 	{
 		auto new_actives = [&]()
 		{
@@ -515,6 +517,11 @@ public:
 			rounds += 1;
 		}
 	}
+
+	void simulated_annealing()
+	{
+
+	}
 };
 
 
@@ -523,9 +530,9 @@ int main()
 	// const Ciphertext encrypted = Util::read_file("9b_plain.txt");
 	const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-	Hillclimbing hillclimbing;
+	Hillclimbing hillclimbing(encrypted);
 
-	hillclimbing.climb(encrypted);
+	hillclimbing.shotgun();
 
 
 	// Node k = Node(Key("CFANBMPIHKTURQSYZWVXDEOGL")); // try CFANBMPIHKTURQSYZWVXDEOGL (446)
