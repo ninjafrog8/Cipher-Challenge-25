@@ -330,14 +330,17 @@ struct Key
     Key () : Key(random_key_array()) {}
 };
 
+
+
  struct Node
  {
-     static const int SWAPS = 2;
+     static int SWAPS;
 
      unsigned long long int id = 0;
 
      double score = -1;
      Key key;
+
 
      explicit Node (Key key_ref) : key(std::move(key_ref))
      {
@@ -419,7 +422,7 @@ struct Key
 
          for (Node current_node : search_nodes)
          {
-             
+
              vector<Node> current = current_node.explore_depth(width, keep, depth, explored, text);
 
              for (Node& add : current) { new_nodes.push_back(add); }
@@ -445,10 +448,12 @@ struct Key
         }
 
      }
-
  };
 
- class Hillclimbing {
+ int Node::SWAPS = 2;
+
+
+class Hillclimbing {
      public:
         static const uint KEEP = 20;
 //        static const uint KEEP_SEARCH = 3;
@@ -509,7 +514,9 @@ struct Key
                 newly_searched = Node::sort_and_prune(newly_searched, KEEP);
 
                 iter(node, newly_searched) { active_nodes.push_back(node); }
+
                 active_nodes = Node::sort_and_prune(active_nodes, MAX_TEMPERATURE);
+                
                 // todo probably gets stuck because eg 'top 200' nodes may all have pretty much the same score (ruining the point of randomness) (eg 191.741, 190.38, etc)
 
                 if (best_node.score < active_nodes[0].score)
@@ -528,8 +535,8 @@ struct Key
 
                 predict_slope *= DECAY;
 
-                temperature = MAX_TEMPERATURE - predict_slope;
-                // temperature = 100 - (5 * (best_node.score - last_best));
+//                temperature = MAX_TEMPERATURE - predict_slope;
+                 temperature = 100 - (5 * (best_node.score - last_best));
 
                 // temperature = ((800 - best_node.score) / 800) * MAX_TEMPERATURE;
 
