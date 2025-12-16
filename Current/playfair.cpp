@@ -478,11 +478,11 @@ public:
 
 		int rounds = 0;
 
-		const double DECAY = 0.99;
+		const double DECAY = 0.995;
 
 		double last_best = 0;
 
-		double momentum = 50;
+		double momentum = 20;
 
 		while (true)
 		{
@@ -490,9 +490,9 @@ public:
 
 			if (momentum < 10)
 			{
-				momentum = 50;
+				momentum = 20;
 				new_actives();
-			} // todo comments , old explore , and changing decay
+			}
 
 
 			vector<Node> newly_searched = current_node.explore(WIDTH, explored_nodes, text);
