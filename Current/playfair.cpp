@@ -538,26 +538,26 @@ public:
 
 		int rounds = 0;
 
-		uint max_temperature = 200;
 		const double DECAY = 0.99;
-		double temperature = max_temperature;
 
 		double last_best = 0;
 
-		double predict_slope = 0;
+		double momentum = 50;
 
 		while (true)
 		{
-			cout << last_best << " " << best_node.key.to_string() << " " <<
-				active_nodes.size() << " " << temperature << "\n";
+			cout << best_node.score << " " << best_node.key.to_string() << " " <<
+				active_nodes.size() << " " << active_nodes[0].score << " " << active_nodes[0].key.to_string() << " "  << momentum << "\n";
 
 			uint depth = 1;
 
-			// todo rename temperature stuff, restart when needed
+			if (momentum < 10)
+			{
+				momentum = 50;
+				new_actives();
+			}
 
-			// todo random restsart and delete useless stuff
-
-			vector<Node> newly_searched = best_node.explore_depth(WIDTH, depth, explored_nodes, text);
+			vector<Node> newly_searched = active_nodes[0].explore_depth(WIDTH, depth, explored_nodes, text);
 
 			const int KEEP = 1; // todo delete or simplify
 			Util::sorted_merge_into_keep(newly_searched, active_nodes, KEEP);
@@ -567,8 +567,12 @@ public:
 				best_node = active_nodes[0];
 			};
 
-			temperature *= DECAY;
-			temperature = max_temperature - predict_slope;
+			if (best_node.score > last_best)
+			{
+				momentum += (best_node.score - last_best);
+			}
+
+			momentum *= DECAY;
 
 			last_best = best_node.score;
 
@@ -587,9 +591,9 @@ int main()
 
 	hillclimbing.climb(encrypted);
 
-	// another UTQSREDGLOZXVYWPMHKIFCNBA
+	// Node k = Node(Key("UTQSREDGLOZXVYWPMHKIFCNBA"));
 	//     Node k = Node(Key("GEQRMULKNOTCWDVHPXFZABSIY"));
-	//     cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
+	// cout << k.key.decode(encrypted).text << k.evaluate(encrypted);
 
 	return 0;
 }
