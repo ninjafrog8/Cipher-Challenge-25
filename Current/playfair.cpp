@@ -471,7 +471,7 @@ class Hillclimbing {
 
         uint search_updates = 3;
 
-        vector<Node> active_nodes; //todo really be 'list' not vector (list has better insert and sort functions)
+        vector<Node> active_nodes;
 
         void climb (const Ciphertext& text) {
 
