@@ -39,12 +39,14 @@ using namespace std;
 
 #define random() uniform_dist(gen)
 #define random_range(x) uniform_int_distribution<int>(0, x)(gen)
+#define random_unit_interval() uniform_real_dist(gen)
 
 random_device rd;
 mt19937 gen(rd());
 
 // Uniform distribution for integers between 1 and 100
 uniform_int_distribution<uint> uniform_dist(1, 100);
+uniform_real_distribution<double> uniform_real_dist(0, 1);
 
 class Properties
 {
@@ -405,6 +407,11 @@ struct Node
 
 	Node() : key(Key()) {};
 
+	static Node random_key (const Ciphertext& text)
+	{
+		return Node(Key(), text);
+	};
+
 	double evaluate(const Ciphertext& text)
 	{
 		Ciphertext decrypted = key.decode(text);
@@ -462,21 +469,20 @@ public:
 	static const uint WIDTH = 20;
 	set<Node> explored_nodes;
 
-	Node current_node;
+	Node active;
 
 	const Ciphertext& text;
 
 	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
 
+	void new_actives() { active = Node::random_key(text); };
+
 	void shotgun()
 	{
-		auto new_actives = [&]()
-		{
-			current_node = Node(Key(), text);
-		};
+
 		new_actives();
 
-		Node best_node = current_node;
+		Node best_node = active;
 
 		int rounds = 0;
 
@@ -488,7 +494,7 @@ public:
 
 		while (true)
 		{
-			cout << best_node.score << " " << best_node.key.to_string() << " " << current_node.score << " " << current_node.key.to_string() << " "  << momentum << "\n";
+			cout << best_node.score << " " << best_node.key.to_string() << " " << active.score << " " << active.key.to_string() << " "  << momentum << "\n";
 
 			if (momentum < 10)
 			{
@@ -497,22 +503,22 @@ public:
 			}
 
 
-			vector<Node> newly_searched = current_node.explore(WIDTH, explored_nodes, text);
-			current_node = newly_searched[0];
+			vector<Node> newly_searched = active.explore(WIDTH, explored_nodes, text);
+			active = newly_searched[0];
 
-			if (current_node.score > best_node.score)
+			if (active.score > best_node.score)
 			{
-				best_node = current_node;
+				best_node = active;
 			};
 
-			if (current_node.score > last_best)
+			if (active.score > last_best)
 			{
-				momentum += (current_node.score - last_best);
+				momentum += (active.score - last_best);
 			}
 
 			momentum *= DECAY;
 
-			last_best = current_node.score;
+			last_best = active.score;
 
 			rounds += 1;
 		}
@@ -520,7 +526,35 @@ public:
 
 	void simulated_annealing()
 	{
+		new_actives();
 
+		for (int temperature = 10; temperature >= 0; temperature -= 1)
+		{
+			for range(j, 10000)
+			{
+				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
+
+				double diff = child.score - active.score;
+
+				if (diff > 0) // child is better
+				{
+					active = child;
+				}
+				else // child is worse
+				{
+					double p = exp((diff) / temperature);
+
+					double r = random_unit_interval();
+
+					cout << r << " " << p << "\n";
+
+					if (r < p) { active = child; }
+				}
+
+				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
+			}
+
+		}
 	}
 };
 
@@ -532,8 +566,8 @@ int main()
 
 	Hillclimbing hillclimbing(encrypted);
 
-	hillclimbing.shotgun();
-
+	// hillclimbing.shotgun();
+	hillclimbing.simulated_annealing();
 
 	// Node k = Node(Key("CFANBMPIHKTURQSYZWVXDEOGL")); // try CFANBMPIHKTURQSYZWVXDEOGL (446)
 
