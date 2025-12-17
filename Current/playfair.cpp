@@ -546,7 +546,7 @@ public:
 
 					double r = random_unit_interval();
 
-					cout << r << " " << p << "\n";
+					// cout << r << " " << p << "\n";
 
 					if (r < p) { active = child; }
 				}
@@ -568,6 +568,8 @@ int main()
 
 	// hillclimbing.shotgun();
 	hillclimbing.simulated_annealing();
+
+	// simulated annealing #1 SQTURWNCFAKHMPILGDEOXVYZB
 
 	// Node k = Node(Key("CFANBMPIHKTURQSYZWVXDEOGL")); // try CFANBMPIHKTURQSYZWVXDEOGL (446)
 
