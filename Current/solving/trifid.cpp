@@ -236,8 +236,9 @@ struct Key
 
 	karr flat_key{};
 
-	array<array<char, 5>, 5> key_matrix{};
-	map<char, v2> char_pos{};
+	array<array<array<char, 3>, 3>, 3> key_matrix{};
+
+	map<char, pair<int, v2>> char_pos{};
 
 	bool operator==(const Key& other) const { return flat_key == other.flat_key; }
 
@@ -279,24 +280,32 @@ struct Key
 		generate_key_matrix();
 	}
 
-	string to_string() const { return string(whole(flat_key)); }
-
-	void generate_key_matrix()
+	void generate_key_matrix() 
 	{
-		for range(y, 5)
+		for range(z, 3)
 		{
-			for range(x, 5)
-			{
-				const int i = y * 5 + x;
-				char c = flat_key[i];
-				key_matrix[y][x] = c;
+			// array<char, SECTION_SIZE> section{};
+			// copy(flat_key.begin() + z * SECTION_SIZE, flat_key.begin() + (z + 1) * SECTION_SIZE, section.begin());
 
-				char_pos[c] = v2{x, y};
+			for range(y, 3)
+			{
+				for range(x, 3)
+				{
+					constexpr int SECTION_SIZE = 9;
+					const int i = y * 3 + x;
+
+					char c = flat_key[i + (z * SECTION_SIZE)];
+					key_matrix[z][y][x] = c;
+
+					char_pos[c] = pair(z, v2{x, y,});
+				}
 			}
 		}
 	}
 
-	Ciphertext decode(const Ciphertext& text)
+	string to_string() const { return string(whole(flat_key)); }
+
+	Ciphertext decode(const Ciphertext& text) // todo to change
 	{
 		vector<digram> decoded_digrams;
 
