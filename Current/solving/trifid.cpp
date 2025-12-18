@@ -210,13 +210,14 @@ struct Ciphertext
 	}
 };
 
-struct v2
+struct v3
 {
 	uint x;
 	uint y;
-	v2() = default;
+	uint z;
+	v3() = default;
 
-	v2(const int i, const int j) : x(static_cast<unsigned int>(i)), y(static_cast<unsigned int>(j))
+	v3(const int u, const int v, const int w) : x(static_cast<unsigned int>(u)), y(static_cast<unsigned int>(v)), z(static_cast<unsigned int>(w))
 	{
 	}
 };
@@ -238,7 +239,7 @@ struct Key
 
 	array<array<array<char, 3>, 3>, 3> key_matrix{};
 
-	map<char, pair<int, v2>> char_pos{};
+	map<char, v3> char_pos{};
 
 	bool operator==(const Key& other) const { return flat_key == other.flat_key; }
 
@@ -284,9 +285,6 @@ struct Key
 	{
 		for range(z, 3)
 		{
-			// array<char, SECTION_SIZE> section{};
-			// copy(flat_key.begin() + z * SECTION_SIZE, flat_key.begin() + (z + 1) * SECTION_SIZE, section.begin());
-
 			for range(y, 3)
 			{
 				for range(x, 3)
@@ -299,102 +297,82 @@ struct Key
 					char c = flat_key[i + (z * SECTION_SIZE)];
 					key_matrix[z][y][x] = c;
 
-					char_pos[c] = pair(z, v2{x, y,});
+					char_pos[c] = v3{x, y, z};
 				}
 			}
 		}
 	}
-};//
-// 	string to_string() const { return string(whole(flat_key)); }
-//
-// 	Ciphertext decode(const Ciphertext& text) // todo to change
-// 	{
-// 		vector<digram> decoded_digrams;
-//
-// 		auto wrap = [](const uint z) -> uint
-// 		{
-// 			int n = z - 1;
-// 			if (n < 0) { return 4; }
-// 			return n;
-// 		};
-//
-// 		for (auto [first, second] : text.digrams)
-// 		{
-// 			v2 a = char_pos[first];
-// 			v2 b = char_pos[second];
-//
-// 			char c, d;
-// 			digram next;
-//
-// 			if (a.x != b.x && a.y != b.y) // RECTANGLE
-// 			{
-// 				c = key_matrix[a.y][b.x];
-// 				d = key_matrix[b.y][a.x];
-//
-// 				next = {c, d};
-// 			}
-//
-// 			else if (a.x == b.x) // COLUMN
-// 			{
-// 				c = key_matrix[wrap(a.y)][a.x];
-// 				d = key_matrix[wrap(b.y)][b.x];
-//
-// 				next = {c, d};
-// 			}
-//
-// 			else if (a.y == b.y) // ROW
-// 			{
-// 				c = key_matrix[a.y][wrap(a.x)];
-// 				d = key_matrix[a.y][wrap(b.x)];
-//
-// 				next = {c, d};
-// 			}
-// 			decoded_digrams.push_back(next);
-// 		}
-//
-// 		return {decoded_digrams};
-//
-// 		// remember row/column shift is backwards (decrypting)
-// 	}
-//
-// 	static karr random_key_array()
-// 	{
-// 		karr key;
-//
-// 		copy(whole(Key::key_alphabet_array), key.begin());
-//
-// 		shuffle(whole(key), random_device{});
-//
-// 		return key;
-// 	}
-//
-// 	Key mutate(uint swaps)
-// 	{
-// 		karr current{};
-// 		karr last{};
-//
-// 		copy_to(flat_key, current);
-// 		copy_to(current, last);
-//
-// 		for range(i, swaps)
-// 		{
-// 			int a = random() % 25;
-// 			int b = random() % 25;
-//
-// 			current[a] = last[b];
-// 			current[b] = last[a];
-//
-// 			copy_to(current, last);
-// 		}
-//
-// 		return Key(current);
-// 	}
-//
-// 	Key() : Key(random_key_array())
-// 	{
-// 	}
-// };
-//
+
+	string to_string() const { return string(whole(flat_key)); }
+
+	Ciphertext decode(const Ciphertext& text) // todo to change
+	{
+
+		constexpr int GROUP_SIZE = 5;
+
+		vector<array<char, GROUP_SIZE>> decoded_groups;
+
+		// auto wrap = [](const uint z) -> uint
+		// {
+		// 	int n = z - 1;
+		// 	if (n < 0) { return 4; }
+		// 	return n;
+		// };
+
+		for (auto [first, second] : text.digrams)
+		{
+			v3 a = char_pos[first];
+			v3 b = char_pos[second];
+
+			char c, d;
+			digram next;
+
+
+			decoded_digrams.push_back(next);
+		}
+
+		return {decoded_digrams};
+
+	}
+
+	static karr random_key_array()
+	{
+		karr key;
+
+		copy(whole(Key::key_alphabet_array), key.begin());
+
+		shuffle(whole(key), random_device{});
+
+		return key;
+	}
+
+	Key mutate(uint swaps)
+	{
+		karr current{};
+		karr last{};
+
+		copy_to(flat_key, current);
+		copy_to(current, last);
+
+		for range(i, swaps)
+		{
+			int a = random() % 25;
+			int b = random() % 25;
+
+			current[a] = last[b];
+			current[b] = last[a];
+
+			copy_to(current, last);
+		}
+
+		return Key(current);
+	}
+
+	Key() : Key(random_key_array())
+	{
+	}
+};
+
 //
 // struct Node
 // {
