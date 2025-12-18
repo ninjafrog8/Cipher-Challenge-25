@@ -311,7 +311,7 @@ struct Key
 	Ciphertext decode(const Ciphertext& text)
 	{
 
-		constexpr int GROUP_SIZE = 5;
+		constexpr int GROUP_SIZE = 7;
 
 
 #define group array<char, GROUP_SIZE>
@@ -595,14 +595,18 @@ public:
 
 int main()
 {
-	// const Ciphertext encrypted = Util::read_file("9b_plain.txt");
-	const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
+	const Ciphertext encrypted = Util::read_file("10a_plain.txt");
+	// const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-	const Ciphertext test{"FMJFVOISSUFTFPUFEQQC"};
+	// const Ciphertext test{"FMJFVOISSUFTFPUFEQQC"};
 
-	auto k = Key("FELIXMARDSTBCGHJKNO");
+	//auto k = Key("FELIXMARDSTBCGHJKNO");
 
-	auto decoded = k.decode(test);
+	//auto decoded = k.decode(test);
+
+	Hillclimbing hillclimbing(encrypted);
+
+	hillclimbing.shotgun();
 
 	return 0;
 }
