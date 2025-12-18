@@ -32,7 +32,7 @@ using namespace std;
 #define copy_to(x, y) copy(whole(x), y.begin())
 
 #define uint unsigned int
-#define karr array<char, 25>
+#define karr array<char, 26>
 
 #define contains(y, x) (y.find(x) != y.end())
 
@@ -222,14 +222,14 @@ struct v2
 };
 
 const set<char> key_alphabet = {
-	'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
+	'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
 	'Y', 'Z'
 };
 
 struct Key
 {
 	constexpr static const karr key_alphabet_array = {
-		'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',
+		'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',
 		'X', 'Y', 'Z'
 	};
 
@@ -280,7 +280,7 @@ struct Key
 		generate_key_matrix();
 	}
 
-	void generate_key_matrix() 
+	void generate_key_matrix()
 	{
 		for range(z, 3)
 		{
@@ -291,6 +291,8 @@ struct Key
 			{
 				for range(x, 3)
 				{
+					if (z == 2 && y == 2 && x == 2) { return; }
+
 					constexpr int SECTION_SIZE = 9;
 					const int i = y * 3 + x;
 
@@ -302,269 +304,269 @@ struct Key
 			}
 		}
 	}
-
-	string to_string() const { return string(whole(flat_key)); }
-
-	Ciphertext decode(const Ciphertext& text) // todo to change
-	{
-		vector<digram> decoded_digrams;
-
-		auto wrap = [](const uint z) -> uint
-		{
-			int n = z - 1;
-			if (n < 0) { return 4; }
-			return n;
-		};
-
-		for (auto [first, second] : text.digrams)
-		{
-			v2 a = char_pos[first];
-			v2 b = char_pos[second];
-
-			char c, d;
-			digram next;
-
-			if (a.x != b.x && a.y != b.y) // RECTANGLE
-			{
-				c = key_matrix[a.y][b.x];
-				d = key_matrix[b.y][a.x];
-
-				next = {c, d};
-			}
-
-			else if (a.x == b.x) // COLUMN
-			{
-				c = key_matrix[wrap(a.y)][a.x];
-				d = key_matrix[wrap(b.y)][b.x];
-
-				next = {c, d};
-			}
-
-			else if (a.y == b.y) // ROW
-			{
-				c = key_matrix[a.y][wrap(a.x)];
-				d = key_matrix[a.y][wrap(b.x)];
-
-				next = {c, d};
-			}
-			decoded_digrams.push_back(next);
-		}
-
-		return {decoded_digrams};
-
-		// remember row/column shift is backwards (decrypting)
-	}
-
-	static karr random_key_array()
-	{
-		karr key;
-
-		copy(whole(Key::key_alphabet_array), key.begin());
-
-		shuffle(whole(key), random_device{});
-
-		return key;
-	}
-
-	Key mutate(uint swaps)
-	{
-		karr current{};
-		karr last{};
-
-		copy_to(flat_key, current);
-		copy_to(current, last);
-
-		for range(i, swaps)
-		{
-			int a = random() % 25;
-			int b = random() % 25;
-
-			current[a] = last[b];
-			current[b] = last[a];
-
-			copy_to(current, last);
-		}
-
-		return Key(current);
-	}
-
-	Key() : Key(random_key_array())
-	{
-	}
-};
-
-
-struct Node
-{
-	static int SWAPS;
-
-	unsigned long long int id = 0;
-
-	double score = -1;
-	Key key;
-
-	explicit Node(Key key_ref) : key(std::move(key_ref))
-	{
-		id = rand();
-	}
-
-	explicit Node(Key key_ref, const Ciphertext& text) : Node(key_ref)
-	{
-		evaluate(text);
-	}
-
-	Node() : key(Key()) {};
-
-	static Node random_key (const Ciphertext& text)
-	{
-		return Node(Key(), text);
-	};
-
-	double evaluate(const Ciphertext& text)
-	{
-		Ciphertext decrypted = key.decode(text);
-
-		score = decrypted.assess_fitness();
-		return score;
-	}
-
-	bool operator<(const Node& other) const
-	{
-		if (score == other.score) { return id < other.id; }
-
-		return score > other.score;
-	}
-
-	bool operator==(const Node& other) const { return key == other.key; }
-
-	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
-	{
-		vector<Node> nodes = {*this};
-		nodes.reserve(width + 1);
-
-		for range(i, width)
-		{
-			Node n = mutate_unique(explored, Node::SWAPS, text);
-
-			Util::sorted_insert_into(n, nodes);
-		}
-		return nodes;
-	}
-
-
-	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
-	{
-		while (true)
-		{
-			Node next = Node(key.mutate(swaps));
-
-
-			if (not contains(explored, next))
-			{
-				next.evaluate(text);
-				explored.insert(next);
-				return next;
-			};
-		}
-	}
-};
-
-int Node::SWAPS = 1;
-
-class Hillclimbing
-{
-public:
-	static const uint WIDTH = 20;
-	set<Node> explored_nodes;
-
-	Node active;
-
-	const Ciphertext& text;
-
-	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
-
-	void new_actives() { active = Node::random_key(text); };
-
-	void shotgun()
-	{
-
-		new_actives();
-
-		Node best_node = active;
-
-		int rounds = 0;
-
-		const double DECAY = 0.995;
-
-		double last_best = 0;
-
-		double momentum = 20;
-
-		while (true)
-		{
-			cout << best_node.score << " " << best_node.key.to_string() << " " << active.score << " " << active.key.to_string() << " "  << momentum << "\n";
-
-			if (momentum < 10)
-			{
-				momentum = 20;
-				new_actives();
-			}
-
-
-			vector<Node> newly_searched = active.explore(WIDTH, explored_nodes, text);
-			active = newly_searched[0];
-
-			if (active.score > best_node.score)
-			{
-				best_node = active;
-			};
-
-			if (active.score > last_best)
-			{
-				momentum += (active.score - last_best);
-			}
-
-			momentum *= DECAY;
-
-			last_best = active.score;
-
-			rounds += 1;
-		}
-	}
-
-	void simulated_annealing()
-	{
-		new_actives();
-
-		for (int temperature = 10; temperature >= 0; temperature -= 1)
-		{
-			for range(j, 10000)
-			{
-				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
-
-				double diff = child.score - active.score;
-
-				if (diff > 0) // child is better
-				{
-					active = child;
-				}
-				else // child is worse
-				{
-					double p = exp((diff) / temperature);
-
-					double r = random_unit_interval();
-
-					// cout << r << " " << p << "\n";
-
-					if (r < p) { active = child; }
-				}
-
-				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
-			}
-
-		}
-	}
-};
+};//
+// 	string to_string() const { return string(whole(flat_key)); }
+//
+// 	Ciphertext decode(const Ciphertext& text) // todo to change
+// 	{
+// 		vector<digram> decoded_digrams;
+//
+// 		auto wrap = [](const uint z) -> uint
+// 		{
+// 			int n = z - 1;
+// 			if (n < 0) { return 4; }
+// 			return n;
+// 		};
+//
+// 		for (auto [first, second] : text.digrams)
+// 		{
+// 			v2 a = char_pos[first];
+// 			v2 b = char_pos[second];
+//
+// 			char c, d;
+// 			digram next;
+//
+// 			if (a.x != b.x && a.y != b.y) // RECTANGLE
+// 			{
+// 				c = key_matrix[a.y][b.x];
+// 				d = key_matrix[b.y][a.x];
+//
+// 				next = {c, d};
+// 			}
+//
+// 			else if (a.x == b.x) // COLUMN
+// 			{
+// 				c = key_matrix[wrap(a.y)][a.x];
+// 				d = key_matrix[wrap(b.y)][b.x];
+//
+// 				next = {c, d};
+// 			}
+//
+// 			else if (a.y == b.y) // ROW
+// 			{
+// 				c = key_matrix[a.y][wrap(a.x)];
+// 				d = key_matrix[a.y][wrap(b.x)];
+//
+// 				next = {c, d};
+// 			}
+// 			decoded_digrams.push_back(next);
+// 		}
+//
+// 		return {decoded_digrams};
+//
+// 		// remember row/column shift is backwards (decrypting)
+// 	}
+//
+// 	static karr random_key_array()
+// 	{
+// 		karr key;
+//
+// 		copy(whole(Key::key_alphabet_array), key.begin());
+//
+// 		shuffle(whole(key), random_device{});
+//
+// 		return key;
+// 	}
+//
+// 	Key mutate(uint swaps)
+// 	{
+// 		karr current{};
+// 		karr last{};
+//
+// 		copy_to(flat_key, current);
+// 		copy_to(current, last);
+//
+// 		for range(i, swaps)
+// 		{
+// 			int a = random() % 25;
+// 			int b = random() % 25;
+//
+// 			current[a] = last[b];
+// 			current[b] = last[a];
+//
+// 			copy_to(current, last);
+// 		}
+//
+// 		return Key(current);
+// 	}
+//
+// 	Key() : Key(random_key_array())
+// 	{
+// 	}
+// };
+//
+//
+// struct Node
+// {
+// 	static int SWAPS;
+//
+// 	unsigned long long int id = 0;
+//
+// 	double score = -1;
+// 	Key key;
+//
+// 	explicit Node(Key key_ref) : key(std::move(key_ref))
+// 	{
+// 		id = rand();
+// 	}
+//
+// 	explicit Node(Key key_ref, const Ciphertext& text) : Node(key_ref)
+// 	{
+// 		evaluate(text);
+// 	}
+//
+// 	Node() : key(Key()) {};
+//
+// 	static Node random_key (const Ciphertext& text)
+// 	{
+// 		return Node(Key(), text);
+// 	};
+//
+// 	double evaluate(const Ciphertext& text)
+// 	{
+// 		Ciphertext decrypted = key.decode(text);
+//
+// 		score = decrypted.assess_fitness();
+// 		return score;
+// 	}
+//
+// 	bool operator<(const Node& other) const
+// 	{
+// 		if (score == other.score) { return id < other.id; }
+//
+// 		return score > other.score;
+// 	}
+//
+// 	bool operator==(const Node& other) const { return key == other.key; }
+//
+// 	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
+// 	{
+// 		vector<Node> nodes = {*this};
+// 		nodes.reserve(width + 1);
+//
+// 		for range(i, width)
+// 		{
+// 			Node n = mutate_unique(explored, Node::SWAPS, text);
+//
+// 			Util::sorted_insert_into(n, nodes);
+// 		}
+// 		return nodes;
+// 	}
+//
+//
+// 	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
+// 	{
+// 		while (true)
+// 		{
+// 			Node next = Node(key.mutate(swaps));
+//
+//
+// 			if (not contains(explored, next))
+// 			{
+// 				next.evaluate(text);
+// 				explored.insert(next);
+// 				return next;
+// 			};
+// 		}
+// 	}
+// };
+//
+// int Node::SWAPS = 1;
+//
+// class Hillclimbing
+// {
+// public:
+// 	static const uint WIDTH = 20;
+// 	set<Node> explored_nodes;
+//
+// 	Node active;
+//
+// 	const Ciphertext& text;
+//
+// 	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
+//
+// 	void new_actives() { active = Node::random_key(text); };
+//
+// 	void shotgun()
+// 	{
+//
+// 		new_actives();
+//
+// 		Node best_node = active;
+//
+// 		int rounds = 0;
+//
+// 		const double DECAY = 0.995;
+//
+// 		double last_best = 0;
+//
+// 		double momentum = 20;
+//
+// 		while (true)
+// 		{
+// 			cout << best_node.score << " " << best_node.key.to_string() << " " << active.score << " " << active.key.to_string() << " "  << momentum << "\n";
+//
+// 			if (momentum < 10)
+// 			{
+// 				momentum = 20;
+// 				new_actives();
+// 			}
+//
+//
+// 			vector<Node> newly_searched = active.explore(WIDTH, explored_nodes, text);
+// 			active = newly_searched[0];
+//
+// 			if (active.score > best_node.score)
+// 			{
+// 				best_node = active;
+// 			};
+//
+// 			if (active.score > last_best)
+// 			{
+// 				momentum += (active.score - last_best);
+// 			}
+//
+// 			momentum *= DECAY;
+//
+// 			last_best = active.score;
+//
+// 			rounds += 1;
+// 		}
+// 	}
+//
+// 	void simulated_annealing()
+// 	{
+// 		new_actives();
+//
+// 		for (int temperature = 10; temperature >= 0; temperature -= 1)
+// 		{
+// 			for range(j, 10000)
+// 			{
+// 				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
+//
+// 				double diff = child.score - active.score;
+//
+// 				if (diff > 0) // child is better
+// 				{
+// 					active = child;
+// 				}
+// 				else // child is worse
+// 				{
+// 					double p = exp((diff) / temperature);
+//
+// 					double r = random_unit_interval();
+//
+// 					// cout << r << " " << p << "\n";
+//
+// 					if (r < p) { active = child; }
+// 				}
+//
+// 				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
+// 			}
+//
+// 		}
+// 	}
+// };
 
 
 int main()
@@ -572,11 +574,7 @@ int main()
 	// const Ciphertext encrypted = Util::read_file("9b_plain.txt");
 	const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-	Hillclimbing hillclimbing(encrypted);
-
-	// hillclimbing.shotgun();
-	hillclimbing.simulated_annealing();
-
+	auto k = Key("FELIXMARDSTBCGHJKNOPQUVWYZ");
 
 	return 0;
 }
