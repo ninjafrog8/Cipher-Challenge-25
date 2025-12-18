@@ -46,12 +46,3 @@ class Playfair: #todo this should really be in playfair util and then made into 
         dist = assess_frequency_distribution(compared_frequencies)
 
         return dist
-
-    # @staticmethod  # todo maybe distribution should be against itself??? eg if everything is 0.01 or equally different then maybe this is the better metric to see how well digram structure has been preserved or if its random
-    # def digram_distribution(digrams):
-    #     a = digram_frequency_proportional(digrams)
-    #     b = digram_frequency_proportional(Playfair.get_digrams(Samples.ENGLISH))
-    #
-    #     compared_frequencies = ordered_frequency_diff_flexible(a, b)
-    #
-    #     return assess_frequency_distribution(compared_frequencies)

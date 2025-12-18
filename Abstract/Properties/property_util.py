@@ -10,12 +10,12 @@ def display_passcase_test(name, outcome, is_pass):
 class Property:
     def __init__(self, name, test_function):
         self.name = name
-        self.test = test_function
+        self.calculate = test_function
 
         ## todo maybe data for testcases here?? thus property is a quantity and testcase is a bool (with different passcases??)
 
     def display_outcome(self, text):
-        outcome = self.test(text)
+        outcome = self.calculate(text)
         return f"'{self.name}' with outcome: {outcome}"
 
     def display_print_outcome(self, text):
@@ -23,7 +23,7 @@ class Property:
 
     def test_for_pass(self, test_input, pass_case = lambda x: x):
 
-        outcome = self.test(test_input)
+        outcome = self.calculate(test_input)
         is_pass = pass_case(outcome)
 
         return display_passcase_test(self.name, outcome, is_pass), is_pass
