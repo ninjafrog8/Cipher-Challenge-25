@@ -600,13 +600,15 @@ int main()
 
 	// const Ciphertext test{"FMJFVOISSUFTFPUFEQQC"};
 
-	//auto k = Key("FELIXMARDSTBCGHJKNO");
+	auto k = Key("NOCABQXRVITFJEHDZUGPWLSKYM");
 
-	//auto decoded = k.decode(test);
+	auto decoded = k.decode(encrypted);
 
-	Hillclimbing hillclimbing(encrypted);
+	cout << decoded.text;
 
-	hillclimbing.shotgun();
+	// Hillclimbing hillclimbing(encrypted);
+	//
+	// hillclimbing.simulated_annealing();
 
 	return 0;
 }
