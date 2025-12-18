@@ -1,3 +1,4 @@
+from Abstract.Properties.evaluations import Evaluations
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 
 from Abstract.Properties.property_util import Property as Property, Assessment as Assessment
