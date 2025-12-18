@@ -308,9 +308,14 @@ struct Key
 	Ciphertext decode(const Ciphertext& text) // todo to change
 	{
 
-		constexpr int GROUP_SIZE = 5;
+		constexpr int GROUP_SIZE = 7;
 
-		vector<array<char, GROUP_SIZE>> decoded_groups;
+
+#define group array<char, GROUP_SIZE>
+#define trigraph array<char, 3>
+#define table array<array<int, 5>, 3>
+
+		// vector<group> decoded_groups;
 
 		// auto wrap = [](const uint z) -> uint
 		// {
@@ -319,19 +324,51 @@ struct Key
 		// 	return n;
 		// };
 
-		for (auto [first, second] : text.digrams)
+		
+
+		for (int i = 0; i + GROUP_SIZE < text.digrams.size(); i += GROUP_SIZE)
 		{
-			v3 a = char_pos[first];
-			v3 b = char_pos[second];
+			group encrypted_group{};
+			table this_table{};
+			copy(text.text.begin() + (i * GROUP_SIZE), text.text.begin() + ((i + 1) * GROUP_SIZE), encrypted_group.begin());
 
-			char c, d;
-			digram next;
+			// for range(x, GROUP_SIZE)
+			// {
+			// 	char c = encrypted_group[x];
+			// 	this_table[0][x] = char_pos[c].z;
+			//
+			// 	this_table[1][x] = char_pos[c].y;
+			//
+			// 	this_table[2][x] = char_pos[c].z;
+			// }
 
 
-			decoded_digrams.push_back(next);
+
+			for range(j, GROUP_SIZE)
+			{
+				array<int, 3> this_pos;
+
+				for range(p, 3)
+				{
+					int k = (j * GROUP_SIZE) + p;
+					int x = k % GROUP_SIZE;
+					int y = floor(k / GROUP_SIZE);
+
+					this_pos[p] = this_table[y][x];
+				}
+
+				// eg where 123 = M,   1 is z, 2 is the y, 3 is the x
+				v3 pos = {this_pos[2], this_pos[1], this_pos[0]};
+
+				char c = key_matrix[pos.z][pos.y][pos.x];
+
+			}
+
+			// decoded_groups.push_back(encrypted_group);
+
 		}
 
-		return {decoded_digrams};
+		// return {decoded_groups};
 
 	}
 
