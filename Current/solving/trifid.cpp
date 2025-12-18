@@ -306,7 +306,7 @@ struct Key
 
 	string to_string() const { return string(whole(flat_key)); }
 
-	Ciphertext decode(const Ciphertext& text) 
+	Ciphertext decode(const Ciphertext& text)
 	{
 
 		constexpr int GROUP_SIZE = 5;
@@ -327,11 +327,11 @@ struct Key
 
 		string decoded_text;
 
-		for (int i = 0; i + GROUP_SIZE < text.digrams.size(); i += GROUP_SIZE)
+		for (int i = 0; i + GROUP_SIZE <= text.text.size(); i += GROUP_SIZE)
 		{
 			group encrypted_group{};
 			table this_table{};
-			copy(text.text.begin() + (i * GROUP_SIZE), text.text.begin() + ((i + 1) * GROUP_SIZE), encrypted_group.begin());
+			copy(text.text.begin() + i, text.text.begin() + i + GROUP_SIZE, encrypted_group.begin());
 
 
 			for range(j, GROUP_SIZE)
@@ -352,16 +352,6 @@ struct Key
 				}
 			}
 
-			// for range(x, GROUP_SIZE)
-			// {
-			// 	char c = encrypted_group[x];
-			// 	this_table[0][x] = char_pos[c].z;
-			//
-			// 	this_table[1][x] = char_pos[c].y;
-			//
-			// 	this_table[2][x] = char_pos[c].z;
-			// }
-
 			for range(x, GROUP_SIZE)
 			{
 
@@ -372,6 +362,16 @@ struct Key
 
 				decoded_text.push_back(c);
 			}
+
+			// for range(x, GROUP_SIZE)
+			// {
+			// 	char c = encrypted_group[x];
+			// 	this_table[0][x] = char_pos[c].z;
+			//
+			// 	this_table[1][x] = char_pos[c].y;
+			//
+			// 	this_table[2][x] = char_pos[c].z;
+			// }
 
 		}
 
