@@ -14,7 +14,7 @@ class Util:
     def count_duplicates_pairs(pairs):
         return [a == b for a, b in pairs].count(True)
 
-class Playfair: #todo this should really be in playfair util and then made into properties
+class Digrams: #todo this should really be in playfair util and then made into properties
     @staticmethod
     def get_digrams(text):
         pairs = []
@@ -29,14 +29,14 @@ class Playfair: #todo this should really be in playfair util and then made into 
     @staticmethod
     def digram_frequency_text(a):
 
-        ad = Playfair.get_digrams(a)
+        ad = Digrams.get_digrams(a)
 
         return digram_frequency_proportional(ad)
 
     @staticmethod
     def digram_distribution_text(a, b):
-        ad = Playfair.get_digrams(a)
-        bd = Playfair.get_digrams(b)
+        ad = Digrams.get_digrams(a)
+        bd = Digrams.get_digrams(b)
 
         ap = digram_frequency_proportional(ad)
         bp = digram_frequency_proportional(bd)
@@ -46,3 +46,13 @@ class Playfair: #todo this should really be in playfair util and then made into 
         dist = assess_frequency_distribution(compared_frequencies)
 
         return dist
+
+def ioc(text): # 1.7
+    freq = letter_frequency(text)
+
+    run = 0
+    for l in get_alphabet():
+        run += freq[l] * (freq[l] - 1)
+
+    close = (run * 26) / (len(text) * (len(text) - 1))
+    return close

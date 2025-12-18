@@ -1,4 +1,4 @@
-from Abstract.Properties.properties import Evaluations
+from Abstract.Properties.evaluations import Evaluations
 from Abstract.cracking import dictionary_attack
 from Util.Original.text_util import plaintext, get_alphabet
 
