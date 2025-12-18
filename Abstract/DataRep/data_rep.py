@@ -3,7 +3,11 @@ import plotly.express as px
 
 import plotly.graph_objects as go
 
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import compare_frequencies
 from Abstract.Properties.properties import Properties, ENGLISH_LETTER_FREQUENCY
+from Abstract.Properties.property_util import Property
+from Abstract.samples import Samples
+from Util.Original.print_util import printd
 from Util.Original.text_util import get_alphabet
 
 from dash import Dash, html
@@ -12,6 +16,9 @@ from dash import Dash, html, dcc
 import dash_ag_grid as dag
 import pandas as pd
 import plotly.express as px
+
+def rou(val):
+    return round(val, 2)
 class DataRep:
 
     def __init__(self, encrypted):
@@ -19,7 +26,11 @@ class DataRep:
 
         self.letter_freq : dict = Properties.LETTER_FREQUENCY.calculate(encrypted)
 
+        self.compare_freq = compare_frequencies(self.letter_freq, ENGLISH_LETTER_FREQUENCY)
+
         self.app = Dash()
+
+        self.ordered_samples = [self.encrypted_text, Samples.ENGLISH, Samples.VIGENERE_SAMPLE, Samples.PLAYFAIR_SAMPLE, Samples.RANDOM_SAMPLE]
 
         self.create_layout()
         self.run()
@@ -47,43 +58,112 @@ class DataRep:
         self.app.layout = [html.Div(children='My First App with Data and a Graph')]
 
         self.substitution_plot()
+        self.plot_using_property("IOC", Properties.IOC)
 
     def add_figure(self, fig):
         self.app.layout.append(dcc.Graph(figure=fig))
+        
+    @staticmethod
+    def barchart(categories_x, y1, y2, title):
+        fig = go.Figure()
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=y1,
+            name='English',
+            marker_color='indianred',
+            text=y1
+        ))
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=y2,
+            name='Text',
+            marker_color='lightsalmon',
+            text=y2
+        ))
+
+        fig.update_layout(barmode='group', title=title)
+        fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
+        return fig
+    
+    @staticmethod
+    def all_samples_barchart(categories_x, encrypted, english, vigenere, playfair, random, title, ):
+        fig = go.Figure()
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=encrypted,
+            name='Your text',
+            marker_color='lightsalmon',
+            text=encrypted
+        ))
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=english,
+            name='English',
+            marker_color='indianred',
+            text=english
+        ))
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=vigenere,
+            name='Vigenere Sample',
+            marker_color='green',
+            text=vigenere
+        ))
+
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=playfair,
+            name='Playfair Sample',
+            marker_color='blue',
+            text=playfair
+        ))
+
+        fig.add_trace(go.Bar(
+            x=categories_x,
+            y=random,
+            name='Random Sample',
+            marker_color='black',
+            text=random
+        ))
+
+        fig.update_layout(barmode='group', title=title)
+        fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
+        return fig
+    
     def substitution_plot(self):
 
         letters = get_alphabet()
 
-        y1 = [round(ENGLISH_LETTER_FREQUENCY[c], 2) for c in letters]
-        y2 = [round(self.letter_freq[c], 2) for c in letters]
+        y1 = [rou(ENGLISH_LETTER_FREQUENCY[c]) for c in letters]
+        y2 = [rou(self.letter_freq[c]) for c in letters]
 
-
-        def barchart(x, y1, y2):
-            fig = go.Figure()
-
-            fig.add_trace(go.Bar(
-                x=letters,
-                y=y1,
-                name='English',
-                marker_color='indianred',
-                text=y1
-            ))
-
-
-            fig.add_trace(go.Bar(
-                x=letters,
-                y=y2,
-                name='Text',
-                marker_color='lightsalmon',
-                text=y2
-            ))
-
-            fig.update_layout(barmode='group')
-            fig.update_traces( textangle=0, textposition='outside', textfont_size=20 )
-            return fig
-
-        fig1 = barchart(letters, y1, y2)
-
-        
+        fig1 = DataRep.barchart(letters, y1, y2, "Letter Frequency by letter")
 
         self.add_figure(fig1)
+
+        # printd(self.compare_freq)
+
+        value_pairs = [(self.letter_freq[key], rou(self.letter_freq[key] - value["match_diff"])) for key, value in self.compare_freq.items()]
+        self.add_figure(
+            DataRep.barchart([f"{x}th" for x in range(1, 27)], [b for a, b in value_pairs], [a for a, b in value_pairs], "Letter frequency in order"
+                     ))
+    def vigenere_plot(self):
+        pass
+        # todo use "barchart" func, show the AVERAGE IOC or frequency distribution when grouped by 'keylength value' - compare results with a vigenere samples  
+
+
+    def plot_using_property(self, title, property : Property):
+            my, eng, vig, play, rand = [[rou(property.calculate(x))] for x in self.ordered_samples]
+
+            f = DataRep.all_samples_barchart(
+                [title],
+                my, eng, vig, play, rand,
+                title
+            )
+            self.add_figure(f)
