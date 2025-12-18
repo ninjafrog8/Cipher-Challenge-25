@@ -306,15 +306,15 @@ struct Key
 
 	string to_string() const { return string(whole(flat_key)); }
 
-	Ciphertext decode(const Ciphertext& text) // todo to change
+	Ciphertext decode(const Ciphertext& text) 
 	{
 
-		constexpr int GROUP_SIZE = 7;
+		constexpr int GROUP_SIZE = 5;
 
 
 #define group array<char, GROUP_SIZE>
 #define trigraph array<char, 3>
-#define table array<array<int, 5>, 3>
+#define table array<array<int, GROUP_SIZE>, 3>
 
 		// vector<group> decoded_groups;
 
@@ -333,6 +333,25 @@ struct Key
 			table this_table{};
 			copy(text.text.begin() + (i * GROUP_SIZE), text.text.begin() + ((i + 1) * GROUP_SIZE), encrypted_group.begin());
 
+
+			for range(j, GROUP_SIZE)
+			{
+
+				char this_char = encrypted_group[j];
+
+				v3 t = char_pos[this_char];
+				array<uint, 3> this_pos = {t.z, t.y, t.x};
+
+				for range(p, 3)
+				{
+					int k = (j * 3) + p;
+					int x = k % GROUP_SIZE;
+					int y = floor(k / GROUP_SIZE);
+
+					this_table[y][x] = this_pos[p];
+				}
+			}
+
 			// for range(x, GROUP_SIZE)
 			// {
 			// 	char c = encrypted_group[x];
@@ -343,30 +362,16 @@ struct Key
 			// 	this_table[2][x] = char_pos[c].z;
 			// }
 
-
-
-			for range(j, GROUP_SIZE)
+			for range(x, GROUP_SIZE)
 			{
-				array<int, 3> this_pos;
-
-				for range(p, 3)
-				{
-					int k = (j * GROUP_SIZE) + p;
-					int x = k % GROUP_SIZE;
-					int y = floor(k / GROUP_SIZE);
-
-					this_pos[p] = this_table[y][x];
-				}
 
 				// eg where 123 = M,   1 is z, 2 is the y, 3 is the x
-				v3 pos = {this_pos[2], this_pos[1], this_pos[0]};
+				v3 pos = {this_table[2][x], this_table[1][x], this_table[0][x]};
 
 				char c = key_matrix[pos.z][pos.y][pos.x];
 
 				decoded_text.push_back(c);
 			}
-
-			// decoded_groups.push_back();
 
 		}
 
@@ -591,7 +596,11 @@ int main()
 	// const Ciphertext encrypted = Util::read_file("9b_plain.txt");
 	const Ciphertext encrypted = Util::read_file("playfair_sample_plain.txt");
 
-	auto k = Key("FELIXMARDSTBCGHJKNOPQUVWYZ");
+	const Ciphertext test{"FMJFVOISSUFTFPUFEQQC"};
+
+	auto k = Key("FELIXMARDSTBCGHJKNO");
+
+	auto decoded = k.decode(test);
 
 	return 0;
 }
