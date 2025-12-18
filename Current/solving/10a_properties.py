@@ -13,3 +13,7 @@ text = read_plain("Current/10a.txt")
 
 print(len(text))
 text_length_factors.display_print_outcome(text)
+
+Properties.REPEATING_SUBSTRINGS.display_print_outcome(text)
+
+Properties.REPEATING_SUBSTRINGS.display_print_outcome(Samples.RANDOM_SAMPLE[:len(text)])

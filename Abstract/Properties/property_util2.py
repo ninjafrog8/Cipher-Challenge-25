@@ -56,3 +56,18 @@ def ioc(text): # 1.7
 
     close = (run * 26) / (len(text) * (len(text) - 1))
     return close
+
+def repeating_substrings_occurrences(text, min_length = 3, max_length=5):
+    initial = {}
+
+    for j in range(min_length, max_length + 1):
+        for i in range(len(text) - j + 1):
+            substring = text[i:i + j]
+            initial[substring] = initial.get(substring, 0) + 1
+
+    final = {}
+    for substring, count in initial.items():
+        if count > 1: final[substring] = count
+
+    return sorted_dict(final)
+

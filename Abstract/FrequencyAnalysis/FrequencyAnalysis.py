@@ -39,7 +39,7 @@ def sort_items_by_frequency (inp : dict[str, float]):
     return sorted(inp.items(), key=lambda x: x[1], reverse=True)
 
 # requires word boundaries
-def possible_strings_by_frequency(inp, substring):
+def possible_strings_by_frequency(inp, substring): # was for substitution cipher
     substring = cf(substring)
 
     possible_words = {}
