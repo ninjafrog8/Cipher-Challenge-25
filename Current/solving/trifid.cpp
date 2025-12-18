@@ -227,6 +227,9 @@ const set<char> key_alphabet = {
 	'Y', 'Z'
 };
 
+
+const int KEY_SIZE = 26;
+
 struct Key
 {
 	constexpr static const karr key_alphabet_array = {
@@ -234,7 +237,6 @@ struct Key
 		'X', 'Y', 'Z'
 	};
 
-	const int KEY_SIZE = 26;
 
 	karr flat_key{};
 
@@ -417,178 +419,178 @@ struct Key
 	}
 };
 
-//
-// struct Node
-// {
-// 	static int SWAPS;
-//
-// 	unsigned long long int id = 0;
-//
-// 	double score = -1;
-// 	Key key;
-//
-// 	explicit Node(Key key_ref) : key(std::move(key_ref))
-// 	{
-// 		id = rand();
-// 	}
-//
-// 	explicit Node(Key key_ref, const Ciphertext& text) : Node(key_ref)
-// 	{
-// 		evaluate(text);
-// 	}
-//
-// 	Node() : key(Key()) {};
-//
-// 	static Node random_key (const Ciphertext& text)
-// 	{
-// 		return Node(Key(), text);
-// 	};
-//
-// 	double evaluate(const Ciphertext& text)
-// 	{
-// 		Ciphertext decrypted = key.decode(text);
-//
-// 		score = decrypted.assess_fitness();
-// 		return score;
-// 	}
-//
-// 	bool operator<(const Node& other) const
-// 	{
-// 		if (score == other.score) { return id < other.id; }
-//
-// 		return score > other.score;
-// 	}
-//
-// 	bool operator==(const Node& other) const { return key == other.key; }
-//
-// 	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
-// 	{
-// 		vector<Node> nodes = {*this};
-// 		nodes.reserve(width + 1);
-//
-// 		for range(i, width)
-// 		{
-// 			Node n = mutate_unique(explored, Node::SWAPS, text);
-//
-// 			Util::sorted_insert_into(n, nodes);
-// 		}
-// 		return nodes;
-// 	}
-//
-//
-// 	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
-// 	{
-// 		while (true)
-// 		{
-// 			Node next = Node(key.mutate(swaps));
-//
-//
-// 			if (not contains(explored, next))
-// 			{
-// 				next.evaluate(text);
-// 				explored.insert(next);
-// 				return next;
-// 			};
-// 		}
-// 	}
-// };
-//
-// int Node::SWAPS = 1;
-//
-// class Hillclimbing
-// {
-// public:
-// 	static const uint WIDTH = 20;
-// 	set<Node> explored_nodes;
-//
-// 	Node active;
-//
-// 	const Ciphertext& text;
-//
-// 	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
-//
-// 	void new_actives() { active = Node::random_key(text); };
-//
-// 	void shotgun()
-// 	{
-//
-// 		new_actives();
-//
-// 		Node best_node = active;
-//
-// 		int rounds = 0;
-//
-// 		const double DECAY = 0.995;
-//
-// 		double last_best = 0;
-//
-// 		double momentum = 20;
-//
-// 		while (true)
-// 		{
-// 			cout << best_node.score << " " << best_node.key.to_string() << " " << active.score << " " << active.key.to_string() << " "  << momentum << "\n";
-//
-// 			if (momentum < 10)
-// 			{
-// 				momentum = 20;
-// 				new_actives();
-// 			}
-//
-//
-// 			vector<Node> newly_searched = active.explore(WIDTH, explored_nodes, text);
-// 			active = newly_searched[0];
-//
-// 			if (active.score > best_node.score)
-// 			{
-// 				best_node = active;
-// 			};
-//
-// 			if (active.score > last_best)
-// 			{
-// 				momentum += (active.score - last_best);
-// 			}
-//
-// 			momentum *= DECAY;
-//
-// 			last_best = active.score;
-//
-// 			rounds += 1;
-// 		}
-// 	}
-//
-// 	void simulated_annealing()
-// 	{
-// 		new_actives();
-//
-// 		for (int temperature = 10; temperature >= 0; temperature -= 1)
-// 		{
-// 			for range(j, 10000)
-// 			{
-// 				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
-//
-// 				double diff = child.score - active.score;
-//
-// 				if (diff > 0) // child is better
-// 				{
-// 					active = child;
-// 				}
-// 				else // child is worse
-// 				{
-// 					double p = exp((diff) / temperature);
-//
-// 					double r = random_unit_interval();
-//
-// 					// cout << r << " " << p << "\n";
-//
-// 					if (r < p) { active = child; }
-// 				}
-//
-// 				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
-// 			}
-//
-// 		}
-// 	}
-// };
+
+struct Node
+{
+	static int SWAPS;
+
+	unsigned long long int id = 0;
+
+	double score = -1;
+	Key key;
+
+	explicit Node(Key key_ref) : key(std::move(key_ref))
+	{
+		id = rand();
+	}
+
+	explicit Node(Key key_ref, const Ciphertext& text) : Node(key_ref)
+	{
+		evaluate(text);
+	}
+
+	Node() : key(Key()) {};
+
+	static Node random_key (const Ciphertext& text)
+	{
+		return Node(Key(), text);
+	};
+
+	double evaluate(const Ciphertext& text)
+	{
+		Ciphertext decrypted = key.decode(text);
+
+		score = decrypted.assess_fitness();
+		return score;
+	}
+
+	bool operator<(const Node& other) const
+	{
+		if (score == other.score) { return id < other.id; }
+
+		return score > other.score;
+	}
+
+	bool operator==(const Node& other) const { return key == other.key; }
+
+	vector<Node> explore(uint width, set<Node>& explored, const Ciphertext& text)
+	{
+		vector<Node> nodes = {*this};
+		nodes.reserve(width + 1);
+
+		for range(i, width)
+		{
+			Node n = mutate_unique(explored, Node::SWAPS, text);
+
+			Util::sorted_insert_into(n, nodes);
+		}
+		return nodes;
+	}
+
+
+	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
+	{
+		while (true)
+		{
+			Node next = Node(key.mutate(swaps));
+
+
+			if (not contains(explored, next))
+			{
+				next.evaluate(text);
+				explored.insert(next);
+				return next;
+			};
+		}
+	}
+};
+
+int Node::SWAPS = 1;
+
+class Hillclimbing
+{
+public:
+	static const uint WIDTH = 20;
+	set<Node> explored_nodes;
+
+	Node active;
+
+	const Ciphertext& text;
+
+	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
+
+	void new_actives() { active = Node::random_key(text); };
+
+	void shotgun()
+	{
+
+		new_actives();
+
+		Node best_node = active;
+
+		int rounds = 0;
+
+		const double DECAY = 0.995;
+
+		double last_best = 0;
+
+		double momentum = 20;
+
+		while (true)
+		{
+			cout << best_node.score << " " << best_node.key.to_string() << " " << active.score << " " << active.key.to_string() << " "  << momentum << "\n";
+
+			if (momentum < 10)
+			{
+				momentum = 20;
+				new_actives();
+			}
+
+
+			vector<Node> newly_searched = active.explore(WIDTH, explored_nodes, text);
+			active = newly_searched[0];
+
+			if (active.score > best_node.score)
+			{
+				best_node = active;
+			};
+
+			if (active.score > last_best)
+			{
+				momentum += (active.score - last_best);
+			}
+
+			momentum *= DECAY;
+
+			last_best = active.score;
+
+			rounds += 1;
+		}
+	}
+
+	void simulated_annealing()
+	{
+		new_actives();
+
+		for (int temperature = 10; temperature >= 0; temperature -= 1)
+		{
+			for range(j, 10000)
+			{
+				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
+
+				double diff = child.score - active.score;
+
+				if (diff > 0) // child is better
+				{
+					active = child;
+				}
+				else // child is worse
+				{
+					double p = exp((diff) / temperature);
+
+					double r = random_unit_interval();
+
+					// cout << r << " " << p << "\n";
+
+					if (r < p) { active = child; }
+				}
+
+				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
+			}
+
+		}
+	}
+};
 
 
 int main()
