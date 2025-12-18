@@ -234,6 +234,7 @@ struct Key
 		'X', 'Y', 'Z'
 	};
 
+	const int KEY_SIZE = 26;
 
 	karr flat_key{};
 
@@ -264,7 +265,7 @@ struct Key
 			add(c);
 		}
 
-		if (i < 25)
+		if (i < KEY_SIZE - 1)
 		{
 			for (const char c : key_alphabet)
 			{
@@ -324,7 +325,7 @@ struct Key
 		// 	return n;
 		// };
 
-		
+		string decoded_text;
 
 		for (int i = 0; i + GROUP_SIZE < text.digrams.size(); i += GROUP_SIZE)
 		{
@@ -362,13 +363,14 @@ struct Key
 
 				char c = key_matrix[pos.z][pos.y][pos.x];
 
+				decoded_text.push_back(c);
 			}
 
-			// decoded_groups.push_back(encrypted_group);
+			// decoded_groups.push_back();
 
 		}
 
-		// return {decoded_groups};
+		return decoded_text;
 
 	}
 
@@ -393,8 +395,8 @@ struct Key
 
 		for range(i, swaps)
 		{
-			int a = random() % 25;
-			int b = random() % 25;
+			int a = random() % KEY_SIZE;
+			int b = random() % KEY_SIZE;
 
 			current[a] = last[b];
 			current[b] = last[a];
