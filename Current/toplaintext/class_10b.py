@@ -93,3 +93,26 @@ class Challenge10b:
         print(s.groups_by_num()[5])
 
 
+        print("IOCs")
+        print(ioc(s.text))
+        print([ioc("".join(g)) for g in s.groups_by_num()])
+
+        ultimate = set()
+        sets = []
+        for g in s.groups_by_num():
+            sets.append(set(g))
+            ultimate = ultimate.union(set(g))
+
+        print("Sets")
+
+        print(sets)
+        print([len(g) for g in s.groups_by_num()])
+        print([len(list(s)) for s in sets])
+        print(sum([len(list(s)) for s in sets]))
+
+        print("All code sets")
+
+        print(len(ultimate))
+        print(ultimate)
+
+
