@@ -9,22 +9,6 @@ from Util.Original.print_util import printd, pretty_print
 from Abstract.DataRep.data_rep import DataRep
 from Util.Original.text_util import get_alphabet, letter_as_alphabet_index, wrap_letter_from_index
 
-text_full = read("Current/10b.txt")
-text = read_plain("Current/10b.txt")
-
-groups = []
-
-current = []
-for l in text_full:
-    if l in [str(x) for x in range(10)]:
-        groups.append(current)
-        current = [int(l), ""]
-
-    elif l in get_alphabet():
-        current[1] += l
-
-groups = groups[1:]
-
 def manipulate_letter_group(f, g):
     return [[a, f(b)] for a, b in g]
 
@@ -36,34 +20,77 @@ def perform_on_letters(f, g):
 
 def perform_on_numbers(f, g):
     var = [f(a) for a, b in g]
+class Challenge10b:
+    def __init__(s, file):
+        s.text_full = read(f"Current/{file}")
+        s.text = read_plain(f"Current/{file}")
 
-letters_contained = set()
-perform_on_letters(lambda x: letters_contained.add(x), groups)
-letters_contained = sorted(list(letters_contained))
+        s.groups = []
+        s.groups_numbers = []
+        s.get_groups()
 
-print(letters_contained)
+        # LETTER SET
+        s.letters_contained = set()
+        perform_on_letters(lambda x: s.letters_contained.add(x), s.groups)
+        s.letters_contained = sorted(list(s.letters_contained))
 
-groups_numbers = manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x], groups)
+        # NUMBER SET
+        s.numbers_contained: set = set()
+        perform_on_numbers(lambda x: s.numbers_contained.add(int(x)), s.groups_numbers)
 
-numbers_contained : set = set()
-perform_on_numbers(lambda x: numbers_contained.add(int(x)), groups_numbers)
+        # MORE GROUPS
+        s.groups_index = manipulate_letter_group(
+            lambda g: [[letter_as_alphabet_index(p) for p in s.letters_contained].index(x) for x in g], s.groups_numbers)
 
-print(numbers_contained)
-print(len(numbers_contained))
+        s.to_display()
+        s.testing()
+    def get_groups(s):
+        current = []
+        for l in s.text_full:
+            if l in [str(x) for x in range(10)]:
+                s.groups.append(current)
+                current = [int(l), ""]
 
-groups_index = manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in letters_contained].index(x) for x in g], groups_numbers)
-print(groups_index)
+            elif l in get_alphabet():
+                current[1] += l
 
-print("\n")
+        s.groups = s.groups[1:]
 
-# todo repeats within the lists
+        s.groups_numbers = manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x], s.groups)
 
-# todo relationship between number and group/group length
-# print(manipulate_letter_group(lambda x: len(x), groups))
+    def to_display(s):
 
-print(manipulate_letter_group(lambda x: len(x), groups_index))
+        print(s.letters_contained)
 
-only_seven = ["".join(b) for a, b in groups if a == 5]
-print(only_seven)
 
-print(ioc("".join(only_seven)))
+        print(s.numbers_contained)
+        print(len(s.numbers_contained))
+
+        print(s.groups_index)
+
+        print("\n")
+
+    def testing(s):
+
+        # todo repeats within the lists
+
+        # todo relationship between number and group/group length
+        # print(manipulate_letter_group(lambda x: len(x), groups))
+
+        print(manipulate_letter_group(lambda x: len(x), s.groups_index))
+
+        only_seven = ["".join(b) for a, b in s.groups if a == 5]
+        print(only_seven)
+
+        print(ioc("".join(only_seven)))
+
+
+class DataRep10b (DataRep):
+
+    def create_layout(self):
+        pass
+
+
+
+
+Challenge10b("10b.txt")

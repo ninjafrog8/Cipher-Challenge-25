@@ -56,7 +56,7 @@ class DataRep:
         self.app.run(debug=True)
 
     def create_layout(self):
-        self.app.layout = [html.Div(children='My First App with Data and a Graph')]
+        self.app.layout = [html.Div(children='Cipher Challenge')]
 
         self.substitution_plot()
         self.plot_using_property("IOC", Properties.IOC)
