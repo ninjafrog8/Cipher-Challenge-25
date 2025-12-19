@@ -5,6 +5,11 @@ def printd(inpdict):
     print(dict_to_string(inpdict))
 
 def pretty_print(long_paragraph, size = 200, blocks = -1):
+    # def f(t):
+    #     if type(t) == list:
+    #         return "".join(t)
+    #     return t
+
     if blocks != -1:
 
         split = [long_paragraph[i:i+blocks] for i in range(0, len(long_paragraph), blocks)]

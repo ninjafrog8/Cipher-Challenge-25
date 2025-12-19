@@ -114,7 +114,7 @@ class SubstitutionCIP:
         print()
 
         while inp != "exit":
-            pretty_print(self.current, 150)
+            pretty_print(self.current, 150, )
             inp = input("format: MATCH CRIB: ")
 
             if inp == "undo":
