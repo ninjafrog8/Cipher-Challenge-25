@@ -23,18 +23,26 @@ def rou(val):
 class DataRep:
 
     def __init__(self, encrypted):
+
+        self.app = Dash()
+
+        self.text_init(encrypted)
+
+        self.app.layout = [html.Div(children='Cipher Challenge')]
+        self.create_layout()
+
+        self.run()
+
+    def text_init(self, encrypted):
+
         self.encrypted_text = encrypted
 
         self.letter_freq : dict = Properties.LETTER_FREQUENCY.calculate(encrypted)
 
         self.compare_freq = compare_frequencies(self.letter_freq, ENGLISH_LETTER_FREQUENCY)
 
-        self.app = Dash()
-
         self.ordered_samples = [self.encrypted_text, Samples.ENGLISH, Samples.VIGENERE_SAMPLE, Samples.PLAYFAIR_SAMPLE, Samples.RANDOM_SAMPLE]
 
-        self.create_layout()
-        self.run()
 
     def test(self):
         df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder2007.csv')
@@ -56,8 +64,6 @@ class DataRep:
         self.app.run(debug=True)
 
     def create_layout(self):
-        self.app.layout = [html.Div(children='Cipher Challenge')]
-
         self.substitution_plot()
         self.plot_using_property("IOC", Properties.IOC)
 
