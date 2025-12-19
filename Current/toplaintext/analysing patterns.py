@@ -85,10 +85,6 @@ class Challenge10b:
         print(ioc("".join(only_seven)))
 
 
-class DataRep10b (DataRep):
-
-    def create_layout(self):
-        pass
 
 
 
