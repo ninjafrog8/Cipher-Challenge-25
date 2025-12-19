@@ -311,7 +311,7 @@ struct Key
 	Ciphertext decode(const Ciphertext& text)
 	{
 
-		constexpr int GROUP_SIZE = 7;
+		constexpr int GROUP_SIZE = 5;
 
 
 #define group array<char, GROUP_SIZE>
@@ -600,15 +600,15 @@ int main()
 
 	// const Ciphertext test{"FMJFVOISSUFTFPUFEQQC"};
 
-	auto k = Key("NOCABQXRVITFJEHDZUGPWLSKYM");
+	// auto k = Key("NOCABQXRVITFJEHDZUGPWLSKYM");
 
-	auto decoded = k.decode(encrypted);
+	// auto decoded = k.decode(encrypted);
 
-	cout << decoded.text;
+	// cout << decoded.text;
 
-	// Hillclimbing hillclimbing(encrypted);
-	//
-	// hillclimbing.simulated_annealing();
+	Hillclimbing hillclimbing(encrypted);
+
+	hillclimbing.simulated_annealing();
 
 	return 0;
 }
