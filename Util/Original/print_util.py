@@ -21,13 +21,19 @@ def pretty_print(long_paragraph, size = 200, blocks = -1):
             print(out)
     print("")
 
-def pretty_print_string(long_paragraph, size = 200):
+def pretty_print_string(long_paragraph, size = 200, blocks = -1):
     out = ""
+
+    if blocks != -1:
+
+        split = [long_paragraph[i:i+blocks] for i in range(0, len(long_paragraph), blocks)]
+
+        long_paragraph = " ".join(split)
 
     def p (c : str):
         return f"\n{c}"
 
-    out += p("\n")
+    # out += p("\n")
     l = len(long_paragraph)
     for i in range(0, l, size):
         t = long_paragraph[i:i+size]

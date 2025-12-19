@@ -5,7 +5,7 @@ from Abstract.Properties.evaluations import Evaluations
 from Abstract.Properties.properties import Properties
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.Original.file_util import read_plain, write
-from Util.Original.print_util import pretty_print
+from Util.Original.print_util import pretty_print, pretty_print_string
 from Util.Original.text_util import get_alphabet, plaintext
 
 text = read_plain("Current/10a.txt")
@@ -55,8 +55,18 @@ v = VigenereDecoder.default(text)
 # brute_force()
 
 
+current = "DEFGHIJKLMNOP_QRSTUVWXYZABC"
 
-pretty_print(v.key_transform("DEFGHIJKLMNOP_QRZZZZZZZZZZZ"), size = 91, blocks=13)
+out = v.key_transform(current)
+
+display_text = pretty_print_string(text, 91, 13).split('\n')
+display_out = pretty_print_string(out, 91, 13).split('\n')
+
+join = "\n".join(["\n".join([a, b]) + '\n' for a, b in zip(display_text, display_out)])
+
+print(join)
+
+# pretty_print(out, size = 91, blocks=13)
 
 unsolved = "".join([text[i+13:i+26] for i in range(0, len(text), 26)])
 
