@@ -10,4 +10,5 @@ v = VigenereDecoder.default(text)
 
 # pretty_print(v.solve_at_key_length(13))
 
-pretty_print(v.key_transform("DEFGHIJK"))
+# DEFGHIJK
+pretty_print(v.key_transform("DEFGHIJKLMNOPDEFGHIJKLMNOP"))

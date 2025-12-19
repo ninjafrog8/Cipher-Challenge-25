@@ -36,13 +36,18 @@ def decode_vigenere(inp, key):
 
     for key_char, crypt_char in zip(repeated_key, inp):
         # use symmetric_vigenere_pass
-        y = letter_as_alphabet_index(key_char)
+        # y = letter_as_alphabet_index(key_char)
 
-        row = VIGENERE_LOOKUP[y]
+        # row = VIGENERE_LOOKUP[y]
+        #
+        # index = row.index(crypt_char)
+        #
+        # letter = get_alphabet()[index]
 
-        index = row.index(crypt_char)
+        offset = letter_as_alphabet_index(key_char)
+        v = letter_as_alphabet_index(crypt_char)
 
-        letter = get_alphabet()[index]
+        letter = wrap_letter_from_index(v - offset)
 
         out += letter
 
