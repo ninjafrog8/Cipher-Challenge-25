@@ -50,7 +50,7 @@ letter_mult = "".join([wrap_letter_from_index(sum(b) * a) for a, b in groups])
 
 current_test = letter_sum
 
-# rep = DataRep(current_test)
+rep = DataRep(multiplied)
 
 # pretty_print(current_test)
 #
