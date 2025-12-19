@@ -26,6 +26,19 @@ class HillCipher:
 
 
 
+    @staticmethod
+    def transform(trigraphs, key):
+        dot = []
+        for t in trigraphs:
+            dot.append(np.dot(key, t))
+
+        # print(dot)
+
+        modded = [np.mod(d, 26) for d in dot]
+
+        text = HillCipher.np_trigraphs_to_text(modded)
+        return text
+
     def decrypt(self, key):
         # print(self.trigraphs)
 
@@ -41,30 +54,7 @@ class HillCipher:
         inv_key = (det_inv * adjugate) % 26
         inv_key = inv_key.astype(int)
 
-        print(inv_key)
-
-        dot = []
-        for t in self.trigraphs:
-
-            dot.append(np.dot(inv_key, t))
-
-        # print(dot)
-
-        modded = [np.mod(d, 26) for d in dot]
-
-        text = HillCipher.np_trigraphs_to_text(modded)
-        return text
+        return self.transform(self.trigraphs, inv_key)
 
     def encrypt(self, key):
-        # print(self.trigraphs)
-
-        dot = []
-        for t in self.trigraphs:
-            dot.append(np.dot(key, t))
-
-        # print(dot)
-
-        modded =  [np.mod(d, 26) for d in dot]
-
-        text = HillCipher.np_trigraphs_to_text(modded)
-        return text
+        return self.transform(self.trigraphs, key)
