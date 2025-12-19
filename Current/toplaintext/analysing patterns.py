@@ -1,5 +1,6 @@
 from Abstract.Properties.properties import ENGLISH_DIGRAPH_FREQUENCY, Properties
 from Abstract.Properties.property_util import Property
+from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.Original.file_util import read_plain, read, write
@@ -62,5 +63,7 @@ print("\n")
 
 print(manipulate_letter_group(lambda x: len(x), groups_index))
 
-# only_seven = ["".join(b) for a, b in groups_numbers if a == 7]
-# print(ioc())
+only_seven = ["".join(b) for a, b in groups if a == 5]
+print(only_seven)
+
+print(ioc("".join(only_seven)))
