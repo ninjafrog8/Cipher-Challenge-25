@@ -4,7 +4,13 @@ from Util.general_util import *
 def printd(inpdict):
     print(dict_to_string(inpdict))
 
-def pretty_print(long_paragraph, size = 200):
+def pretty_print(long_paragraph, size = 200, blocks = -1):
+    if blocks != -1:
+
+        split = [long_paragraph[i:i+blocks] for i in range(0, len(long_paragraph), blocks)]
+
+        long_paragraph = " ".join(split)
+
     print("\n")
     l = len(long_paragraph)
     for i in range(0, l, size):

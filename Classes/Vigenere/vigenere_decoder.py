@@ -204,7 +204,7 @@ class VigenereDecoder:
         return groups
 
     def key_transform(self, key):
-        return decode_vigenere(self.uncracked, key)
+        return decode_vigenere(self.uncracked, plaintext(key))
 
     @staticmethod
     def default(uncencrypted):
