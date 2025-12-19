@@ -32,10 +32,12 @@ def perform_on_letters(f):
     var = [[f(y) for y in b] for a, b in groups]
 
 
-manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x])
 
 letters_contained : set = set()
 perform_on_letters(lambda x: letters_contained.add(x))
+
+manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x])
+
 
 print(letters_contained)
 
@@ -81,6 +83,6 @@ pretty_print(current_test, blocks=5)
 #
 # print(Properties.REPEATING_SUBSTRINGS.calculate(Samples.RANDOM_SAMPLE[:len(current_test)]))
 
-v = VigenereDecoder.default(current_test[::-1])
-
-v.solve_at_key_length(13)
+# v = VigenereDecoder.default(current_test[::-1])
+#
+# v.solve_at_key_length(13)
