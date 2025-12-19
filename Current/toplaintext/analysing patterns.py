@@ -24,30 +24,42 @@ for l in text_full:
 
 groups = groups[1:]
 
-def manipulate_letter_group(f):
-    global groups
-    groups = [[a, f(b)] for a, b in groups]
+def manipulate_letter_group(f, g):
+    return [[a, f(b)] for a, b in g]
 
-def perform_on_letters(f):
-    var = [[f(y) for y in b] for a, b in groups]
+def return_letter_groups(f, g):
+    return [f(b) for a, b in g]
 
+def perform_on_letters(f, g):
+    var = [[f(y) for y in b] for a, b in g]
 
-def perform_on_numbers(f):
-    var = [f(a) for a, b in groups]
+def perform_on_numbers(f, g):
+    var = [f(a) for a, b in g]
 
 letters_contained : set = set()
-perform_on_letters(lambda x: letters_contained.add(x))
+perform_on_letters(lambda x: letters_contained.add(x), groups)
 
-manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x])
+print(letters_contained)
+
+groups_numbers = manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x], groups)
 
 numbers_contained : set = set()
-perform_on_numbers(lambda x: numbers_contained.add(int(x)))
+perform_on_numbers(lambda x: numbers_contained.add(int(x)), groups_numbers)
 
 print(numbers_contained)
 print(len(numbers_contained))
 
-manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in list(letters_contained)].index(x) for x in g])
+groups_index = manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in list(letters_contained)].index(x) for x in g], groups_numbers)
+print(groups_index)
 
+print("\n")
 
-print(groups)
+# todo repeats within the lists
 
+# todo relationship between number and group/group length
+# print(manipulate_letter_group(lambda x: len(x), groups))
+
+print(manipulate_letter_group(lambda x: len(x), groups_index))
+
+# only_seven = ["".join(b) for a, b in groups_numbers if a == 7]
+# print(ioc())
