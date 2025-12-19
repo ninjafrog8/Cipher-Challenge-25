@@ -207,3 +207,5 @@ class VigenereDecoder:
         v = VigenereDecoder(uncencrypted, Samples.ENGLISH_LETTER_FREQUENCY, extra_words)
 
         return v
+
+    

@@ -60,17 +60,19 @@ class DataRep:
         self.substitution_plot()
         self.plot_using_property("IOC", Properties.IOC)
 
+        self.polyalphabetic_periods()
+
     def add_figure(self, fig):
         self.app.layout.append(dcc.Graph(figure=fig))
         
     @staticmethod
-    def barchart(categories_x, y1, y2, title):
+    def barchart(categories_x, y1, y2, title, name1 = "English", name2 = "Text"):
         fig = go.Figure()
 
         fig.add_trace(go.Bar(
             x=categories_x,
             y=y1,
-            name='English',
+            name=name1,
             marker_color='indianred',
             text=y1
         ))
@@ -78,7 +80,7 @@ class DataRep:
         fig.add_trace(go.Bar(
             x=categories_x,
             y=y2,
-            name='Text',
+            name=name2,
             marker_color='lightsalmon',
             text=y2
         ))
@@ -153,17 +155,22 @@ class DataRep:
         self.add_figure(
             DataRep.barchart([f"{x}th" for x in range(1, 27)], [b for a, b in value_pairs], [a for a, b in value_pairs], "Letter frequency in order"
                      ))
-    def vigenere_plot(self):
-        pass
-        # todo use "barchart" func, show the AVERAGE IOC or frequency distribution when grouped by 'keylength value' - compare results with a vigenere samples  
+    def polyalphabetic_period(self):
+        self.add_figure(DataRep.barchart(
+            [x for x in range(1, 12)],
+            []
+        ))
+
+        # todo use "barchart" func, show the AVERAGE IOC or frequency distribution when grouped by 'keylength value' - compare results with a vigenere samples
+
 
 
     def plot_using_property(self, title, property : Property):
-            my, eng, vig, play, rand = [[rou(property.calculate(x))] for x in self.ordered_samples]
+        my, eng, vig, play, rand = [[rou(property.calculate(x))] for x in self.ordered_samples]
 
-            f = DataRep.all_samples_barchart(
-                [title],
-                my, eng, vig, play, rand,
-                title
-            )
-            self.add_figure(f)
+        f = DataRep.all_samples_barchart(
+            [title],
+            my, eng, vig, play, rand,
+            title
+        )
+        self.add_figure(f)
