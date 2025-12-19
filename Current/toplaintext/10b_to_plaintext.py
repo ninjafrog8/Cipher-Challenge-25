@@ -1,7 +1,7 @@
 from Abstract.Properties.properties import ENGLISH_DIGRAPH_FREQUENCY, Properties
 from Abstract.Properties.property_util import Property
 from Abstract.samples import Samples
-from Util.Original.file_util import read_plain, read
+from Util.Original.file_util import read_plain, read, write
 from Util.Original.print_util import printd, pretty_print
 
 from Abstract.DataRep.data_rep import DataRep
@@ -42,5 +42,10 @@ print(len(letters_contained))
 
 print(groups)
 
-pretty_print("".join(["".join([wrap_letter_from_index(x + a) for x in b]) for a, b in groups]))
+added = "".join(["".join([wrap_letter_from_index(x + a) for x in b]) for a, b in groups])
+subtracted = "".join(["".join([wrap_letter_from_index(x - a) for x in b]) for a, b in groups])
+multiplied = "".join(["".join([wrap_letter_from_index(x * a) for x in b]) for a, b in groups])
 
+write("Current/10b_added_groups.txt", added)
+write("Current/10b_subtracted_groups.txt", subtracted)
+write("Current/10b_multiplied_groups.txt", multiplied)
