@@ -36,8 +36,9 @@ def perform_on_letters(f, g):
 def perform_on_numbers(f, g):
     var = [f(a) for a, b in g]
 
-letters_contained : set = set()
+letters_contained = set()
 perform_on_letters(lambda x: letters_contained.add(x), groups)
+letters_contained = sorted(list(letters_contained))
 
 print(letters_contained)
 
@@ -49,7 +50,7 @@ perform_on_numbers(lambda x: numbers_contained.add(int(x)), groups_numbers)
 print(numbers_contained)
 print(len(numbers_contained))
 
-groups_index = manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in list(letters_contained)].index(x) for x in g], groups_numbers)
+groups_index = manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in letters_contained].index(x) for x in g], groups_numbers)
 print(groups_index)
 
 print("\n")
