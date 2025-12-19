@@ -157,7 +157,7 @@ class DataRep:
             DataRep.barchart([f"{x}th" for x in range(1, 27)], [b for a, b in value_pairs], [a for a, b in value_pairs], "Letter frequency in order"
                      ))
     def polyalphabetic_period(self):
-        range_ = [x for x in range(1, 50)]
+        range_ = [x for x in range(1, 30)]
         self.add_figure(DataRep.barchart(
             range_,
             [VigenereDecoder.default(self.encrypted_text).try_key_length_ioc(p) for p in range_],

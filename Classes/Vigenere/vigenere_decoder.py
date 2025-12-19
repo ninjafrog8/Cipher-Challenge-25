@@ -112,7 +112,7 @@ class VigenereDecoder:
 
     def get_points(self, guess_key):
         new = self.key_transform(guess_key)
-        return search_for_hits(new, self.extra_words)
+        return search_for_hits(new)
 
     def try_key_length(self, length): # test against known vigenere first
         groups = self.group_by_length(length)
