@@ -24,12 +24,29 @@ class HillCipher:
         self.encrypted = plaintext(encrypted)
         self.trigraphs = HillCipher.as_trigraphs_matrix(self.encrypted)
 
+
+
     def decrypt(self, key):
         # print(self.trigraphs)
 
+        det = int(np.round(np.linalg.det(key)))
+        det_inv = pow(det, -1, 26)  # Python 3.8+ modular inverse
+
+        # 2. Find the adjugate matrix
+        # Adjugate = det * inverse
+        inv_key_raw = np.linalg.inv(key)
+        adjugate = np.round(det * inv_key_raw).astype(int)
+
+        # 3. inv_key = (det_inv * adjugate) % 26
+        inv_key = (det_inv * adjugate) % 26
+        inv_key = inv_key.astype(int)
+
+        print(inv_key)
+
         dot = []
         for t in self.trigraphs:
-            dot.append(np.dot(key, t))
+
+            dot.append(np.dot(inv_key, t))
 
         # print(dot)
 

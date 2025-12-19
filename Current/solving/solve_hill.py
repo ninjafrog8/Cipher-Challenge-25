@@ -6,7 +6,7 @@ from Util.Original.file_util import read_plain
 
 
 # text = read_plain("Current/10a.txt")
-text = "ACT CAT"
+text = "POH FIN"
 
 key = [
     [6, 24, 1,],
@@ -18,4 +18,4 @@ hill = HillCipher(text)
 
 # print(HillCipher.as_trigraphs_matrix(text))
 
-print(hill.encrypt(key))
+print(hill.decrypt(key))
