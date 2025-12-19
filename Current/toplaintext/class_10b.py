@@ -60,7 +60,9 @@ class Challenge10b:
         print(s.numbers_contained)
         print(len(s.numbers_contained))
 
-        print(s.groups_index)
+        # print(s.groups_index)
+        print(s.groups_numbers)
+        print(s.groups)
 
         print("\n")
 
@@ -88,6 +90,6 @@ class Challenge10b:
         #
         # print(ioc("".join(only_seven)))
 
-        print(s.groups_by_num())
+        print(s.groups_by_num()[5])
 
 
