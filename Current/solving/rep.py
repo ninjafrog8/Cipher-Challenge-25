@@ -5,6 +5,8 @@ from Util.Original.print_util import printd
 
 from Abstract.DataRep.data_rep import DataRep
 
-text = read_plain("Current/10a.txt")
+# text = read_plain("Current/10a.txt")
+
+text = read_plain("Current/10a_weird_bits.txt")
 
 rep = DataRep(text)
