@@ -3,6 +3,7 @@ from Abstract.Properties.property_util import Property
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
 from Classes.Vigenere.vigenere_decoder import VigenereDecoder
+from Current.toplaintext.datarep_10b import DataRep10b
 from Util.Original.file_util import read_plain, read, write
 from Util.Original.print_util import printd, pretty_print
 
@@ -13,4 +14,6 @@ from Current.toplaintext.class_10b import Challenge10b
 
 
 
-Challenge10b("10b.txt")
+c = Challenge10b("10b.txt")
+
+# DataRep10b(c)

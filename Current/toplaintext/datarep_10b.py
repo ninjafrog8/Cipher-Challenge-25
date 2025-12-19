@@ -9,10 +9,13 @@ from dash import Dash, html, dcc
 import dash_ag_grid as dag
 import pandas as pd
 import plotly.express as px
+
+from Current.toplaintext.class_10b import *
 class DataRep10b (DataRep):
 
-    def create_layout(self):
+    def create_layout(self, ):
         pass
+
 
     @staticmethod
     def by_group(categories_x, group_data, title, ):

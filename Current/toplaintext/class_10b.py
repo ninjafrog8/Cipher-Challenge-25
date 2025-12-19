@@ -64,6 +64,16 @@ class Challenge10b:
 
         print("\n")
 
+    def groups_by_num(s) -> list[ list[str]]:
+        o = []
+        for n in s.numbers_contained:
+            # manipulate_letter_group(lambda x: len(x), s.groups_index)
+
+            only_n = ["".join(b) for a, b in s.groups if a == n]
+            o.append(only_n)
+
+        return o
+
     def testing(s):
 
         # todo repeats within the lists
@@ -73,9 +83,11 @@ class Challenge10b:
 
         print(manipulate_letter_group(lambda x: len(x), s.groups_index))
 
-        only_seven = ["".join(b) for a, b in s.groups if a == 5]
-        print(only_seven)
+        # only_seven = ["".join(b) for a, b in s.groups if a == 5]
+        # print(only_seven)
+        #
+        # print(ioc("".join(only_seven)))
 
-        print(ioc("".join(only_seven)))
+        print(s.groups_by_num())
 
 
