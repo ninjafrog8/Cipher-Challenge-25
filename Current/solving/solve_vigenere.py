@@ -59,15 +59,17 @@ current = "DEFGHIJKLMNOP_QRSTUVWXYZABC"
 
 out = v.key_transform(current)
 
-display_text = pretty_print_string(text, 91, 13).split('\n')
-display_out = pretty_print_string(out, 91, 13).split('\n')
+write("Current/10a_out.txt", plaintext(out))
 
-join = "\n".join(["\n".join([a, b]) + '\n' for a, b in zip(display_text, display_out)])
-
-print(join)
-
-# pretty_print(out, size = 91, blocks=13)
-
-unsolved = "".join([text[i+13:i+26] for i in range(0, len(text), 26)])
+# display_text = pretty_print_string(text, 91, 13).split('\n')
+# display_out = pretty_print_string(out, 91, 13).split('\n')
+#
+# join = "\n".join(["\n".join([a, b]) + '\n' for a, b in zip(display_text, display_out)])
+#
+# print(join)
+#
+# # pretty_print(out, size = 91, blocks=13)
+#
+# unsolved = "".join([text[i+13:i+26] for i in range(0, len(text), 26)])
 
 # write("Current/10a_weird_bits.txt", unsolved)
