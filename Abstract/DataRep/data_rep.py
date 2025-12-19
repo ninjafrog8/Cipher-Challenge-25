@@ -7,6 +7,7 @@ from Abstract.FrequencyAnalysis.FrequencyAnalysis import compare_frequencies
 from Abstract.Properties.properties import Properties, ENGLISH_LETTER_FREQUENCY
 from Abstract.Properties.property_util import Property
 from Abstract.samples import Samples
+from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.Original.print_util import printd
 from Util.Original.text_util import get_alphabet
 
@@ -60,7 +61,7 @@ class DataRep:
         self.substitution_plot()
         self.plot_using_property("IOC", Properties.IOC)
 
-        self.polyalphabetic_periods()
+        self.polyalphabetic_period()
 
     def add_figure(self, fig):
         self.app.layout.append(dcc.Graph(figure=fig))
@@ -156,9 +157,13 @@ class DataRep:
             DataRep.barchart([f"{x}th" for x in range(1, 27)], [b for a, b in value_pairs], [a for a, b in value_pairs], "Letter frequency in order"
                      ))
     def polyalphabetic_period(self):
+        range_ = [x for x in range(1, 50)]
         self.add_figure(DataRep.barchart(
-            [x for x in range(1, 12)],
-            []
+            range_,
+            [VigenereDecoder.default(self.encrypted_text).try_key_length_ioc(p) for p in range_],
+            [VigenereDecoder.default(Samples.VIGENERE_SAMPLE).try_key_length_ioc(p) for p in range_],
+            "Average IOC at periods",
+            "Input", "Vigenere Sample"
         ))
 
         # todo use "barchart" func, show the AVERAGE IOC or frequency distribution when grouped by 'keylength value' - compare results with a vigenere samples

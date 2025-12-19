@@ -21,6 +21,6 @@ class Properties:
 
     DUPLICATE_LETTER_AVERAGE = Property("AVERAGE LETTERS DUPLICATES (not digraph duplicates)", lambda t: Util.count_duplicates(t) / len(t))
 
-    VIGENERE_KEY_LENGTH = Property("KEY LENGTH", lambda t: VigenereDecoder.default(t).lowest_key_length(12))
+    VIGENERE_KEY_LENGTH = Property("KEY LENGTH", lambda t: VigenereDecoder.default(t).lowest_key_length(36))
 
     REPEATING_SUBSTRINGS = Property("REPEATING SUBSTRINGS", lambda t: repeating_substrings_occurrences(t))

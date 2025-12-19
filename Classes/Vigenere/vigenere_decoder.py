@@ -1,4 +1,5 @@
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import *
+from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
 
 VIGENERE_LOOKUP = [
@@ -208,4 +209,7 @@ class VigenereDecoder:
 
         return v
 
-    
+    def try_key_length_ioc(self, length):
+        groups = self.group_by_length(length)
+
+        return sum([ioc(g) for g in groups]) / float(len(groups))
