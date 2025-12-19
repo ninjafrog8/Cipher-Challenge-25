@@ -32,14 +32,22 @@ def perform_on_letters(f):
     var = [[f(y) for y in b] for a, b in groups]
 
 
+def perform_on_numbers(f):
+    var = [f(a) for a, b in groups]
 
 letters_contained : set = set()
 perform_on_letters(lambda x: letters_contained.add(x))
 
 manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x])
 
-print(letters_contained)
+numbers_contained : set = set()
+perform_on_numbers(lambda x: numbers_contained.add(int(x)))
+
+print(numbers_contained)
+print(len(numbers_contained))
+
+manipulate_letter_group(lambda g: [[letter_as_alphabet_index(p) for p in list(letters_contained)].index(x) for x in g])
+
 
 print(groups)
-
 

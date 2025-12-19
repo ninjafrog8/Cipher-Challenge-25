@@ -31,19 +31,15 @@ def manipulate_letter_group(f):
 def perform_on_letters(f):
     var = [[f(y) for y in b] for a, b in groups]
 
-
-
 letters_contained : set = set()
 perform_on_letters(lambda x: letters_contained.add(x))
+
 
 manipulate_letter_group(lambda x: [letter_as_alphabet_index(y) for y in x])
 
 
 print(letters_contained)
-
 print(len(letters_contained))
-
-print(groups)
 
 added = "".join(["".join([wrap_letter_from_index(x + a) for x in b]) for a, b in groups])
 subtracted = "".join(["".join([wrap_letter_from_index(x - a) for x in b]) for a, b in groups])
@@ -54,11 +50,11 @@ letter_mult = "".join([wrap_letter_from_index(sum(b) * a) for a, b in groups])
 
 current_test = letter_sum
 
-rep = DataRep(current_test)
+# rep = DataRep(current_test)
 
-pretty_print(current_test)
-
-pretty_print(current_test, blocks=5)
+# pretty_print(current_test)
+#
+# pretty_print(current_test, blocks=5)
 
 # write("Current/10b_added_groups.txt", added)
 # write("Current/10b_subtracted_groups.txt", subtracted)
