@@ -185,3 +185,24 @@ class DataRep:
             title
         )
         self.add_figure(f)
+
+
+    @staticmethod #todo maybe sources should be a list
+    def plot_element_by_frequency(unique_items, source, title):
+
+        fig = go.Figure()
+
+        data = [source.count(x) for x in unique_items]
+
+        # for i in range(len(source)):
+        fig.add_trace(go.Bar(
+            x=unique_items,
+            y=data,
+            # name='',
+            marker_color='indianred',
+            text=data
+        ))
+
+        fig.update_layout(barmode='group', title=title)
+        fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
+        return fig

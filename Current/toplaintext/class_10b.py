@@ -18,7 +18,7 @@ def perform_on_numbers(f, g):
 
 class Challenge10b:
     def __init__(s, file):
-        s.text_full = read(f"Current/{file}")
+        s.text_full = read(f"Current/{file}").replace(" ", "")
         s.text = read_plain(f"Current/{file}")
 
         s.groups = []
@@ -129,7 +129,7 @@ class Challenge10b:
         print(pos)
         print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
 
-    def testing3(self):
+    def testing(self):
 
         l = 'X'
 
@@ -153,7 +153,7 @@ class Challenge10b:
         #
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full)) todo
 
-    def testing(s):
+    def pairs(s):
         unique_pairs = set()
         size = 2
         pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
@@ -171,5 +171,7 @@ class Challenge10b:
         to_text = "".join([character_map[unique_pairs.index(x) % 26] for i, x in enumerate(pairs)])
 
         print(to_text)
+
+        return pairs, unique_pairs
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS

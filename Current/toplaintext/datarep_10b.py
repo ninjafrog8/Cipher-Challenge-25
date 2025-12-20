@@ -36,6 +36,9 @@ class DataRep10b (DataRep):
 
         self.add_figure(fig1)
 
+        pairs, unique_pairs = self.challenge.pairs()
+        self.add_figure(DataRep.plot_element_by_frequency(unique_pairs, pairs, 'Pairs by frequency'))
+
     def by_group(self, categories_x, group_data, title, ):
         fig = go.Figure()
 
