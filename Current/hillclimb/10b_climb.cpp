@@ -264,7 +264,11 @@ public:
 		long double fitness = 0.0;
 		for (quad q : get_quadgrams(text))
 		{
-			fitness += english_probability_logs[q];
+			long double x = english_probability_logs[q];
+
+			if (x == 0) { x = -10; }
+
+			fitness += x;
 		}
 		return fitness;
 	}
@@ -405,7 +409,7 @@ struct Key
 	static di random_digram()
 	{
 		di d;
-		for range(i, 2) { d[i] = key_alphabet_array[random_range(26)]; }
+		for range(i, 2) { d[i] = key_alphabet_array[random_range(25)]; }
 		return d;
 	}
 
@@ -580,30 +584,36 @@ public:
 
 		for (int temperature = 10; temperature >= 0; temperature -= 1)
 		{
-			for range(j, 10000)
+			for range(a, 10)
 			{
-				Node child = active.mutate_unique(explored_nodes, text);
-
-				double diff = child.score - active.score;
-
-				if (diff > 0) // child is better
+				for range(b, 1000)
 				{
-					active = child;
-				}
-				else // child is worse
-				{
-					double p = exp((diff) / temperature);
+					Node child = active.mutate_unique(explored_nodes, text);
 
-					double r = random_unit_interval();
 
-					// cout << r << " " << p << "\n";
+					// -100 -400
+					double diff = child.score - active.score;
 
-					if (r < p) { active = child; }
+					if (diff > 0) // child is better
+					{
+						active = child;
+					}
+					else // child is worse
+					{
+						double p = exp((diff) / temperature);
+
+						double r = random_unit_interval();
+
+						// cout << r << " " << p << "\n";
+
+						if (r < p) { active = child; }
+					}
 				}
 
 				cout << active.score << " " << active.key.to_string() << " " << temperature << "\n";
 			}
 
+			cout << active.key.decode(text).text << "\n";
 		}
 	}
 };
