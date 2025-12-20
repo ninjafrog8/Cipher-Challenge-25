@@ -77,7 +77,7 @@ class Challenge10b:
 
         return o
 
-    def testing(s):
+    def testing1(s):
 
 
 
@@ -113,7 +113,7 @@ class Challenge10b:
         print(len(ultimate))
         print(ultimate)
 
-    def testing1(self):
+    def testing2(self):
 
         print([x[0] for x in self.groups_numbers])
 
@@ -129,7 +129,7 @@ class Challenge10b:
         print(pos)
         print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
 
-    def testing2(self):
+    def testing3(self):
 
         l = 'X'
 
@@ -152,5 +152,24 @@ class Challenge10b:
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text))
         #
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full)) todo
+
+    def testing(s):
+        unique_pairs = set()
+        size = 2
+        pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
+
+        [unique_pairs.add(x) for x in pairs]
+
+        unique_pairs = sorted(unique_pairs)
+
+        print(sorted(unique_pairs))
+
+        print(len(unique_pairs))
+
+        character_map = get_alphabet()
+
+        to_text = "".join([character_map[unique_pairs.index(x) % 26] for i, x in enumerate(pairs)])
+
+        print(to_text)
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS
