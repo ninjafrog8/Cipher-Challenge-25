@@ -413,18 +413,24 @@ struct Key
 		return d;
 	}
 
-	static map<quad, di> start_dict(const Ciphertext text)
+	static map<quad, di> start_dict()
 	{
 		map<quad, di> dict;
-		//
-		// for (quad q : Key::quadgrams_unique)
-		// {
-		// 	dict[q] = random_digram();
-		// }
+
+		for (quad q : Key::quadgrams_unique)
+		{
+			dict[q] = random_digram();
+		}
+		return dict;
+	}
+
+	static map<quad, di> start_dict_text(const Ciphertext text)
+		{
+			map<quad, di> dict;
 
 		map<quad, int> freq;
 
-		for (quad q : Fitness::get_quadgrams(text.text))
+		for (quad q : text.quadgrams)
 		{
 			freq[q]++;
 		}
@@ -435,6 +441,28 @@ struct Key
 
 		sort(sorted_quadgrams.begin(), sorted_quadgrams.end(), [&](const quad& a, const quad& b) { return freq[a] > freq[b]; });
 
+		vector<di> sorted_digrams {};
+
+		ifstream infile("english_pairs.txt");
+
+		string d;
+		while (infile >> d)
+		{
+			di n = {d[0], d[1]};
+
+			sorted_digrams.push_back(n);
+		}
+
+		for range(i, Key::unique_quadgram_count)
+		{
+			// string basic_string(whole(sorted_quadgrams[i]));
+			// if (basic_string == "2CKS")
+			// {
+			// 	cout << string(whole(sorted_digrams[i])) << "\n";
+			// }
+
+			dict[sorted_quadgrams[i]] = sorted_digrams[i];
+		}
 
 		return dict;
 	}
@@ -453,6 +481,8 @@ struct Key
 	Key() : Key(start_dict())
 	{
 	}
+
+	Key(const Ciphertext& text) : Key(start_dict_text(text)) {}
 };
 
 vector<quad> Key::quadgrams_unique = {};
@@ -651,11 +681,12 @@ int main()
 	Fitness::calculate_english_probability_logs();
 	// cout << Fitness::calculate_fitness("ATTACKTHEEASTWALLOFTHECASTLEATDAWN");
 
+	Key k = Key(encrypted);
 
-	Hillclimbing hillclimbing(encrypted);
-
-	// hillclimbing.shotgun();
-	hillclimbing.simulated_annealing();
+	// Hillclimbing hillclimbing(encrypted);
+	//
+	// // hillclimbing.shotgun();
+	// hillclimbing.simulated_annealing();
 
 
 	return 0;
