@@ -1,3 +1,4 @@
+from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Util.Original.file_util import read, read_plain
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
@@ -113,9 +114,23 @@ class Challenge10b:
         print(ultimate)
 
     def testing(self):
+
+        print([x[0] for x in self.groups_numbers])
+
         p = [(i, l, letter_as_alphabet_index(l)) for i, l in enumerate(self.text)]
-        print(p)
+        # print(p)
+
 
         p = [(i, l, letter_as_alphabet_index(l)) for i, l in enumerate(self.text_full) if l != ' ']
-        print(p)
+        # print(p)
 
+        pos = [x for x in p if x[1] == 'S']
+
+        print(pos)
+        print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
+
+        # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text))
+        #
+        # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full))
+
+# SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS

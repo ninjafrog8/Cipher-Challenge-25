@@ -24,3 +24,5 @@ class Properties:
     VIGENERE_KEY_LENGTH = Property("KEY LENGTH", lambda t: VigenereDecoder.default(t).lowest_key_length(200))
 
     REPEATING_SUBSTRINGS = Property("REPEATING SUBSTRINGS", lambda t: repeating_substrings_occurrences(t))
+
+    REPEATING_SUBSTRINGS_MAX = Property("REPEATING SUBSTRINGS", lambda t: repeating_substrings_occurrences(t, max_length=len(t)))
