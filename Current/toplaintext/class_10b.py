@@ -5,9 +5,15 @@ from Util.Original.file_util import read, read_plain
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
 
 
-def elements_to_pairs(elements, size):
+def elements_to_groups(elements, size):
     pairs = [elements[i:i + size] for i in range(0, len(elements), size)]
     return pairs
+
+def elements_to_groups_unique(elements, size):
+
+    groups = elements_to_groups(elements, size)
+
+    return groups, sorted(set(groups))
 
 def manipulate_letter_group(f, g):
     return [[a, f(b)] for a, b in g]
@@ -161,7 +167,7 @@ class Challenge10b:
     def duplicate_pairs(self):
         pairs, unique = self.pairs()
 
-        pair_pairs = [pairs[i:i+2] for i in range(0, len(pairs), 2)]
+        pair_pairs = [pairs[i:i+2] for i in range(0, len(pairs) - 1, 2)]
         duplicate_pair_pairs = [a for a, b in pair_pairs if a == b]
 
 
@@ -192,20 +198,17 @@ class Challenge10b:
 
         expected_size = len(self.text_full) // 2
 
-        sample = text[:expected_size]
+        sample = text[50:expected_size]
 
-        pairs = elements_to_pairs(sample, 2)
+        pairs = elements_to_groups(sample, 2)
         unique = set(pairs)
 
-        print(len(unique), unique)
-
-        
-
-
+        # print(len(unique), unique)
+        return pairs, unique
 
     def testing(self):
 
-        p, unique = self.pairs()
+        groups, groups_unique = self.pairs()
 
         # print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
 
@@ -214,20 +217,23 @@ class Challenge10b:
         # print(self.duplicate_pairs())
         # print(len(self.duplicate_pairs()))
 
-        # self.extended_symbol_playfair()
+        print(self.text_full)
 
-        print(sorted(unique))
-
-        print(len(unique))
+        # print(sorted(unique))
+        #
+        # print(len(unique))
 
         self.count_english_digrams(Samples.ENGLISH)
+
+        
+
 
     def pairs(s):
         unique_pairs = set()
 
         size = 4
         # pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
-        pairs = elements_to_pairs(s.text_full, size)
+        pairs = elements_to_groups(s.text_full, size)
 
         [unique_pairs.add(x) for x in pairs]
 
