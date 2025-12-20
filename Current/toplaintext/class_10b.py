@@ -14,6 +14,7 @@ def perform_on_letters(f, g):
 
 def perform_on_numbers(f, g):
     var = [f(a) for a, b in g]
+
 class Challenge10b:
     def __init__(s, file):
         s.text_full = read(f"Current/{file}")
@@ -60,9 +61,8 @@ class Challenge10b:
         print(s.numbers_contained)
         print(len(s.numbers_contained))
 
-        # print(s.groups_index)
-        print(s.groups_numbers)
-        print(s.groups)
+        # print(s.groups_numbers)
+        # print(s.groups)
 
         print("\n")
 
@@ -76,7 +76,7 @@ class Challenge10b:
 
         return o
 
-    def testing(s):
+    def testing1(s):
 
 
 
@@ -112,4 +112,10 @@ class Challenge10b:
         print(len(ultimate))
         print(ultimate)
 
+    def testing(self):
+        p = [(i, l, letter_as_alphabet_index(l)) for i, l in enumerate(self.text)]
+        print(p)
+
+        p = [(i, l, letter_as_alphabet_index(l)) for i, l in enumerate(self.text_full) if l != ' ']
+        print(p)
 
