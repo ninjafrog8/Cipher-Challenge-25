@@ -4,6 +4,10 @@ from Util.Original.file_util import read, read_plain
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
 
 
+def elements_to_pairs(elements, size):
+    pairs = [elements[i:i + size] for i in range(0, len(elements), size)]
+    return pairs
+
 def manipulate_letter_group(f, g):
     return [[a, f(b)] for a, b in g]
 
@@ -183,32 +187,41 @@ class Challenge10b:
         #
         # Properties.DUPLICATE_LETTER_AVERAGE.display_print_outcome(elements)
 
+    def count_english_digrams(self, text):
+
+        expected_size = len(text) // 2
+
+        sample = text[:expected_size]
+
+
 
     def testing(self):
 
         p, unique = self.pairs()
 
-        print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
+        # print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
 
-        print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
+        # print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
 
         # print(self.duplicate_pairs())
         # print(len(self.duplicate_pairs()))
 
         # self.extended_symbol_playfair()
 
+        print(sorted(unique))
+
+        print(len(unique))
+
     def pairs(s):
         unique_pairs = set()
-        size = 4
-        pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
+
+        size = 2
+        # pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
+        pairs = elements_to_pairs(s.text_full, size)
 
         [unique_pairs.add(x) for x in pairs]
 
         unique_pairs = sorted(unique_pairs)
-
-        print(sorted(unique_pairs))
-
-        print(len(unique_pairs))
 
         character_map = get_alphabet()
 
@@ -217,5 +230,25 @@ class Challenge10b:
         # print(to_text)
 
         return pairs, unique_pairs
+
+    def ioc(self, symbol_size = 52):
+
+        # print(symbol_size)
+
+        pairs, unique = self.pairs()
+
+        freq = {}
+
+        for s in unique:
+            freq[s] = pairs.count(s)
+
+        # print(freq)
+
+        run = 0
+        for l in unique:
+            run += freq[l] * (freq[l] - 1)
+
+        close = (run * symbol_size) / (len(pairs) * (len(pairs) - 1))
+        return close
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS
