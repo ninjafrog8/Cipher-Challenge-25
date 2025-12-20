@@ -121,6 +121,18 @@ public:
 		return buffer.str();
 	}
 
+	static vector<string> create_quadgram_list_string(string text)
+	{
+		vector<string> quadgram_list;
+		for (int i = 0; i < text.length(); i += 4)
+		{
+			string d = text.substr(i, 4);
+
+			quadgram_list.push_back(d);
+		}
+		return quadgram_list;
+	}
+
 	static vector<quad> create_quadgram_list(string text)
 	{
 		vector<quad> quadgram_list;
@@ -194,42 +206,56 @@ struct Ciphertext
 {
 	string text;
 
-	vector<digram> digrams;
-	vector<digram> pair_list;
+	vector<quad> quadgrams {};
+	vector<di> digrams {};
 
 	Ciphertext(string s)
 	{
 		text = std::move(s);
-		digrams = Util::create_digram_list(text);
-		pair_list = Util::create_pair_list(text);
+		// quadgrams = Util::create_quadgram_list_string(text);
+		// pair_list = Util::create_pair_list(text);
 	}
 
-	Ciphertext(vector<digram>& digrams_) : digrams(digrams_)
+	Ciphertext(vector<quad>& groups_) : quadgrams(groups_)
+	{
+		text.reserve(groups_.size() * 4);
+
+		for (const quad& s : quadgrams)
+		{
+			iter(c, s) { text.push_back(c); }
+		}
+	}
+
+	Ciphertext(vector<di>& digrams_) : digrams(digrams_)
 	{
 		text.reserve(digrams_.size() * 2);
 
-		for (auto [first, second] : digrams_)
+		for (const di& s : digrams)
 		{
-			text.push_back(first);
-			text.push_back(second);
+			iter(c, s) { text.push_back(c); }
 		}
 
-		pair_list = Util::create_pair_list(text);
-		// todo - maybe could be optimised by creating it using digrams (getting all the ones in between) | Also optimise maybe by creating this property as needed rather than on init
 	}
 
 	double assess_fitness() const
 	{
 		double fitness = 0;
 
-		for (digram d : pair_list)
+		for (di d : digrams)
 		{
-			const double f = Properties::get_digram_freq()[d];
+			pair<char, char> p = {d[0], d[1]};
+			const double f = Properties::get_digram_freq()[p];
 
 			fitness += f;
 		}
 
 		return fitness;
+	}
+
+	void init()
+	{
+		quadgrams = Util::create_quadgram_list(text);
+		// digrams = Util::create_digram_list(text);
 	}
 };
 
@@ -277,21 +303,24 @@ struct Key
 		string s = "";
 		for (auto [a, b] : dict)
 		{
-			for (char c : a) { s += c; }
+			// for (char c : a) { s += c; }
 			for (char c : b) { s += c; }
-			s.push_back('\n');
+			// s.push_back('\n');
 		}
 		return s;
 	}
 
 	Ciphertext decode(const Ciphertext& text)
 	{
-		vector<digram> decoded_digrams;
+		vector<di> decoded_digrams;
 
+		for (quad q : text.quadgrams)
+		{
+			decoded_digrams.push_back(dict[q]);
+		}
 
 		return {decoded_digrams};
 
-		// remember row/column shift is backwards (decrypting)
 	}
 
 	static di random_digram()
@@ -505,23 +534,27 @@ int main()
 {
 	const string ciphertext = Util::read_file("10b_plain.txt");
 
+	Ciphertext encrypted = ciphertext;
+	encrypted.init();
+
 	vector<quad> quads = Util::create_quadgram_list(ciphertext);
 	set<quad> unique_quads {};
 
 	for (quad q : quads) { unique_quads.insert(q);}
 	for (quad q : unique_quads) { Key::quadgrams_unique.push_back(q); }//cout << string(whole(q)) << "\n";}
-	// Key::unique_quadgram_count = Key::quadgrams_unique.size();
-	// cout << Key::unique_quadgram_count;
+	Key::unique_quadgram_count = Key::quadgrams_unique.size();
+	cout << Key::unique_quadgram_count;
 
+// 1467.42	THINSATHNGINETSELVTHSEHIETHEXNEKTIANONALRETHHATHSTINRTINTHEAANERTEANHEREREENONALREEDRETHHEHEHAORANERETREALTI DIT
+// THNDNTINASTHLDREWHNDEDKAHUNDOUATONINTHESEJTENGTOERSAALNTOUEREDOUEDERNTINREHEOULESTITTHESABTOTHTOORREHAOUSTTHINREHETHHEAS
+// ERONHAHEHAHEAWALEDHEATTHONAT FTHDTANONTHTHBRHETHENEDTHREANTHHEALTHTHNDHAHEWLHITEBGNTOUHAFNONDEAOLENDHENDBYNDENSTREURNTND
+// HEINOUSTTIEDHEYFNDEASESTESUOSTSTISHETHITHASTHENDHENDONANATW INWTTHTHALERLUESERKLONTHEDERANANIXENTHTHEDINREEAHENTSTLDNGTH
+// ANEAETOFANARHEHIESATTHLEERASEAN NDEAARESHEANONITHEHEEAITALNTESTHHETHANTHHETHINTHATHENDONTHHELC
 
-	// todo remember to check set
+	Hillclimbing hillclimbing(encrypted);
 
-	// const Ciphertext encrypted = ciphertext;
-	//
-	// Hillclimbing hillclimbing(encrypted);
-	//
-	// // hillclimbing.shotgun();
-	// hillclimbing.simulated_annealing();
+	// hillclimbing.shotgun();
+	hillclimbing.simulated_annealing();
 
 
 	return 0;
