@@ -45,6 +45,9 @@ using namespace std;
 #define random_range(x) uniform_int_distribution<int>(0, x)(gen)
 #define random_unit_interval() uniform_real_dist(gen)
 
+#define quad array<char, 4>
+#define di array<char, 2>
+
 random_device rd;
 mt19937 gen(rd());
 
@@ -116,6 +119,21 @@ public:
 		stringstream buffer;
 		buffer << file.rdbuf();
 		return buffer.str();
+	}
+
+	static vector<quad> create_quadgram_list(string text)
+	{
+		vector<quad> quadgram_list;
+		for (int i = 0; i < text.length(); i += 4)
+		{
+			string d = text.substr(i, 4);
+
+			quad q{};
+			copy(d.begin(), d.end(), q.begin());
+
+			quadgram_list.push_back(q);
+		}
+		return quadgram_list;
 	}
 
 	static vector<digram> create_digram_list(string text)
@@ -227,172 +245,95 @@ struct v2
 };
 
 const set<char> key_alphabet = {
-	'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
+	'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
 	'Y', 'Z'
 };
 
+
+
 struct Key
 {
-	constexpr static const karr key_alphabet_array = {
-		'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',
+	constexpr static const array<char, 26> key_alphabet_array = {
+		'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',
 		'X', 'Y', 'Z'
 	};
 
+	map<quad, di> dict{};
 
-	karr flat_key{};
+	static vector<quad> quadgrams_unique;
+	static int unique_quadgram_count;
 
-	array<array<char, 5>, 5> key_matrix{};
-	map<char, v2> char_pos{};
+	// karr flat_key{};
+	//
+	// array<array<char, 5>, 5> key_matrix{};
+	// map<char, v2> char_pos{};
 
-	bool operator==(const Key& other) const { return flat_key == other.flat_key; }
+	bool operator==(const Key& other) const { return dict == other.dict; }
 
-	explicit Key(const string& s)
+	explicit Key(const map<quad, di>& dict_) : dict(dict_) {}
+
+	string to_string()
 	{
-		set<char> added = {};
-
-		int i = 0;
-
-		auto add = [&](const char c)
+		string s = "";
+		for (auto [a, b] : dict)
 		{
-			if (added.find(c) == added.end() && key_alphabet.find(c) != key_alphabet.end())
-			{
-				flat_key[i] = c;
-				added.insert(c);
-				i++;
-			}
-		};
-
-		for (const char c : s)
-		{
-			add(c);
+			for (char c : a) { s += c; }
+			for (char c : b) { s += c; }
+			s.push_back('\n');
 		}
-
-		if (i < 25)
-		{
-			for (const char c : key_alphabet)
-			{
-				add(c);
-			}
-		}
-
-
-		generate_key_matrix();
-	}
-
-	explicit Key(const karr& flat_key_) : flat_key(flat_key_)
-	{
-		generate_key_matrix();
-	}
-
-	string to_string() const { return string(whole(flat_key)); }
-
-	void generate_key_matrix()
-	{
-		for range(y, 5)
-		{
-			for range(x, 5)
-			{
-				const int i = y * 5 + x;
-				char c = flat_key[i];
-				key_matrix[y][x] = c;
-
-				char_pos[c] = v2{x, y};
-			}
-		}
+		return s;
 	}
 
 	Ciphertext decode(const Ciphertext& text)
 	{
 		vector<digram> decoded_digrams;
 
-		auto wrap = [](const uint z) -> uint
-		{
-			int n = z - 1;
-			if (n < 0) { return 4; }
-			return n;
-		};
-
-		for (auto [first, second] : text.digrams)
-		{
-			v2 a = char_pos[first];
-			v2 b = char_pos[second];
-
-			char c, d;
-			digram next;
-
-			if (a.x != b.x && a.y != b.y) // RECTANGLE
-			{
-				c = key_matrix[a.y][b.x];
-				d = key_matrix[b.y][a.x];
-
-				next = {c, d};
-			}
-
-			else if (a.x == b.x) // COLUMN
-			{
-				c = key_matrix[wrap(a.y)][a.x];
-				d = key_matrix[wrap(b.y)][b.x];
-
-				next = {c, d};
-			}
-
-			else if (a.y == b.y) // ROW
-			{
-				c = key_matrix[a.y][wrap(a.x)];
-				d = key_matrix[a.y][wrap(b.x)];
-
-				next = {c, d};
-			}
-			decoded_digrams.push_back(next);
-		}
 
 		return {decoded_digrams};
 
 		// remember row/column shift is backwards (decrypting)
 	}
 
-	static karr random_key_array()
+	static di random_digram()
 	{
-		karr key;
-
-		copy(whole(Key::key_alphabet_array), key.begin());
-
-		shuffle(whole(key), random_device{});
-
-		return key;
+		di d;
+		for range(i, 2) { d[i] = key_alphabet_array[random_range(26)]; }
+		return d;
 	}
 
-	Key mutate(uint swaps)
+	static map<quad, di> random_dict()
 	{
-		karr current{};
-		karr last{};
+		map<quad, di> dict;
 
-		copy_to(flat_key, current);
-		copy_to(current, last);
-
-		for range(i, swaps)
+		for (quad q : Key::quadgrams_unique)
 		{
-			int a = random() % 25;
-			int b = random() % 25;
-
-			current[a] = last[b];
-			current[b] = last[a];
-
-			copy_to(current, last);
+			dict[q] = random_digram();
 		}
+
+		return dict;
+	}
+
+	Key mutate()
+	{
+		map<quad, di> current = dict;
+
+		int swap_index = random_range(Key::unique_quadgram_count);
+
+		current[Key::quadgrams_unique[swap_index]] = random_digram();
 
 		return Key(current);
 	}
 
-	Key() : Key(random_key_array())
+	Key() : Key(random_dict())
 	{
 	}
 };
 
+vector<quad> Key::quadgrams_unique = {};
+int Key::unique_quadgram_count = -1;
 
 struct Node
 {
-	static int SWAPS;
 
 	unsigned long long int id = 0;
 
@@ -440,7 +381,7 @@ struct Node
 
 		for range(i, width)
 		{
-			Node n = mutate_unique(explored, Node::SWAPS, text);
+			Node n = mutate_unique(explored, text);
 
 			Util::sorted_insert_into(n, nodes);
 		}
@@ -448,12 +389,11 @@ struct Node
 	}
 
 
-	Node mutate_unique(set<Node>& explored, uint swaps, const Ciphertext& text)
+	Node mutate_unique(set<Node>& explored, const Ciphertext& text)
 	{
 		while (true)
 		{
-			Node next = Node(key.mutate(swaps));
-
+			Node next = Node(key.mutate());
 
 			if (not contains(explored, next))
 			{
@@ -464,8 +404,6 @@ struct Node
 		}
 	}
 };
-
-int Node::SWAPS = 1;
 
 class Hillclimbing
 {
@@ -536,7 +474,7 @@ public:
 		{
 			for range(j, 10000)
 			{
-				Node child = active.mutate_unique(explored_nodes, Node::SWAPS, text);
+				Node child = active.mutate_unique(explored_nodes, text);
 
 				double diff = child.score - active.score;
 
@@ -565,12 +503,25 @@ public:
 
 int main()
 {
-	const Ciphertext encrypted = Util::read_file("10b_plain.txt");
+	const string ciphertext = Util::read_file("10b_plain.txt");
 
-	Hillclimbing hillclimbing(encrypted);
+	vector<quad> quads = Util::create_quadgram_list(ciphertext);
+	set<quad> unique_quads {};
 
-	// hillclimbing.shotgun();
-	hillclimbing.simulated_annealing();
+	for (quad q : quads) { unique_quads.insert(q);}
+	for (quad q : unique_quads) { Key::quadgrams_unique.push_back(q); }//cout << string(whole(q)) << "\n";}
+	// Key::unique_quadgram_count = Key::quadgrams_unique.size();
+	// cout << Key::unique_quadgram_count;
+
+
+	// todo remember to check set
+
+	// const Ciphertext encrypted = ciphertext;
+	//
+	// Hillclimbing hillclimbing(encrypted);
+	//
+	// // hillclimbing.shotgun();
+	// hillclimbing.simulated_annealing();
 
 
 	return 0;
