@@ -1,5 +1,6 @@
 from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
+from Abstract.samples import Samples
 from Util.Original.file_util import read, read_plain
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
 
@@ -189,9 +190,16 @@ class Challenge10b:
 
     def count_english_digrams(self, text):
 
-        expected_size = len(text) // 2
+        expected_size = len(self.text_full) // 2
 
         sample = text[:expected_size]
+
+        pairs = elements_to_pairs(sample, 2)
+        unique = set(pairs)
+
+        print(len(unique), unique)
+
+        
 
 
 
@@ -212,10 +220,12 @@ class Challenge10b:
 
         print(len(unique))
 
+        self.count_english_digrams(Samples.ENGLISH)
+
     def pairs(s):
         unique_pairs = set()
 
-        size = 2
+        size = 4
         # pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
         pairs = elements_to_pairs(s.text_full, size)
 
