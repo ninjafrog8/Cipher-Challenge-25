@@ -1,8 +1,13 @@
+from colorama import Fore
+
+from Abstract.FrequencyAnalysis.FrequencyAnalysis import sorted_dict
 from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
 from Util.Original.file_util import read, read_plain
+from Util.Original.print_util import pretty_print
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
+from Util.general_util import wrap_in_color
 
 
 def elements_to_groups(elements, size):
@@ -14,6 +19,27 @@ def elements_to_groups_unique(elements, size):
     groups = elements_to_groups(elements, size)
 
     return groups, sorted(set(groups))
+
+def element_frequency(elements):
+
+    freq = {}
+
+    for e in set(elements):
+        freq[e] = elements.count(e)
+
+    return sorted_dict(freq)
+
+def remap_elements_frequency(elements1, elements2):
+
+    dict = {}
+
+    f1 = element_frequency(elements1)
+    f2 = element_frequency(elements2)
+
+    for a, b in zip(f1.keys(), f2.keys()):
+        dict[a] = b
+
+    return [dict[a] for a in elements1]
 
 def manipulate_letter_group(f, g):
     return [[a, f(b)] for a, b in g]
@@ -223,9 +249,23 @@ class Challenge10b:
         #
         # print(len(unique))
 
-        self.count_english_digrams(Samples.ENGLISH)
+        english_pairs, english_unique = self.count_english_digrams(Samples.ENGLISH)
 
-        
+        remap = {
+            "2CKS": "TH",
+            "7CXS": "HE",
+            "8D5S": "IN",
+            "4H5S": "AT"
+        }
+
+        def remap_letter(a):
+            return wrap_in_color(remap[a], Fore.RED) if a in remap else a
+
+        pretty_print([remap_letter(x) for x in groups])
+
+
+
+
 
 
     def pairs(s):
