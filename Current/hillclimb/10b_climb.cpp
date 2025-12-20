@@ -148,6 +148,17 @@ public:
 		return quadgram_list;
 	}
 
+	static vector<di> create_di_list(string text)
+	{
+		vector<di> digram_list;
+		for (int i = 0; i < text.length(); i += 2)
+		{
+			di d = {text[i], text[i + 1]};
+			digram_list.push_back(d);
+		}
+		return digram_list;
+	}
+
 	static vector<digram> create_digram_list(string text)
 	{
 		vector<digram> digram_list;
@@ -297,6 +308,16 @@ struct Key
 	bool operator==(const Key& other) const { return dict == other.dict; }
 
 	explicit Key(const map<quad, di>& dict_) : dict(dict_) {}
+
+	explicit Key(const string& s)
+	{
+		vector<di> digram_list = Util::create_di_list(s);
+
+		for range(i, Key::unique_quadgram_count)
+		{
+			dict[quadgrams_unique[i]] = digram_list[i];
+		}
+	}
 
 	string to_string()
 	{
