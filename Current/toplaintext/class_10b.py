@@ -156,7 +156,33 @@ class Challenge10b:
     def duplicate_pairs(self):
         pairs, unique = self.pairs()
 
-        return [x for x,y in zip(pairs, pairs[1:]) if x == y]
+        pair_pairs = [pairs[i:i+2] for i in range(0, len(pairs), 2)]
+        duplicate_pair_pairs = [a for a, b in pair_pairs if a == b]
+
+
+        any_consecutive = [pairs[i:i+2] for i in range(0, len(pairs) - 1, 1)]
+        duplicate_any_consecutive = [a for a, b in any_consecutive if a == b]
+
+        print(pair_pairs)
+        print(any_consecutive)
+
+        return duplicate_any_consecutive, duplicate_pair_pairs
+
+        # return [x for x, y in zip(pairs, pairs[1:]) if x == y]
+
+    def extended_symbol_playfair(self):
+        elements = self.pairs()[0]
+
+        any_consecutive, from_pairs = self.duplicate_pairs()
+
+        print("IS EVEN", len(elements) % 2 == 0)
+        print("DUPLICATES", len(any_consecutive))
+        print("DIGRAM DUPLICATES", len(from_pairs))
+        #
+        # Properties.IOC.display_print_outcome(elements)
+        #
+        # Properties.DUPLICATE_LETTER_AVERAGE.display_print_outcome(elements)
+
 
     def testing(self):
 
@@ -166,25 +192,27 @@ class Challenge10b:
 
         print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
 
-        print(self.duplicate_pairs())
-        print(len(self.duplicate_pairs()))
+        # print(self.duplicate_pairs())
+        # print(len(self.duplicate_pairs()))
+
+        # self.extended_symbol_playfair()
 
     def pairs(s):
         unique_pairs = set()
-        size = 2
+        size = 4
         pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
 
         [unique_pairs.add(x) for x in pairs]
 
         unique_pairs = sorted(unique_pairs)
 
-        # print(sorted(unique_pairs))
+        print(sorted(unique_pairs))
 
-        # print(len(unique_pairs))
+        print(len(unique_pairs))
 
         character_map = get_alphabet()
 
-        to_text = "".join([character_map[unique_pairs.index(x) % 26] for i, x in enumerate(pairs)])
+        # to_text = "".join([character_map[unique_pairs.index(x) % 26] for i, x in enumerate(pairs)])
 
         # print(to_text)
 

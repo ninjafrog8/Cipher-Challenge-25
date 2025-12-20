@@ -206,3 +206,4 @@ class DataRep:
         fig.update_layout(barmode='group', title=title)
         fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
         return fig
+
