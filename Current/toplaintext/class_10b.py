@@ -162,12 +162,13 @@ class Challenge10b:
 
         p, unique = self.pairs()
 
-        print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
+        # print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
+        #
+        # print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
+        #
+        # print(self.duplicate_pairs())
+        # print(len(self.duplicate_pairs()))
 
-        print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
-
-        print(self.duplicate_pairs())
-        print(len(self.duplicate_pairs()))
 
     def pairs(s):
         unique_pairs = set()
@@ -189,5 +190,25 @@ class Challenge10b:
         # print(to_text)
 
         return pairs, unique_pairs
+
+    def ioc(self, symbol_size = 52):
+
+        # print(symbol_size)
+
+        pairs, unique = self.pairs()
+
+        freq = {}
+
+        for s in unique:
+            freq[s] = pairs.count(s)
+
+        # print(freq)
+
+        run = 0
+        for l in unique:
+            run += freq[l] * (freq[l] - 1)
+
+        close = (run * symbol_size) / (len(pairs) * (len(pairs) - 1))
+        return close
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS
