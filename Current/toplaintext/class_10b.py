@@ -78,10 +78,7 @@ class Challenge10b:
 
     def testing(s):
 
-        # todo repeats within the lists
 
-        # todo relationship between number and group/group length
-        # print(manipulate_letter_group(lambda x: len(x), groups))
 
         print(manipulate_letter_group(lambda x: len(x), s.groups_index))
 
