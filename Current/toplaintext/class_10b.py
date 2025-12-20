@@ -76,7 +76,7 @@ class Challenge10b:
             lambda g: [[letter_as_alphabet_index(p) for p in s.letters_contained].index(x) for x in g], s.groups_numbers)
 
         s.to_display()
-        s.write_plain()
+        s.testing()
     def get_groups(s):
         current = []
         for l in s.text_full:
@@ -232,7 +232,7 @@ class Challenge10b:
         # print(len(unique), unique)
         return pairs, unique
 
-    def testing4(self):
+    def testing(self):
 
         groups, groups_unique = self.pairs()
 
@@ -264,7 +264,7 @@ class Challenge10b:
         pretty_print([remap_letter(x) for x in groups])
 
 
-    def write_plain(self):
+    def testing4(self):
         groups, groups_unique = self.pairs()
 
         with open(f"Current/hillclimb/10b_plain.txt", "w") as f:
