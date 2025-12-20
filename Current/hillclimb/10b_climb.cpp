@@ -213,6 +213,65 @@ public:
 	}
 };
 
+
+class Fitness
+{
+public:
+
+	static constexpr long double source_size = 4247862903;
+	static map<quad, long double> english_probability_logs;
+
+	static long double calc(const long double count, const long double size) { return log10( count / size); }
+
+	static void calculate_english_probability_logs()
+	{
+
+		// const string file_text = Util::read_file("english_quadgrams.txt");
+
+		ifstream infile("english_quadgrams.txt");
+
+		string q;
+		double count;
+		cout << "loading\n";
+		while (infile >> q >> count)
+		{
+			const long double x = calc( count, source_size );
+
+			quad q2{};
+			copy(whole(q), q2.begin());
+
+			english_probability_logs[q2] = x;
+		}
+		cout << "finished loading\n";
+
+	}
+
+	static vector<quad> get_quadgrams (const string& text)
+	{
+		vector<quad> quadgrams;
+		for (int i = 0; i < text.length() - 3; i += 1)
+		{
+			string d = text.substr(i, 4);
+			quad q{};
+			copy(d.begin(), d.end(), q.begin());
+			quadgrams.push_back(q);
+		}
+		return quadgrams;
+	}
+
+	static long double calculate_fitness(const string& text)
+	{
+		long double fitness = 0.0;
+		for (quad q : get_quadgrams(text))
+		{
+			fitness += english_probability_logs[q];
+		}
+		return fitness;
+	}
+};
+
+map<quad, long double> Fitness::english_probability_logs = {};
+
 struct Ciphertext
 {
 	string text;
@@ -250,17 +309,18 @@ struct Ciphertext
 
 	double assess_fitness() const
 	{
-		double fitness = 0;
-
-		for (di d : digrams)
-		{
-			pair<char, char> p = {d[0], d[1]};
-			const double f = Properties::get_digram_freq()[p];
-
-			fitness += f;
-		}
-
-		return fitness;
+		return Fitness::calculate_fitness(text);
+		// double fitness = 0;
+		//
+		// for (di d : digrams)
+		// {
+		// 	pair<char, char> p = {d[0], d[1]};
+		// 	const double f = Properties::get_digram_freq()[p];
+		//
+		// 	fitness += f;
+		// }
+		//
+		// return fitness;
 	}
 
 	void init()
@@ -285,8 +345,6 @@ const set<char> key_alphabet = {
 	'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
 	'Y', 'Z'
 };
-
-
 
 struct Key
 {
@@ -564,23 +622,16 @@ int main()
 	for (quad q : quads) { unique_quads.insert(q);}
 	for (quad q : unique_quads) { Key::quadgrams_unique.push_back(q); }//cout << string(whole(q)) << "\n";}
 	Key::unique_quadgram_count = Key::quadgrams_unique.size();
-	cout << Key::unique_quadgram_count;
+	// cout << Key::unique_quadgram_count;
 
-// 1467.42
-// THINSATHNGINETSELVTHSEHIETHEXNEKTIANONALRETHHATHSTINRTINTHEAANERTEANHEREREENONALREEDRETHHEHEHAORANERETREALTI DIT
-// THNDNTINASTHLDREWHNDEDKAHUNDOUATONINTHESEJTENGTOERSAALNTOUEREDOUEDERNTINREHEOULESTITTHESABTOTHTOORREHAOUSTTHINREHETHHEAS
-// ERONHAHEHAHEAWALEDHEATTHONAT FTHDTANONTHTHBRHETHENEDTHREANTHHEALTHTHNDHAHEWLHITEBGNTOUHAFNONDEAOLENDHENDBYNDENSTREURNTND
-// HEINOUSTTIEDHEYFNDEASESTESUOSTSTISHETHITHASTHENDHENDONANATW INWTTHTHALERLUESERKLONTHEDERANANIXENTHTHEDINREEAHENTSTLDNGTH
-// ANEAETOFANARHEHIESATTHLEERASEAN NDEAARESHEANONITHEHEEAITALNTESTHHETHANTHHETHINTHATHENDONTHHELC
+	Fitness::calculate_english_probability_logs();
+	// cout << Fitness::calculate_fitness("ATTACKTHEEASTWALLOFTHECASTLEATDAWN");
 
-	Key k = Key("THINSATHNGINETSELVTHSEHIETHEXNEKTIANONALRETHHATHSTINRTINTHEAANERTEANHEREREENONALREEDRETHHEHEHAORANERETREALTI DITTHNDNTINASTHLDREWHNDEDKAHUNDOUATONINTHESEJTENGTOERSAALNTOUEREDOUEDERNTINREHEOULESTITTHESABTOTHTOORREHAOUSTTHINREHETHHEASERONHAHEHAHEAWALEDHEATTHONAT FTHDTANONTHTHBRHETHENEDTHREANTHHEALTHTHNDHAHEWLHITEBGNTOUHAFNONDEAOLENDHENDBYNDENSTREURNTNDHEINOUSTTIEDHEYFNDEASESTESUOSTSTISHETHITHASTHENDHENDONANATW INWTTHTHALERLUESERKLONTHEDERANANIXENTHTHEDINREEAHENTSTLDNGTHANEAETOFANARHEHIESATTHLEERASEAN NDEAARESHEANONITHEHEEAITALNTESTHHETHANTHHETHINTHATHENDONTHHELC");
 
-	cout << k.decode(encrypted).text;
+	Hillclimbing hillclimbing(encrypted);
 
-	// Hillclimbing hillclimbing(encrypted);
-	//
-	// // hillclimbing.shotgun();
-	// hillclimbing.simulated_annealing();
+	// hillclimbing.shotgun();
+	hillclimbing.simulated_annealing();
 
 
 	return 0;
