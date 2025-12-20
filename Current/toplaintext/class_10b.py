@@ -77,7 +77,7 @@ class Challenge10b:
 
         return o
 
-    def testing1(s):
+    def testing(s):
 
 
 
@@ -129,7 +129,7 @@ class Challenge10b:
         print(pos)
         print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
 
-    def testing(self):
+    def testing2(self):
 
         l = 'X'
 
