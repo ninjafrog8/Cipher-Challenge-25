@@ -113,7 +113,7 @@ class Challenge10b:
         print(len(ultimate))
         print(ultimate)
 
-    def testing(self):
+    def testing1(self):
 
         print([x[0] for x in self.groups_numbers])
 
@@ -129,8 +129,28 @@ class Challenge10b:
         print(pos)
         print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
 
+    def testing(self):
+
+        l = 'X'
+
+        positions = set()
+        arrangements = set()
+        full = []
+
+        for a, b in self.groups:
+            if l in b:
+                current = [i for i, c in enumerate(b) if c == l]
+                full.append(current)
+                positions = positions.union(set(current))
+                arrangements.add(tuple(current))
+
+        print(sorted(positions))
+        print(sorted(arrangements))
+        print(len(arrangements))
+        print(full)
+
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text))
         #
-        # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full))
+        # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full)) todo
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS
