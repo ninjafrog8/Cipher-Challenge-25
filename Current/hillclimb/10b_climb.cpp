@@ -413,19 +413,33 @@ struct Key
 		return d;
 	}
 
-	static map<quad, di> random_dict()
+	static map<quad, di> start_dict(const Ciphertext text)
 	{
 		map<quad, di> dict;
+		//
+		// for (quad q : Key::quadgrams_unique)
+		// {
+		// 	dict[q] = random_digram();
+		// }
 
-		for (quad q : Key::quadgrams_unique)
+		map<quad, int> freq;
+
+		for (quad q : Fitness::get_quadgrams(text.text))
 		{
-			dict[q] = random_digram();
+			freq[q]++;
 		}
+
+		vector<quad> sorted_quadgrams {};
+		sorted_quadgrams.reserve(Key::unique_quadgram_count);
+		for (auto [k, v] : freq) { sorted_quadgrams.push_back(k); }
+
+		sort(sorted_quadgrams.begin(), sorted_quadgrams.end(), [&](const quad& a, const quad& b) { return freq[a] > freq[b]; });
+
 
 		return dict;
 	}
 
-	Key mutate()
+	Key mutate() //todo swap keys
 	{
 		map<quad, di> current = dict;
 
@@ -436,7 +450,7 @@ struct Key
 		return Key(current);
 	}
 
-	Key() : Key(random_dict())
+	Key() : Key(start_dict())
 	{
 	}
 };

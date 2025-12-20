@@ -18,4 +18,15 @@ from Current.toplaintext.class_10b import Challenge10b
 
 c = Challenge10b("10b.txt")
 
-# DataRep10b(c)
+DataRep10b(c)
+
+# def to_letter(x):
+#     if x in get_alphabet():
+#         return x
+#     return wrap_letter_from_index(int(x))
+#
+# t = [to_letter(x) for x in read("Current/10b.txt").replace(" ", "")]
+#
+# print(t)
+#
+# DataRep(t)
