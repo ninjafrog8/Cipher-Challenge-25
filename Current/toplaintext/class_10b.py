@@ -4,7 +4,7 @@ from Abstract.FrequencyAnalysis.FrequencyAnalysis import sorted_dict
 from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
-from Util.Original.file_util import read, read_plain
+from Util.Original.file_util import read, read_plain, write
 from Util.Original.print_util import pretty_print
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
 from Util.general_util import wrap_in_color
@@ -250,6 +250,13 @@ class Challenge10b:
         # print(len(unique))
 
         english_pairs, english_unique = self.count_english_digrams(Samples.ENGLISH)
+
+        difreq = element_frequency(english_pairs)
+        # print(difreq)
+
+        ordered = [a for a, b in difreq.items()]
+
+        write("Current/hillclimb/english_pairs.txt", "\n".join(ordered))
 
         remap = {
             "2CKS": "TH",
