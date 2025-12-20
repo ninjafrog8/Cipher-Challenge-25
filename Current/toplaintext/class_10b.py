@@ -129,7 +129,7 @@ class Challenge10b:
         print(pos)
         print(len([x for x in pos if x[0] % 2 == 0]), len([x for x in pos if x[0] % 2 != 0]))
 
-    def testing(self):
+    def testing3(self):
 
         l = 'X'
 
@@ -153,6 +153,22 @@ class Challenge10b:
         #
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full)) todo
 
+    def duplicate_pairs(self):
+        pairs, unique = self.pairs()
+
+        return [x for x,y in zip(pairs, pairs[1:]) if x == y]
+
+    def testing(self):
+
+        p, unique = self.pairs()
+
+        print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
+
+        print([letter_as_alphabet_index(x[1]) for x in unique if x[1] in get_alphabet()])
+
+        print(self.duplicate_pairs())
+        print(len(self.duplicate_pairs()))
+
     def pairs(s):
         unique_pairs = set()
         size = 2
@@ -162,15 +178,15 @@ class Challenge10b:
 
         unique_pairs = sorted(unique_pairs)
 
-        print(sorted(unique_pairs))
+        # print(sorted(unique_pairs))
 
-        print(len(unique_pairs))
+        # print(len(unique_pairs))
 
         character_map = get_alphabet()
 
         to_text = "".join([character_map[unique_pairs.index(x) % 26] for i, x in enumerate(pairs)])
 
-        print(to_text)
+        # print(to_text)
 
         return pairs, unique_pairs
 

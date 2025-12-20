@@ -18,4 +18,4 @@ from Current.toplaintext.class_10b import Challenge10b
 
 c = Challenge10b("10b.txt")
 
-DataRep10b(c)
+# DataRep10b(c)
