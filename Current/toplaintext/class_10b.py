@@ -85,6 +85,31 @@ class Challenge10b:
 
         s.quads, s.unique_quads = elements_to_groups_unique(s.text_full, 4)
 
+        # SYMBOL POSITION PATTERNS
+
+        s.pos_dict = {}
+        for symbol in s.symbols:
+            s.pos_dict[str(symbol)] = []
+        for i, symbol in enumerate(s.text_full):
+            s.pos_dict[symbol].append(i)
+
+
+        s.pos_diff = s.pos_dict.copy()
+        for key, value in s.pos_diff.items():
+            s.pos_diff[key] = sorted(set([b - a for a, b in zip(value, value[1:])]))
+
+
+
+        s.symbols_at_quad_position = {x: [] for x in range(1, 5)}
+        s.symbol_quad_positions = s.pos_dict.copy()
+
+        for key, value in s.symbol_quad_positions.items():
+            pos = set((a % 4) + 1 for a in value)
+            s.symbol_quad_positions[key] = pos
+
+            [s.symbols_at_quad_position[x].append(key) for x in pos]
+
+
         s.to_display()
     def get_groups(s):
         current = []
@@ -360,29 +385,15 @@ class Challenge10b:
         #
         # print([x[1] for x in self.pairs])
 
-        pos_dict = {}
+        printd(self.pos_dict)
 
-        for s in self.symbols:
-            pos_dict[str(s)] = []
+        printd(self.pos_diff)
 
-        for i, symbol in enumerate(self.text_full):
-            pos_dict[symbol].append(i)
+        printd(self.symbols_at_quad_position)
 
-        printd(pos_dict)
+        printd(self.symbol_quad_positions)
 
-        temp = pos_dict.copy()
 
-        for key, value in pos_dict.items():
-            pos_dict[key] = sorted(set([b - a for a, b in zip(value, value[1:])]))
-
-        printd(pos_dict)
-
-        for key, value in temp.items():
-            temp[key] = set((a % 4) + 1 for a in value)
-
-        printd(temp)
-
-        print(sorted(self.unique_quads))
 
         for n in self.numbers_contained:
             print(len([quad for quad in self.unique_quads if quad[0] == str(n)]))
