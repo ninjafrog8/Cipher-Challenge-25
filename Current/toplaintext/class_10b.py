@@ -1,6 +1,7 @@
 from colorama import Fore
 
 from Abstract.FrequencyAnalysis.FrequencyAnalysis import sorted_dict
+from Abstract.Identifier.identifier import Identify
 from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
@@ -57,6 +58,22 @@ def perform_on_numbers(f, g):
 
 RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', 'X', 'J', 'Q', 'K', 'A']
 # RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', 'X', 'J', 'Q', 'K']
+
+POINTS = {
+    '2': 2,
+    '3': 3,
+    '4': 4,
+    '5': 5,
+    '6': 6,
+    '7': 7,
+    '8': 8,
+    '9': 9,
+    'X': 10,
+    'J': 11,
+    'Q': 12,
+    'K': 13,
+    'A': 14
+}
 
 SUITS = ['C', 'D', 'H', 'S']
 
@@ -429,15 +446,27 @@ class Challenge10b:
         # cards = elements_to_groups(using_cards, 2)
         cards = self.pairs
 
-        pile = elements_to_groups(cards, 4)
+        pile = elements_to_groups(cards, 2)
 
-        states = zip(pile, pile[1:])
+        # states = zip(pile, pile[1:])
+        #
+        # print([['*' if x == y else y[0] for x, y in zip(a, b)] for a, b in states])
+        #
+        # print([['*' if x[1] == y[1] else y[1] for x, y in zip(a, b)] for a, b in zip(pile, pile[1:])])
 
-        print([['*' if x == y else y[0] for x, y in zip(a, b)] for a, b in states])
+        print("\n".join([(" ".join(g)) for g in pile]))
 
-        print([['*' if x[1] == y[1] else y[1] for x, y in zip(a, b)] for a, b in zip(pile, pile[1:])])
+        nums = [sum([RANKS.index(x[0]) + 1 for x in g]) for g in pile]
+        print(sorted(set(nums)))
 
-        print("\n".join([" ".join(g) for g in pile]))
+        letters = "".join([wrap_letter_from_index(n) for n in nums])
+        print(letters)
+
+        print(ioc(letters))
+
+        # identify = Identify(letters)
+        # identify.assess_vigenere()
+        # identify.assess_playfair()
 
         # print([['*' if x == y else RANKS.index(y[0]) - RANKS.index(x[0]) for x, y in zip(a, b)] for a, b in states])
 

@@ -39,17 +39,22 @@ class DataRep10b (DataRep):
         pairs, unique_pairs = self.challenge.get_pairs()
         self.add_figure(DataRep.plot_element_by_frequency(unique_pairs, pairs, 'Pairs by frequency'))
 
-        groups, unique_groups = elements_to_groups_unique(Samples.ENGLISH, 1)
+        # groups, unique_groups = elements_to_groups_unique(Samples.ENGLISH, 1)
+        # self.add_figure(DataRep.plot_element_by_frequency(unique_groups, groups, 'Groups by frequency'))
 
-        self.add_figure(DataRep.plot_element_by_frequency(unique_groups, groups, 'Groups by frequency'))
+        # r = [x for x in range(1, 32)]
+        # def f(keylength):
+        #     groups = [[g for i, g in enumerate(pairs) if i % keylength == k] for k in range(keylength)]
+        #     return sum([self.challenge.ioc_elements(k) for k in groups]) / float(keylength)
+        #
+        # self.add_figure(DataRep.barchart(r, [f(a) for a in r], [], "IOC by Keylengths"))
 
-        r = [x for x in range(1, 32)]
+        ranks = [x[0] for x in self.challenge.pairs]
+        self.add_figure(DataRep.plot_element_by_frequency(sorted(set(ranks)), ranks, 'Rank by frequency'))
 
-        def f(keylength):
-            groups = [[g for i, g in enumerate(pairs) if i % keylength == k] for k in range(keylength)]
-            return sum([self.challenge.ioc_elements(k) for k in groups]) / float(keylength)
+        suits = [x[1] for x in self.challenge.pairs]
+        self.add_figure(DataRep.plot_element_by_frequency(sorted(set(suits)), suits, 'Suit by frequency'))
 
-        self.add_figure(DataRep.barchart(r, [f(a) for a in r], [], "IOC by Keylengths"))
     def by_group(self, categories_x, group_data, title, ):
         fig = go.Figure()
 
