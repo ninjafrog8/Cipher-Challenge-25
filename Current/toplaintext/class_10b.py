@@ -5,7 +5,7 @@ from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
 from Util.Original.file_util import read, read_plain, write
-from Util.Original.print_util import pretty_print
+from Util.Original.print_util import pretty_print, printd
 from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
 from Util.general_util import wrap_in_color
 
@@ -71,12 +71,21 @@ class Challenge10b:
         s.numbers_contained: set = set()
         perform_on_numbers(lambda x: s.numbers_contained.add(int(x)), s.groups_numbers)
 
+        # SYMBOLS
+
+        s.symbols = s.numbers_contained.union(s.letters_contained)
+
         # MORE GROUPS
         s.groups_index = manipulate_letter_group(
             lambda g: [[letter_as_alphabet_index(p) for p in s.letters_contained].index(x) for x in g], s.groups_numbers)
 
+        # LARGER SYMBOLS
+
+        s.pairs, s.unique_pairs = elements_to_groups_unique(s.text_full, 2)
+
+        s.quads, s.unique_quads = elements_to_groups_unique(s.text_full, 4)
+
         s.to_display()
-        s.testing()
     def get_groups(s):
         current = []
         for l in s.text_full:
@@ -191,7 +200,7 @@ class Challenge10b:
         # print(Properties.REPEATING_SUBSTRINGS_MAX.calculate(self.text_full)) todo
 
     def duplicate_pairs(self):
-        pairs, unique = self.pairs()
+        pairs, unique = self.get_pairs()
 
         pair_pairs = [pairs[i:i+2] for i in range(0, len(pairs) - 1, 2)]
         duplicate_pair_pairs = [a for a, b in pair_pairs if a == b]
@@ -208,7 +217,7 @@ class Challenge10b:
         # return [x for x, y in zip(pairs, pairs[1:]) if x == y]
 
     def extended_symbol_playfair(self):
-        elements = self.pairs()[0]
+        elements = self.get_pairs()[0]
 
         any_consecutive, from_pairs = self.duplicate_pairs()
 
@@ -233,8 +242,19 @@ class Challenge10b:
         return pairs, unique
 
     def testing4(self):
+        groups, groups_unique = self.get_pairs()
 
-        groups, groups_unique = self.pairs()
+        print([x[0] for x in groups_unique if x[0]])
+
+        print([x[1] for x in groups_unique if x[1]])
+        # print(self.text_full)
+
+        print(sorted(groups_unique))
+
+        print(len(groups_unique))
+    def testing5(self):
+
+        groups, groups_unique = self.get_pairs()
 
         # print([letter_as_alphabet_index(x[0]) for x in unique if x[0] in get_alphabet()])
 
@@ -271,14 +291,14 @@ class Challenge10b:
         pretty_print([remap_letter(x) for x in groups])
 
 
-    def testing5(self):
-        groups, groups_unique = self.pairs()
+    def testing6(self):
+        groups, groups_unique = self.get_pairs()
 
         with open(f"Current/hillclimb/10b_plain.txt", "w") as f:
             f.write("".join(groups))
 
     def testing(self):
-        pairs, unique = self.pairs()
+        pairs, unique = self.get_pairs()
 
         self.extended_symbol_playfair()
 
@@ -286,7 +306,7 @@ class Challenge10b:
 
         print(self.ioc(Samples.ENGLISH, 2))
 
-    def pairs(s):
+    def get_pairs(s):
         unique_pairs = set()
 
         size = 2
@@ -330,6 +350,43 @@ class Challenge10b:
     def ioc_elements(self, elements):
 
         return self.ioc(tuple(elements), 1)
+
+    def testing7(self):
+        self.testing4()
+
+        print("\n")
+        #
+        # print([x[0] for x in self.pairs])
+        #
+        # print([x[1] for x in self.pairs])
+
+        pos_dict = {}
+
+        for s in self.symbols:
+            pos_dict[str(s)] = []
+
+        for i, symbol in enumerate(self.text_full):
+            pos_dict[symbol].append(i)
+
+        printd(pos_dict)
+
+        temp = pos_dict.copy()
+
+        for key, value in pos_dict.items():
+            pos_dict[key] = sorted(set([b - a for a, b in zip(value, value[1:])]))
+
+        printd(pos_dict)
+
+        for key, value in temp.items():
+            temp[key] = set((a % 4) + 1 for a in value)
+
+        printd(temp)
+
+        print(sorted(self.unique_quads))
+
+        for n in self.numbers_contained:
+            print(len([quad for quad in self.unique_quads if quad[0] == str(n)]))
+
 
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS

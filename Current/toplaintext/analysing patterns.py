@@ -18,7 +18,9 @@ from Current.toplaintext.class_10b import Challenge10b
 
 c = Challenge10b("10b.txt")
 
-DataRep10b(c)
+c.testing7()
+
+# DataRep10b(c)
 
 # def to_letter(x):
 #     if x in get_alphabet():
