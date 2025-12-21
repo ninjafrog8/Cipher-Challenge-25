@@ -207,3 +207,29 @@ class DataRep:
         fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
         return fig
 
+    @staticmethod #todo maybe sources should be a list
+    def plot_elements_by_frequency(unique_items, sources, labels, title):
+
+        fig = go.Figure()
+
+        datas = [[source.count(x) for x in unique_items] for source in sources]
+
+        colors = px.colors.qualitative.Plotly[:len(sources)]
+
+        for i in range(len(sources)):
+            data = datas[i]
+            label = labels[i]
+            color = colors[i]
+
+            fig.add_trace(go.Bar(
+                x=unique_items,
+                y=data,
+                name=label,
+                marker_color=color,
+                text=data
+            ))
+
+        fig.update_layout(barmode='group', title=title)
+        fig.update_traces(textangle=0, textposition='outside', textfont_size=20)
+        return fig
+

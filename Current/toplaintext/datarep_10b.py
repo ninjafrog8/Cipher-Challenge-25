@@ -26,15 +26,15 @@ class DataRep10b (DataRep):
 
         letters = self.challenge.letters_contained
 
-        num_groups = self.challenge.groups_by_num()
+        # num_groups = self.challenge.groups_by_num()
+        #
+        # def f(g):
+        #     p = letter_frequency_proportional(g)
+        #     return [p[c] for c in letters]
+        #
+        # fig1 = self.by_group(letters, [f("".join(g)) for g in num_groups], "Letter Frequency by groups with leading number")
 
-        def f(g):
-            p = letter_frequency_proportional(g)
-            return [p[c] for c in letters]
-
-        fig1 = self.by_group(letters, [f("".join(g)) for g in num_groups], "Letter Frequency by groups with leading number")
-
-        self.add_figure(fig1)
+        # self.add_figure(fig1)
 
         pairs, unique_pairs = self.challenge.get_pairs()
         self.add_figure(DataRep.plot_element_by_frequency(unique_pairs, pairs, 'Pairs by frequency'))
@@ -54,6 +54,31 @@ class DataRep10b (DataRep):
 
         suits = [x[1] for x in self.challenge.pairs]
         self.add_figure(DataRep.plot_element_by_frequency(sorted(set(suits)), suits, 'Suit by frequency'))
+
+        pairs_a, pairs_b = [[quad[i:i+2] for quad in self.challenge.quads] for i in (0, 2)]
+
+        self.add_figure(DataRep.plot_elements_by_frequency(sorted(set(pairs_a).union(set(pairs_b))), (pairs_a, pairs_b), [ "Cards A", "Cards B"], "Card frequency at position" ))
+
+        ranks_pos = [[x[0] for x in pair] for pair in (pairs_a, pairs_b)]
+        suits_pos = [[x[1] for x in pair] for pair in (pairs_a, pairs_b)]
+        self.add_figure(DataRep.plot_elements_by_frequency(sorted(set(ranks_pos[0]).union(set(ranks_pos[1]))), ranks_pos, [ 'Ranks A', 'Ranks B'], "Rank frequency at card pairs" ))
+        self.add_figure(DataRep.plot_elements_by_frequency(sorted(set(suits_pos[0]).union(set(suits_pos[1]))), suits_pos, [ 'Ranks A', 'Ranks B'], "Suit frequency at card pairs" ))
+
+        # ranks_pile = [[[x[0] for x in pair] for pair in pile] for pile in elements_to_groups(self.challenge.pairs, 4)]
+        # suits_pile = [[pair[1] for pair in pile] for pile in elements_to_groups(self.challenge.pairs, 4)]
+
+        piles = elements_to_groups(self.challenge.pairs, 4)
+
+        print(piles)
+
+        ranks_pile = [[pile[i][0] for pile in piles if len(pile) == 4] for i in range(4)]
+        suits_pile = [[pile[i][1] for pile in piles if len(pile) == 4] for i in range(4)]
+
+        unique_ranks = sorted(set(sum(ranks_pile, [])))
+        unique_suits = sorted(set(sum(suits_pile, [])))
+
+        self.add_figure(DataRep.plot_elements_by_frequency(unique_ranks, ranks_pile, ['A', 'B', 'C', 'D'], "Rank frequency at pile position" ))
+        self.add_figure(DataRep.plot_elements_by_frequency(unique_suits, suits_pile, ['A', 'B', 'C', 'D'], "Suit frequency at pile position" ))
 
     def by_group(self, categories_x, group_data, title, ):
         fig = go.Figure()

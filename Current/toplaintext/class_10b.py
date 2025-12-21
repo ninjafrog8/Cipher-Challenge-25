@@ -454,15 +454,17 @@ class Challenge10b:
         #
         # print([['*' if x[1] == y[1] else y[1] for x, y in zip(a, b)] for a, b in zip(pile, pile[1:])])
 
-        print("\n".join([(" ".join(g)) for g in pile]))
+        print("\n".join([(" ".join(g)) for g in elements_to_groups(cards, 4)]))
 
-        nums = [sum([RANKS.index(x[0]) + 1 for x in g]) for g in pile]
-        print(sorted(set(nums)))
+        ranks = [sum([RANKS.index(x[0]) + 1 for x in g]) for g in pile]
+        print(sorted(set(ranks)))
 
-        letters = "".join([wrap_letter_from_index(n) for n in nums])
+        letters = "".join([wrap_letter_from_index(n) for n in ranks])
         print(letters)
 
         print(ioc(letters))
+
+        print()
 
         # identify = Identify(letters)
         # identify.assess_vigenere()
