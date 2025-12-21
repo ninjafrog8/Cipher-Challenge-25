@@ -471,9 +471,14 @@ struct Key
 	{
 		map<quad, di> current = dict;
 
-		int swap_index = random_range(Key::unique_quadgram_count);
+		// int swap_index = random_range(Key::unique_quadgram_count);
+		//
+		// current[Key::quadgrams_unique[swap_index]] = random_digram();
 
-		current[Key::quadgrams_unique[swap_index]] = random_digram();
+		int swap_index = random_range(Key::unique_quadgram_count);
+		int swap_index2 = random_range(Key::unique_quadgram_count);
+
+		swap(current[Key::quadgrams_unique[swap_index]], current[Key::quadgrams_unique[swap_index2]]);
 
 		return Key(current);
 	}
@@ -571,9 +576,13 @@ public:
 
 	const Ciphertext& text;
 
-	explicit Hillclimbing(const Ciphertext& text_) : text(text_) {}
+	explicit Hillclimbing(const Ciphertext& text_) : text(text_)
+	{
 
-	void new_actives() { active = Node::random_key(text); };
+	}
+
+	//void new_actives() { active = Node::random_key(text); };
+	void new_actives() { active = Node(Key(text), text); };
 
 	void shotgun()
 	{
@@ -681,12 +690,14 @@ int main()
 	Fitness::calculate_english_probability_logs();
 	// cout << Fitness::calculate_fitness("ATTACKTHEEASTWALLOFTHECASTLEATDAWN");
 
-	Key k = Key(encrypted);
 
-	// Hillclimbing hillclimbing(encrypted);
-	//
-	// // hillclimbing.shotgun();
-	// hillclimbing.simulated_annealing();
+	Key k = Key(encrypted);
+	cout << k.decode(encrypted).text << "\n";
+
+	Hillclimbing hillclimbing(encrypted);
+
+	// hillclimbing.shotgun();
+	hillclimbing.simulated_annealing();
 
 
 	return 0;
