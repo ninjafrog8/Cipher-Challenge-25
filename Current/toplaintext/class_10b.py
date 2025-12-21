@@ -109,6 +109,8 @@ class Challenge10b:
 
             [s.symbols_at_quad_position[x].append(key) for x in pos]
 
+        for p in range(1, 5):
+            s.symbols_at_quad_position[p] = sorted(set(s.symbols_at_quad_position[p]))
 
         s.to_display()
     def get_groups(s):
