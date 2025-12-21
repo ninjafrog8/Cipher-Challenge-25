@@ -76,7 +76,7 @@ class Challenge10b:
             lambda g: [[letter_as_alphabet_index(p) for p in s.letters_contained].index(x) for x in g], s.groups_numbers)
 
         s.to_display()
-        s.testing4()
+        s.testing()
     def get_groups(s):
         current = []
         for l in s.text_full:
@@ -277,10 +277,19 @@ class Challenge10b:
         with open(f"Current/hillclimb/10b_plain.txt", "w") as f:
             f.write("".join(groups))
 
+    def testing(self):
+        pairs, unique = self.pairs()
+
+        self.extended_symbol_playfair()
+
+        print(self.ioc(self.text_full, 4))
+
+        print(self.ioc(Samples.ENGLISH, 2))
+
     def pairs(s):
         unique_pairs = set()
 
-        size = 4
+        size = 2
         # pairs = [s.text_full[i:i + size] for i in range(0, len(s.text), size)]
         pairs = elements_to_groups(s.text_full, size)
 
@@ -296,11 +305,13 @@ class Challenge10b:
 
         return pairs, unique_pairs
 
-    def ioc(self, symbol_size = 52):
+    def ioc(self, elements, size = 4):
 
         # print(symbol_size)
 
-        pairs, unique = self.pairs()
+        pairs, unique = elements_to_groups_unique(elements, size)
+        # symbol_size = 52
+        symbol_size = len(unique)
 
         freq = {}
 
@@ -315,5 +326,10 @@ class Challenge10b:
 
         close = (run * symbol_size) / (len(pairs) * (len(pairs) - 1))
         return close
+
+    def ioc_elements(self, elements):
+
+        return self.ioc(tuple(elements), 1)
+
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS
