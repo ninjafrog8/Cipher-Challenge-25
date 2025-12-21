@@ -4,9 +4,10 @@ from Abstract.FrequencyAnalysis.FrequencyAnalysis import sorted_dict
 from Abstract.Properties.properties import Properties
 from Abstract.Properties.property_util2 import ioc
 from Abstract.samples import Samples
+from Classes.Vigenere.vigenere_decoder import VigenereDecoder
 from Util.Original.file_util import read, read_plain, write
 from Util.Original.print_util import pretty_print, printd
-from Util.Original.text_util import letter_as_alphabet_index, get_alphabet
+from Util.Original.text_util import letter_as_alphabet_index, get_alphabet, wrap_letter_from_index
 from Util.general_util import wrap_in_color
 
 
@@ -52,6 +53,13 @@ def perform_on_letters(f, g):
 
 def perform_on_numbers(f, g):
     var = [f(a) for a, b in g]
+
+
+RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', 'X', 'J', 'Q', 'K', 'A']
+# RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', 'X', 'J', 'Q', 'K']
+
+SUITS = ['C', 'D', 'H', 'S']
+
 
 class Challenge10b:
     def __init__(s, file):
@@ -378,6 +386,14 @@ class Challenge10b:
 
         return self.ioc(tuple(elements), 1)
 
+    def pair_as_card_index(self, pair):
+
+        s = SUITS.index(pair[1])
+        r = RANKS.index(pair[0])
+
+        return s * 13 + r
+
+
     def testing7(self):
         self.testing4()
 
@@ -395,11 +411,34 @@ class Challenge10b:
 
         printd(self.symbol_quad_positions)
 
+        # sections = elements_to_groups(self.quads, 13)
+        #
+        # print([len(x) - len(set(x)) for x in sections])
 
+        using_cards = "".join([wrap_letter_from_index(self.pair_as_card_index(x)) for x in self.pairs])
+        print(using_cards)
 
-        for n in self.numbers_contained:
-            print(len([quad for quad in self.unique_quads if quad[0] == str(n)]))
+        print(ioc(using_cards))
+        #
+        print([VigenereDecoder.default(using_cards).try_key_length_ioc(k) for k in range(1, 100)])
 
+        # pairs, unique_pairs = elements_to_groups(using_cards, 2)
+        print(sum([1 for a, b in zip(using_cards, using_cards[1:]) if a == b]))
+        print(Properties.COUNT_DIGRAM_DUPLICATES.calculate(using_cards))
 
+        # cards = elements_to_groups(using_cards, 2)
+        cards = self.pairs
+
+        pile = elements_to_groups(cards, 4)
+
+        states = zip(pile, pile[1:])
+
+        print([['*' if x == y else y[0] for x, y in zip(a, b)] for a, b in states])
+
+        print([['*' if x[1] == y[1] else y[1] for x, y in zip(a, b)] for a, b in zip(pile, pile[1:])])
+
+        print("\n".join([" ".join(g) for g in pile]))
+
+        # print([['*' if x == y else RANKS.index(y[0]) - RANKS.index(x[0]) for x, y in zip(a, b)] for a, b in states])
 
 # SCJHCKSCSDXSDSHKSHSDKSXCQHDXSXDAS

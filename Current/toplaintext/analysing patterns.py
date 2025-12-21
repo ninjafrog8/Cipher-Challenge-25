@@ -20,7 +20,7 @@ c = Challenge10b("10b.txt")
 
 c.testing7()
 
-# DataRep10b(c)
+DataRep10b(c)
 
 # def to_letter(x):
 #     if x in get_alphabet():
