@@ -69,7 +69,7 @@ class DataRep10b (DataRep):
 
         piles = elements_to_groups(self.challenge.pairs, 4)
 
-        print(piles)
+        # print(piles)
 
         ranks_pile = [[pile[i][0] for pile in piles if len(pile) == 4] for i in range(4)]
         suits_pile = [[pile[i][1] for pile in piles if len(pile) == 4] for i in range(4)]

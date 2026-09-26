@@ -456,15 +456,24 @@ class Challenge10b:
 
         print("\n".join([(" ".join(g)) for g in elements_to_groups(cards, 4)]))
 
-        ranks = [sum([RANKS.index(x[0]) + 1 for x in g]) for g in pile]
-        print(sorted(set(ranks)))
+        values = [sum([RANKS.index(x[0]) + 1 for x in g]) for g in pile]
+        print(sorted(set(values)))
 
-        letters = "".join([wrap_letter_from_index(n) for n in ranks])
-        print(letters)
+        letters = "".join([wrap_letter_from_index(n) for n in values])
+        # print(letters)
 
-        print(ioc(letters))
+        # print(ioc(letters))
 
-        print()
+        ranks = [x[0] for x in cards]
+        suits = [x[1] for x in cards]
+
+        print(ranks)
+        print(suits)
+
+        duplicates = lambda x: [a for a, b in zip(x, x[1:]) if a == b]
+
+        print([a for a, b in zip(ranks, ranks[1:]) if a == b])
+        print([a for a, b in zip(suits, suits[1:]) if a == b])
 
         # identify = Identify(letters)
         # identify.assess_vigenere()
